@@ -75,6 +75,10 @@
     padding-block: 82px 24px;
 }
 
+.reader-nav-ready .reader-assessment .tabs-bar {
+    display: none;
+}
+
 .reader-assessment .reader-assessment-header {
     position: fixed;
     inset: 10px 12px auto;

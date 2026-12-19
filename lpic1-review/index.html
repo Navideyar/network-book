@@ -6,7 +6,7 @@
          شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
          ============================================================ -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>خلاصه و مرور LPIC-1 | نویدیار</title>
     <meta name="description" content="نکات کلیدی درسنامه لینوکس LPIC-1 را برای مرور مباحث و آمادگی پیش از آزمون مطالعه کنید.">
     <link rel="canonical" href="https://navidyar.ir/lpic1-review/">
@@ -1072,6 +1072,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../assets/course-reader-nav.css">
+    <script src="../assets/course-reader-nav.js"></script>
 </head>
 
 <body>
@@ -1079,12 +1081,22 @@
     <!-- ============================================================
     بخش ۲۰ – نوار ناوبری (HTML)
     ============================================================ -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="ناوبری مرور لینوکس">
         <div class="brand">
             <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
             <span>ZeroDay · مرور LPIC-1</span>
         </div>
-        <div class="nav-spacer"></div>
+        <div class="reader-chapter-controls reader-desktop-controls" role="group" aria-label="انتخاب جلسه">
+            <button type="button" data-chapter-step="-1" aria-label="جلسه قبلی" disabled>→</button>
+            <select aria-label="انتخاب جلسه"></select>
+            <button type="button" data-chapter-step="1" aria-label="جلسه بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>نقشه راه</a>
+            <a href="../lpic1/">درسنامه</a>
+            <a href="../lpic1-exercises/">تمرین</a>
+            <a href="../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
         <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
             <i class="fas fa-moon theme-icon"></i>
         </button>
@@ -1126,6 +1138,29 @@
     بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
     ============================================================ -->
     <main class="main" id="mainContent"></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل مرور لینوکس">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="جلسه قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب جلسه"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="جلسه بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>نقشه راه</a>
+                <a href="../lpic1/">درسنامه</a>
+                <a href="../lpic1-exercises/">تمرین</a>
+                <a href="../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" data-reader-toc onclick="openSidebar()">فهرست مطالب</button>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
 
     <!-- ============================================================
     بخش ۲۶ – جاوااسکریپت (JavaScript)
@@ -8088,6 +8123,7 @@
             if (index < 0 || index >= allSections.length) return;
 
             currentIndex = index;
+            syncReviewNavigation?.(reviewSessions[index]);
 
             // مخفی کردن همه بخش‌ها و نمایش بخش انتخاب‌شده
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -8220,6 +8256,11 @@
         buildTOC();
         buildSections();
         wrapTables();
+        const reviewSessions = allSections.map((section, chapterIndex) => ({
+            chapterIndex,
+            chapterTitle: section.title
+        }));
+        const syncReviewNavigation = window.setupCourseReaderNavigation?.(reviewSessions, showSection, 'جلسه');
         showSection(0);
     </script>
 
