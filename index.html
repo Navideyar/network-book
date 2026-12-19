@@ -2,161 +2,59 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#04050c">
-<meta name="description" content="نقشه راه آموزش امنیت سایبری: Network+، LPIC-1، Python، MCSA و CEH">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2311142e%27/%3E%3Cpath d=%27M9 11h14L9 21h14%27 fill=%27none%27 stroke=%27%235eead4%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<title>نقشه راه امنیت سایبری | Zero Day</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080d">
+<meta name="description" content="نویدیار، وب بوک فارسی مسیرهای یادگیری با نقشه راه، جزوه های آموزشی، تمرین و آزمون.">
+<link rel="canonical" href="https://navidyar.ir/">
+<title>نویدیار | وب بوک فارسی و مسیرهای یادگیری</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
-:root{--p:#7b7cff;--p2:#b4b8ff;--teal:#4ff0d8;--bg:#04050c;--line:rgba(150,160,255,.12);--tx:#ccd0e6;--hd:#f8f9ff;--mu:#8c93b0}
-*{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--bg)}
-body{font-family:Vazirmatn,system-ui,sans-serif;color:var(--tx);min-height:100vh;padding:22px 12px 18px;position:relative;overflow-x:hidden;background:transparent}
-/* aurora */
-body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;will-change:transform;
-background:radial-gradient(40% 32% at 20% 12%,rgba(99,102,241,.62),transparent 70%),radial-gradient(34% 28% at 84% 18%,rgba(34,211,238,.24),transparent 70%),radial-gradient(42% 36% at 74% 90%,rgba(192,70,239,.30),transparent 70%),radial-gradient(30% 26% at 8% 82%,rgba(59,130,246,.22),transparent 70%);
-animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
-/* grain + vignette */
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-background:radial-gradient(120% 90% at 50% 40%,transparent 45%,rgba(2,3,8,.85) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.wrap{position:relative;z-index:1;max-width:400px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.wrap>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both}
-.wrap>:nth-child(2){animation-delay:.05s}.wrap>:nth-child(3){animation-delay:.1s}.wrap>:nth-child(4){animation-delay:.16s}
-.wrap>:nth-child(5){animation-delay:.22s}.wrap>:nth-child(6){animation-delay:.28s}.wrap>:nth-child(7){animation-delay:.34s}
-.wrap>:nth-child(8){animation-delay:.4s}.wrap>:nth-child(9){animation-delay:.46s}
-@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;font:600 .66rem ui-monospace,Menlo,monospace;letter-spacing:.34em;color:var(--teal);direction:ltr}
-.eyebrow span{height:1px;width:34px;background:linear-gradient(90deg,transparent,rgba(94,234,212,.75))}
-.eyebrow span:last-child{transform:scaleX(-1)}
-h1{text-align:center;font-size:1.4rem;font-weight:800;line-height:1.4;background:linear-gradient(100deg,#fff 15%,#cfd3ff 55%,#8ff5e6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.sub{text-align:center;font-size:.7rem;color:var(--mu);margin:-3px 0 6px}
-.sub b{color:var(--hd);font-weight:600}
-/* cards */
-.ch,.soon{position:relative;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(30,32,68,.6),rgba(13,14,34,.6));-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px -18px rgba(0,0,0,.8);transition:border-color .3s,box-shadow .3s,transform .3s}
-.ch:hover{border-color:rgba(170,180,255,.28);transform:translateY(-1px)}
-.ch[open]{border:1px solid transparent;background:linear-gradient(180deg,#15174a,#0b0c26) padding-box,linear-gradient(135deg,rgba(123,124,255,.95),rgba(79,240,216,.5) 55%,rgba(192,70,239,.6)) border-box;box-shadow:0 18px 50px -20px rgba(99,102,241,.8),inset 0 1px 0 rgba(255,255,255,.08);transform:none}
-summary{list-style:none;display:flex;align-items:center;gap:10px;padding:9px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:14px}
-summary::-webkit-details-marker{display:none}
-.num{width:20px;text-align:center;flex-shrink:0;font-size:.95rem;font-weight:200;color:var(--mu);transition:color .3s}
-.ch[open] .num{color:var(--teal)}
-.t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}
-.t strong{font-size:.95rem;font-weight:700;color:var(--hd)}
-.t small{font-size:.66rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:.62rem;font-weight:500;white-space:nowrap;color:var(--mu)}
-.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.on{color:#5df2c4}.on::before{box-shadow:0 0 9px currentColor}
-.wip{color:#ffc15e}
-.off{color:var(--mu)}.off::before{opacity:.5}
-.chev{width:14px;height:14px;fill:var(--mu);transition:transform .35s,fill .3s;flex-shrink:0}
-.ch[open] .chev{transform:rotate(180deg);fill:var(--teal)}
-.items{display:flex;flex-direction:column;gap:1px;margin:0 8px;padding:5px 0 6px;border-top:1px solid var(--line)}
-.ch[open] .items{animation:up .35s ease both}
-.item{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:10px;text-decoration:none;color:var(--tx);transition:background .2s}
-a.item:hover{background:linear-gradient(90deg,rgba(79,240,216,.09),rgba(123,124,255,.16))}
-.item i{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;color:var(--p2);background:linear-gradient(145deg,rgba(123,124,255,.22),rgba(79,240,216,.09));border:1px solid rgba(160,175,255,.18)}
-.item i svg{width:13px;height:13px}
-.item b{font-size:.82rem;font-weight:600;color:var(--hd)}
-.item small{flex:1;text-align:left;direction:rtl;font-size:.66rem;color:var(--mu);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item em{font-style:normal;color:var(--teal);opacity:0;transform:translateX(6px);transition:.2s}
-a.item:hover em{opacity:1;transform:none}
-.item.off{opacity:.32;cursor:not-allowed}
-.item.off i{color:var(--mu);background:rgba(255,255,255,.04);border-color:var(--line)}
-.soon{display:flex;align-items:center;gap:10px;padding:9px 12px;opacity:.38;border-style:dashed;filter:grayscale(1);cursor:not-allowed;user-select:none}
-.foot{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:8px}
-.tg{display:inline-flex;align-items:center;gap:8px;direction:ltr;padding:7px 18px;border-radius:99px;font-size:.78rem;font-weight:600;text-decoration:none;color:var(--hd);background:rgba(255,255,255,.06);border:1px solid rgba(170,180,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:.25s}
-.tg:hover{background:#f6f7fd;color:#05060d;box-shadow:0 10px 34px -8px rgba(124,140,255,.75)}
-.tg svg{width:15px;height:15px;fill:currentColor}
-.cp{font-size:.62rem;color:var(--mu);opacity:.65}
-summary:focus-visible,.item:focus-visible,.tg:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-::selection{background:rgba(124,140,255,.4);color:#fff}
-html{scrollbar-width:thin;scrollbar-color:rgba(170,180,255,.25) transparent;color-scheme:dark}
-h1{background-size:200% 100%;animation:sheen 9s ease-in-out infinite alternate}
-@keyframes sheen{to{background-position:100% 0}}
-/* spotlight that follows the pointer */
-.ch::after,.soon::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(170,180,255,.13),transparent 70%)}
-.ch:hover::after{opacity:1}
-.wrap>.ch{animation-fill-mode:backwards}
-@media(hover:none){.ch::after{display:none}}
-
-/* ---- mobile: safe areas + comfortable touch targets ---- */
-body{min-height:100vh;min-height:100dvh;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-bottom:max(18px,env(safe-area-inset-bottom))}
-summary{min-height:50px}
-.item{min-height:44px}
-@media(max-width:480px){.t small{white-space:normal}}
-@media(max-width:360px){.t small{font-size:.62rem}.badge{font-size:.58rem}.item small{display:none}}
-/* ---- tablet / desktop: larger type, roomier layout ---- */
-@media(min-width:720px){
-  body{padding-top:48px;padding-bottom:max(32px,env(safe-area-inset-bottom))}
-  .wrap{max-width:540px;gap:10px}
-  h1{font-size:1.9rem}
-  .eyebrow{font-size:.72rem}
-  summary{min-height:60px;padding:12px 18px;gap:14px}
-  .num{width:24px;font-size:1.1rem}
-  .t strong{font-size:1.08rem}
-  .t small{font-size:.76rem}
-  .badge{font-size:.7rem}
-  .chev{width:16px;height:16px}
-  .items{margin:0 12px;padding:8px 0 10px}
-  .item{min-height:46px;padding:8px 12px;gap:12px;border-radius:12px}
-  .item i{width:30px;height:30px;border-radius:9px}
-  .item i svg{width:15px;height:15px}
-  .item b{font-size:.92rem}
-  .item small{font-size:.74rem}
-  .soon{padding:12px 18px;min-height:60px}
-  .tg{padding:9px 22px;font-size:.85rem}
-  .cp{font-size:.7rem}
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: clamp(2.5rem, 10vh, 6rem) 1rem 2rem;
+    background: radial-gradient(ellipse at top, #1d2345, transparent 38rem), #07080d;
+    color: #f5f7ff;
+    font: 1rem/1.8 Vazirmatn, system-ui, sans-serif;
+    min-height: 100vh;
 }
-@media(min-width:1200px){
-  body{padding-top:7vh}
-  .wrap{max-width:580px}
-  h1{font-size:2.1rem}
+main { max-width: 48rem; margin-inline: auto; }
+header { text-align: center; margin-bottom: 2rem; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0; }
+h2 { font-size: 1.3rem; margin: 0; }
+p { margin: .35rem 0 0; color: #bac3db; }
+ul { display: grid; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+a {
+    display: block;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid #3c486f;
+    border-radius: 1.25rem;
+    background: linear-gradient(135deg, #1c2547, #111626);
+    color: inherit;
+    text-decoration: none;
 }
-@media(max-height:560px) and (orientation:landscape){body{padding-top:14px}}
+a:hover { border-color: #9daaff; }
+a:focus-visible { outline: 2px solid #9daaff; outline-offset: 4px; }
+.action { display: inline-block; margin-top: .75rem; color: #b7c1ff; }
 </style>
 </head>
 <body>
-<main class="wrap">
-<div class="eyebrow"><span></span>ZERO DAY<span></span></div>
-<h1>نقشه راه امنیت سایبری</h1>
-<details class="ch" name="ch">
-  <summary><span class="num">۱</span><span class="t"><strong>Network+</strong><small>دوره شبکه‌های کامپیوتری، ۲۲ فصل جامع</small></span><span class="badge on">در دسترس</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
-  <div class="items"><a class="item" href="network"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i><b>درسنامه</b><small>22 فصل</small><em>←</em></a><a class="item" href="network-exercises"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 7 3 3"/></svg></i><b>تمرین‌ها</b><small>با پاسخ</small><em>←</em></a><a class="item" href="network-protocols"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg></i><b>پروتکل‌ها</b><small>6 جلسه</small><em>←</em></a><a class="item" href="finall-quiz-network"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg></i><b>آزمون نهایی</b><small>Network+</small><em>←</em></a></div>
-</details>
-<details class="ch" name="ch">
-  <summary><span class="num">۲</span><span class="t"><strong>LPIC-1</strong><small>مدیریت، خط فرمان و کاربری لینوکس</small></span><span class="badge on">در دسترس</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
-  <div class="items"><a class="item" href="lpic1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i><b>درسنامه</b><small>10 فصل</small><em>←</em></a><a class="item" href="lpic1-exercises"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 7 3 3"/></svg></i><b>تمرین‌ها</b><small>با پاسخ</small><em>←</em></a><a class="item" href="lpic1-review"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></i><b>خلاصه و مرور</b><small>نکات کلیدی</small><em>←</em></a><a class="item" href="finall-quiz-lpic1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg></i><b>آزمون نهایی</b><small>LPIC-1</small><em>←</em></a></div>
-</details>
-<details class="ch" name="ch">
-  <summary><span class="num">۳</span><span class="t"><strong>Python</strong><small>پایتون با رویکرد توسعه ابزارهای امنیتی</small></span><span class="badge on">در دسترس</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
-  <div class="items"><a class="item" href="python"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i><b>درسنامه</b><small>گام به گام</small><em>←</em></a><a class="item" href="python-exercises"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 7 3 3"/></svg></i><b>تمرین‌ها</b><small>تمرین 1 و 2</small><em>←</em></a><a class="item" href="finall-quiz-python"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg></i><b>آزمون نهایی</b><small>Python</small><em>←</em></a></div>
-</details>
-<details class="ch" name="ch">
-  <summary><span class="num">۴</span><span class="t"><strong>MCSA</strong><small>مدیریت سرورهای مایکروسافت و زیرساخت</small></span><span class="badge wip">در حال تکمیل</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
-  <div class="items"><a class="item" href="mcsa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i><b>درسنامه</b><small>مدیریت سرور</small><em>←</em></a><span class="item off" aria-disabled="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 7 3 3"/></svg></i><b>تمرین‌ها</b><small>عملی</small></span><span class="item off" aria-disabled="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg></i><b>آزمون نهایی</b><small>MCSA</small></span></div>
-</details>
-<details class="ch" name="ch">
-  <summary><span class="num">۵</span><span class="t"><strong>CEH</strong><small>هکر قانون‌مند و تکنیک‌های تست نفوذ</small></span><span class="badge on">در دسترس</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></summary>
-  <div class="items"><a class="item" href="ceh/"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></i><b>درسنامه</b><small>تست نفوذ</small><em>←</em></a><span class="item off" aria-disabled="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m14 7 3 3"/></svg></i><b>تمرین‌ها</b><small>عملی</small></span><span class="item off" aria-disabled="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg></i><b>آزمون نهایی</b><small>CEH</small></span></div>
-</details>
-<div class="soon" aria-disabled="true"><span class="num">۶</span><span class="t"><strong>SANS</strong><small>دوره‌های تخصصی و پیشرفته امنیت سایبری</small></span><span class="badge off">به زودی</span></div>
-<footer class="foot">
-<a class="tg" href="https://t.me/ZeroDay_Ch" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>ZeroDay</a>
-<div class="cp">تمامی حقوق برای navidyar.ir محفوظ است.</div>
-</footer>
+<main>
+<header>
+    <h1>نویدیار</h1>
+    <p>وب بوک فارسی مسیرهای یادگیری</p>
+</header>
+<ul aria-label="مسیرهای یادگیری">
+    <li>
+        <a href="roadmaps/cybersecurity/">
+            <h2>نقشه راه امنیت سایبری</h2>
+            <p>جزوه های شبکه، لینوکس و پایتون، همراه با تمرین و آزمون</p>
+            <span class="action">مشاهده مسیر <span aria-hidden="true">←</span></span>
+        </a>
+    </li>
+</ul>
 </main>
-<script>
-document.querySelectorAll('.ch').forEach(function(el){
-  el.addEventListener('pointermove',function(e){
-    var r=el.getBoundingClientRect();
-    el.style.setProperty('--mx',(e.clientX-r.left)+'px');
-    el.style.setProperty('--my',(e.clientY-r.top)+'px');
-  });
-});
-</script>
 </body>
 </html>
