@@ -85,7 +85,8 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
     const chapterNumber = number => number.toLocaleString('fa-IR');
     const chapterTotal = chapterNumber(chapters.length);
     const controls = [...document.querySelectorAll('.reader-chapter-controls')];
-    let activeChapter = 0;
+    const hasSessions = chapters.some(chapter => chapter.length > 1);
+    let activeSection = 0;
     const updatePickers = [];
     for (const control of controls) {
         const picker = control.querySelector('select');
@@ -107,7 +108,7 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
             return { heading, number, options };
         });
         const reviewHeading = picker.dataset.readerAccordion;
-        if (reviewHeading || chapters.some(chapter => chapter.length > 1)) {
+        if (reviewHeading || hasSessions) {
             const accordionGroups = reviewHeading
                 ? [{ heading: reviewHeading, options: groups.flatMap(group => group.options) }]
                 : groups;
@@ -119,8 +120,12 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
             picker.addEventListener('change', () => showSection(Number(picker.value)));
             updatePickers.push(index => { picker.value = index; });
         }
-        previous.addEventListener('click', () => showSection(chapters[activeChapter - 1][0]));
-        next.addEventListener('click', () => showSection(chapters[activeChapter + 1][0]));
+        if (hasSessions && unit === 'فصل') {
+            previous.setAttribute('aria-label', 'جلسه قبلی');
+            next.setAttribute('aria-label', 'جلسه بعدی');
+        }
+        previous.addEventListener('click', () => showSection(activeSection - 1));
+        next.addEventListener('click', () => showSection(activeSection + 1));
     }
 
     const label = document.querySelector('.reader-chapter-label');
@@ -143,11 +148,12 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
     document.documentElement.classList.add('reader-nav-ready');
 
     return section => {
-        activeChapter = chapterPositions.get(section.chapterIndex);
-        updatePickers.forEach(update => update(sectionPositions.get(section)));
+        const activeChapter = chapterPositions.get(section.chapterIndex);
+        activeSection = sectionPositions.get(section);
+        updatePickers.forEach(update => update(activeSection));
         for (const control of controls) {
-            control.querySelector('[data-chapter-step="-1"]').disabled = activeChapter === 0;
-            control.querySelector('[data-chapter-step="1"]').disabled = activeChapter === chapters.length - 1;
+            control.querySelector('[data-chapter-step="-1"]').disabled = activeSection === 0;
+            control.querySelector('[data-chapter-step="1"]').disabled = activeSection === sections.length - 1;
         }
         label.textContent = unit + ' ' + chapterNumber(activeChapter + 1) + ' از ' + chapterTotal;
         meter.style.setProperty('--chapter-position', ((activeChapter + 1) * 100 / chapters.length) + '%');
