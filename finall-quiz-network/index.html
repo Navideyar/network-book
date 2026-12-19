@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>آزمون نهایی Network+ | نویدیار</title>
 <meta name="description" content="با پاسخ به سوال های چندگزینه ای شبکه، آمادگی خود را برای مباحث درسنامه Network+ بسنجید.">
 <link rel="canonical" href="https://navidyar.ir/finall-quiz-network/">
@@ -17,6 +17,10 @@
     --muted: #93a0ab;
     --accent: #2ea3d6;
     --accent-soft: #eaf6fb;
+    --primary: var(--accent);
+    --primary-soft: var(--accent-soft);
+    --bg-body: var(--bg);
+    --bg-card: var(--card);
     --correct: #14b892;
     --correct-soft: #e6f9f4;
     --wrong: #ef5b6a;
@@ -239,21 +243,50 @@
     .opt .pill span{font-size:12.5px;}
   }
 </style>
-<link rel="stylesheet" href="../assets/network-section-nav.css">
+<link rel="stylesheet" href="../assets/course-reader-nav.css">
+<script src="../assets/course-reader-nav.js"></script>
 </head>
-<body>
+<body class="reader-assessment">
+
+    <nav class="reader-assessment-header" aria-label="ناوبری آزمون نهایی شبکه">
+        <span aria-current="page">آزمون نهایی شبکه</span>
+        <div class="reader-chapter-controls reader-desktop-controls" role="group" aria-label="جابه جایی بین سوال ها">
+            <button type="button" data-chapter-step="-1" aria-label="سوال قبلی" disabled>→</button>
+            <select aria-label="انتخاب سوال"></select>
+            <button type="button" data-chapter-step="1" aria-label="سوال بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+            <a href="../network/">درسنامه</a>
+            <a href="../network-exercises/">تمرین</a>
+        </div>
+    </nav>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل آزمون نهایی شبکه">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="سوال قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب سوال"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="سوال بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+                <a href="../network/">درسنامه</a>
+                <a href="../network-exercises/">تمرین</a>
+            </div>
+        </details>
+    </nav>
 
 <div class="blob b1"></div>
 <div class="blob b2"></div>
 <div class="blob b3"></div>
 
 <div class="wrap">
-  <nav class="network-section-nav" aria-label="بخش های دوره شبکه">
-    <a href="../roadmaps/cybersecurity/">نقشه راه</a>
-    <a href="../network/">درسنامه</a>
-    <a href="../network-exercises/">تمرین</a>
-    <span aria-current="page">آزمون نهایی</span>
-  </nav>
 
   <div class="card toolbar">
     <label class="switch">
@@ -617,6 +650,8 @@ const questions = [
 
 let current = 0;
 const total = questions.length;
+const questionSections = questions.map((_, chapterIndex) => ({ chapterIndex }));
+const syncQuestionNavigation = window.setupCourseReaderNavigation?.(questionSections, showQuestion, 'سوال');
 let answerKeyMode = false;
 const selected = new Array(total).fill(null);
 
@@ -634,7 +669,14 @@ const answerKeyToggle = document.getElementById('answerKeyToggle');
 const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
 const crossSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
 
+function showQuestion(index) {
+  current = index;
+  render();
+  qLabel.scrollIntoView({ block: 'start' });
+}
+
 function render(){
+  syncQuestionNavigation?.(questionSections[current]);
   const item = questions[current];
   const userChoice = selected[current];
   const revealAll = answerKeyMode || userChoice !== null;

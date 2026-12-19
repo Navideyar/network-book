@@ -71,6 +71,35 @@
     background: var(--primary-soft);
 }
 
+.reader-nav-ready .reader-assessment {
+    padding-block: 82px 24px;
+}
+
+.reader-assessment .reader-assessment-header {
+    position: fixed;
+    inset: 10px 12px auto;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 860px;
+    margin-inline: auto;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg-navbar, var(--bg-card));
+    backdrop-filter: blur(18px);
+}
+
+.reader-assessment-header [aria-current="page"] {
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: .88rem;
+}
+
+.reader-assessment .assessment-scroll-progress { top: 0; bottom: auto; }
+.reader-assessment #qLabel { scroll-margin-block-start: 76px; }
+
 :is(.reader-chapter-controls, .reader-course-links, .reader-mobile-nav) :focus-visible {
     outline: 2px solid currentColor;
     outline-offset: -2px;
@@ -89,6 +118,14 @@
 
     .reader-nav-ready .progress-track { top: 0; }
     .reader-nav-ready .main { padding-bottom: 84px; }
+
+    .reader-nav-ready .reader-assessment {
+        padding-block: 16px calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .reader-nav-ready .reader-assessment .main { padding-bottom: 16px; }
+    .reader-nav-ready .reader-assessment-header { display: none; }
+    .reader-assessment #qLabel { scroll-margin-block-start: 12px; }
 
     .reader-nav-ready .reader-mobile-nav {
         position: fixed;
@@ -213,6 +250,7 @@
 }
 
 @media print {
+    .reader-assessment-header,
     .reader-mobile-nav,
     .reader-desktop-controls,
     .reader-course-links { display: none !important; }

@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>تمرین های Network+ با پاسخ | نویدیار</title>
     <meta name="description" content="با تمرین های شبکه و پاسخ های آنها، مفاهیم درسنامه Network+ را مرور کنید و آموخته هایتان را بسنجید.">
     <link rel="canonical" href="https://navidyar.ir/network-exercises/">
@@ -82,103 +82,6 @@
                 radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
                 radial-gradient(at 100% 100%, rgba(34, 211, 238, 0.06) 0px, transparent 50%);
             min-height: 100vh;
-        }
-
-        .navbar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 68px;
-            background: var(--bg-navbar);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            padding: 0 24px;
-            gap: 20px;
-            z-index: 1000;
-        }
-
-        .home-btn {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-            color: var(--primary);
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: 0.25s;
-            flex-shrink: 0;
-            backdrop-filter: blur(8px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-        }
-        .home-btn:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 4px 14px var(--primary-glow);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 700;
-            font-size: 1.15rem;
-            color: var(--primary);
-            white-space: nowrap;
-        }
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 1.1rem;
-            box-shadow: 0 4px 14px var(--primary-glow);
-        }
-
-        .nav-links {
-            flex: 1;
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding: 6px 0;
-        }
-        .nav-links::-webkit-scrollbar { display: none; }
-
-        .nav-links a {
-            padding: 8px 18px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-decoration: none;
-            white-space: nowrap;
-            transition: 0.25s;
-            cursor: pointer;
-            border: 1px solid transparent;
-        }
-        .nav-links a:hover {
-            background: var(--primary-soft);
-            color: var(--primary);
-            border-color: var(--border);
-        }
-        .nav-links a.active {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #fff;
-            box-shadow: 0 4px 16px var(--primary-glow);
-            border-color: transparent;
         }
 
         .theme-btn {
@@ -506,45 +409,60 @@
 
         @media (max-width: 640px) {
             body { padding-bottom: 64px; }
-            .navbar { height: 60px; padding: 0 14px; }
-            .brand span { display: none; }
-            .nav-links a { padding: 7px 14px; font-size: 0.84rem; }
-            .progress-track { bottom: 60px; }
             .main { padding: 26px 16px 55px; }
             .chapter-header { padding: 20px; gap: 16px; }
             .chapter-badge { width: 52px; height: 52px; font-size: 1.3rem; border-radius: 14px; }
             .chapter-header h1 { font-size: 1.3rem; }
         }
     </style>
-<link rel="stylesheet" href="../assets/network-section-nav.css">
+<link rel="stylesheet" href="../assets/course-reader-nav.css">
+<script src="../assets/course-reader-nav.js"></script>
 </head>
-<body>
+<body class="reader-assessment">
 
-    <nav class="navbar">
-        <div class="brand">
-            <div class="brand-icon"><i class="fas fa-book-open"></i></div>
-            <span>WebBook</span>
+    <nav class="reader-assessment-header" aria-label="ناوبری تمرین شبکه">
+        <span aria-current="page">تمرین شبکه</span>
+        <div class="reader-chapter-controls reader-desktop-controls" role="group" aria-label="جابه جایی بین تمرین ها">
+            <button type="button" data-chapter-step="-1" aria-label="تمرین قبلی" disabled>→</button>
+            <select aria-label="انتخاب تمرین"></select>
+            <button type="button" data-chapter-step="1" aria-label="تمرین بعدی">←</button>
         </div>
-        <div class="nav-links" id="navLinks"></div>
-        <a class="home-btn" href="../roadmaps/cybersecurity/" title="بازگشت به نقشه راه" aria-label="بازگشت به نقشه راه">
-            <i class="fas fa-house"></i>
-        </a>
-        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
-            <i class="fas fa-moon theme-icon"></i>
+        <div class="reader-course-links">
+            <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+            <a href="../network/">درسنامه</a>
+            <a href="../finall-quiz-network/">آزمون نهایی</a>
+        </div>
+        <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تغییر تم">
+            <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
         </button>
     </nav>
 
-    <div class="progress-track">
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل تمرین شبکه">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="تمرین قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب تمرین"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="تمرین بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+                <a href="../network/">درسنامه</a>
+                <a href="../finall-quiz-network/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+    <div class="progress-track assessment-scroll-progress">
         <div class="progress-fill" id="progressBar"></div>
     </div>
 
     <main class="main">
-      <nav class="network-section-nav" aria-label="بخش های دوره شبکه">
-        <a href="../roadmaps/cybersecurity/">نقشه راه</a>
-        <a href="../network/">درسنامه</a>
-        <span aria-current="page">تمرین</span>
-        <a href="../finall-quiz-network/">آزمون نهایی</a>
-      </nav>
 
         <!-- ==================== تمرین ۱ (۵۰ سوال مفهومی) ==================== -->
 <!-- ==================== تمرین ۱ (۵۰ سوال مفهومی) ==================== -->
@@ -1532,7 +1450,7 @@
 
     <div class="nav-buttons">
         <button class="nav-btn" disabled>قبلی</button>
-        <button class="nav-btn" onclick="showChapter(3)">تمرین بعدی <i class="fas fa-arrow-left"></i></button>
+        <button class="nav-btn" onclick="showExercise(1)">تمرین بعدی <i class="fas fa-arrow-left"></i></button>
     </div>
 </div>
         <!-- ==================== تمرین ۲ (۵۰ سوال تخصصی) ==================== -->
@@ -2425,7 +2343,7 @@
             </div>
 
     <div class="nav-buttons">
-        <button class="nav-btn" onclick="showChapter(2)"><i class="fas fa-arrow-right"></i> تمرین قبلی</button>
+        <button class="nav-btn" onclick="showExercise(0)"><i class="fas fa-arrow-right"></i> تمرین قبلی</button>
         <button class="nav-btn" disabled>پایان</button>
     </div>
 </div>
@@ -2435,29 +2353,16 @@
     </main>
 
     <script>
-        // ===== Navbar =====
-        const totalChapters = 3;
-        const navLinks = document.getElementById('navLinks');
-        const chapterLabels = { 2: 'تمرین ۱', 3: 'تمرین ۲' };
+        const exercises = [...document.querySelectorAll('.chapter')];
+        const exerciseSections = exercises.map((_, chapterIndex) => ({ chapterIndex }));
+        const syncExerciseNavigation = window.setupCourseReaderNavigation?.(exerciseSections, showExercise, 'تمرین');
 
-        for (let i = 2; i <= 3; i++) {
-            const a = document.createElement('a');
-            a.textContent = chapterLabels[i] || `فصل ${i}`;
-            a.setAttribute('onclick', `showChapter(${i})`);
-            a.id = `nav-link-${i}`;
-            if (i === 2) a.classList.add('active');
-            navLinks.appendChild(a);
-        }
-
-        function showChapter(num) {
-            document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
-            document.getElementById('chap' + num).classList.add('active');
-
-            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-            document.getElementById('nav-link-' + num).classList.add('active');
-
+        function showExercise(index) {
+            exercises.forEach((exercise, position) => exercise.classList.toggle('active', position === index));
+            syncExerciseNavigation?.(exerciseSections[index]);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+        syncExerciseNavigation?.(exerciseSections[0]);
 
         // ===== Theme =====
         function toggleTheme() {

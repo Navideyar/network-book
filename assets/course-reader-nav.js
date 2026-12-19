@@ -1,4 +1,4 @@
-function setupCourseReaderNavigation(sections, showSection) {
+function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
     const firstSectionByChapter = new Map();
     sections.forEach((section, index) => {
         if (!firstSectionByChapter.has(section.chapterIndex)) {
@@ -21,7 +21,7 @@ function setupCourseReaderNavigation(sections, showSection) {
         const next = control.querySelector('[data-chapter-step="1"]');
         const desktop = control.classList.contains('reader-desktop-controls');
         firstSections.forEach((sectionIndex, index) => {
-            const number = 'فصل ' + chapterNumber(index + 1);
+            const number = unit + ' ' + chapterNumber(index + 1);
             const title = sections[sectionIndex].chapterTitle;
             picker.add(new Option(desktop && title ? number + ' · ' + title : number, index));
         });
@@ -41,7 +41,7 @@ function setupCourseReaderNavigation(sections, showSection) {
             mobileMenu.querySelector('summary').focus();
         }
     });
-    mobileMenu.querySelector('[data-reader-toc]').addEventListener('click', () => {
+    mobileMenu.querySelector('[data-reader-toc]')?.addEventListener('click', () => {
         mobileMenu.open = false;
         document.getElementById('sidebarClose').focus();
     });
@@ -54,7 +54,7 @@ function setupCourseReaderNavigation(sections, showSection) {
             control.querySelector('[data-chapter-step="-1"]').disabled = activeChapter === 0;
             control.querySelector('[data-chapter-step="1"]').disabled = activeChapter === firstSections.length - 1;
         }
-        label.textContent = 'فصل ' + chapterNumber(activeChapter + 1) + ' از ' + chapterTotal;
+        label.textContent = unit + ' ' + chapterNumber(activeChapter + 1) + ' از ' + chapterTotal;
         meter.style.setProperty('--chapter-position', ((activeChapter + 1) * 100 / firstSections.length) + '%');
     };
 }
