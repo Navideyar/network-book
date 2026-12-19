@@ -5,56 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07080d">
 <meta name="description" content="نویدیار، وب بوک فارسی مسیرهای یادگیری با نقشه راه، جزوه های آموزشی، تمرین و آزمون.">
-<link rel="canonical" href="https://navidyar.ir/">
-<title>نویدیار | وب بوک فارسی و مسیرهای یادگیری</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<style>
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    padding: clamp(2.5rem, 10vh, 6rem) 1rem 2rem;
-    background: radial-gradient(ellipse at top, #1d2345, transparent 38rem), #07080d;
-    color: #f5f7ff;
-    font: 1rem/1.8 Vazirmatn, system-ui, sans-serif;
-    min-height: 100vh;
-}
-main { max-width: 48rem; margin-inline: auto; }
-header { text-align: center; margin-bottom: 2rem; }
-h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0; }
-h2 { font-size: 1.3rem; margin: 0; }
-p { margin: .35rem 0 0; color: #bac3db; }
-ul { display: grid; gap: .75rem; list-style: none; padding: 0; margin: 0; }
-a {
-    display: block;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid #3c486f;
-    border-radius: 1.25rem;
-    background: linear-gradient(135deg, #1c2547, #111626);
-    color: inherit;
-    text-decoration: none;
-}
-a:hover { border-color: #9daaff; }
-a:focus-visible { outline: 2px solid #9daaff; outline-offset: 4px; }
-.action { display: inline-block; margin-top: .75rem; color: #b7c1ff; }
-</style>
+<title>نویدیار | نقشه راه امنیت سایبری</title>
 </head>
 <body>
 <main>
-<header>
-    <h1>نویدیار</h1>
-    <p>وب بوک فارسی مسیرهای یادگیری</p>
-</header>
-<ul aria-label="مسیرهای یادگیری">
-    <li>
-        <a href="roadmaps/cybersecurity/">
-            <h2>نقشه راه امنیت سایبری</h2>
-            <p>جزوه های شبکه، لینوکس و پایتون، همراه با تمرین و آزمون</p>
-            <span class="action">مشاهده مسیر <span aria-hidden="true">←</span></span>
-        </a>
-    </li>
-</ul>
+    <p>در حال انتقال به نقشه راه امنیت سایبری نویدیار</p>
+    <a id="roadmap" href="roadmaps/cybersecurity/">باز کردن نقشه راه امنیت سایبری</a>
 </main>
+<script>
+    const roadmap = new URL(document.getElementById("roadmap").href);
+    roadmap.search = window.location.search;
+    roadmap.hash = window.location.hash;
+    window.location.replace(roadmap.href);
+</script>
 </body>
 </html>
