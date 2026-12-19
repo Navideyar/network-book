@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>جزوه فارسی CEH v13 | نویدیار</title>
     <meta name="description" content="وب بوک فارسی CEH نسخه ۱۳ برای مطالعه و مرور مفاهیم امنیت سایبری و سرفصل های دوره هکر قانون مند.">
     <link rel="canonical" href="https://navidyar.ir/ceh/">
@@ -434,16 +434,25 @@ table strong{background:none;padding:0}
   .box,.quiz-card,.summary-box,.slide-fig,.table-wrap{break-inside:avoid}
 }
 </style>
+    <link rel="stylesheet" href="../assets/course-reader-nav.css">
+    <script src="../assets/course-reader-nav.js"></script>
 </head>
 
 <body>
 
-    <nav class="navbar">
+    <nav class="navbar" aria-label="ناوبری درسنامه CEH v13">
         <div class="brand">
             <div class="brand-icon"><i class="fas fa-terminal"></i></div>
             <span>ZeroDay · CEH v13</span>
         </div>
-        <div class="nav-spacer"></div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+        </div>
         <div class="font-ctrl" role="group" aria-label="اندازه فونت">
             <button class="theme-btn sm" onclick="changeFont(-1)" title="کوچک‌تر کردن متن" aria-label="کوچک‌تر کردن متن">آ</button>
             <button class="theme-btn lg" onclick="changeFont(1)" title="بزرگ‌تر کردن متن" aria-label="بزرگ‌تر کردن متن">آ</button>
@@ -474,6 +483,29 @@ table strong{background:none;padding:0}
     </aside>
 
     <main class="main" id="mainContent"></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل CEH v13">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <button type="button" data-reader-toc onclick="openSidebar()">فهرست مطالب</button>
+                <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+                <button type="button" onclick="changeFont(-1)">کوچک کردن متن</button>
+                <button type="button" onclick="changeFont(1)">بزرگ کردن متن</button>
+            </div>
+        </details>
+    </nav>
+
 
     <div class="lightbox" id="lightbox" aria-hidden="true">
         <button class="lightbox-x" id="lightboxClose" aria-label="بستن"><i class="fas fa-times"></i></button>
@@ -15627,6 +15659,7 @@ openssl s_client -connect example.com:443</code></pre>
         function showSection(index) {
             if (index < 0 || index >= allSections.length) return;
             currentIndex = index;
+            syncCourseNavigation?.(allSections[index]);
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             const target = document.getElementById(allSections[index].id);
             if (target) target.classList.add('active');
@@ -15776,6 +15809,7 @@ openssl s_client -connect example.com:443</code></pre>
         wrapTables();
         enhanceHeadings();
         enhanceSlides();
+        const syncCourseNavigation = window.setupCourseReaderNavigation?.(allSections, showSection);
         showSection(0); // شروع از جلسه ۱
     </script>
 

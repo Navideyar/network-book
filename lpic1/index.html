@@ -6,7 +6,7 @@
          شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
          ============================================================ -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>جزوه فارسی لینوکس و آموزش LPIC-1 | نویدیار</title>
     <meta name="description" content="جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.">
     <link rel="canonical" href="https://navidyar.ir/lpic1/">
@@ -1072,6 +1072,8 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../assets/course-reader-nav.css">
+    <script src="../assets/course-reader-nav.js"></script>
 </head>
 
 <body>
@@ -1079,12 +1081,22 @@
     <!-- ============================================================
     بخش ۲۰ – نوار ناوبری (HTML)
     ============================================================ -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
         <div class="brand">
             <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
             <span>ZeroDay · LPIC-1 </span>
         </div>
-        <div class="nav-spacer"></div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+            <a href="../lpic1-exercises/">تمرین</a>
+            <a href="../lpic1-review/">مرور</a>
+            <a href="../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
         <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
             <i class="fas fa-moon theme-icon"></i>
         </button>
@@ -1126,6 +1138,30 @@
     بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
     ============================================================ -->
     <main class="main" id="mainContent"></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <button type="button" data-reader-toc onclick="openSidebar()">فهرست مطالب</button>
+                <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+                <a href="../lpic1-exercises/">تمرین</a>
+                <a href="../lpic1-review/">مرور</a>
+                <a href="../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
 
     <!-- ============================================================
     بخش ۲۶ – جاوااسکریپت (JavaScript)
@@ -41869,6 +41905,7 @@ DISPLAY                                     │
             if (index < 0 || index >= allSections.length) return;
 
             currentIndex = index;
+            syncCourseNavigation?.(allSections[index]);
 
             // مخفی کردن همه بخش‌ها و نمایش بخش انتخاب‌شده
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -42001,6 +42038,7 @@ DISPLAY                                     │
         buildTOC();
         buildSections();
         wrapTables();
+        const syncCourseNavigation = window.setupCourseReaderNavigation?.(allSections, showSection);
         showSection(0);
     </script>
 

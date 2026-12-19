@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>جزوه فارسی MCSA و مدیریت ویندوز سرور | نویدیار</title>
     <meta name="description" content="با وب بوک فارسی MCSA، مباحث مدیریت سرور و مفاهیم مرتبط با ویندوز سرور را مطالعه کنید.">
     <link rel="canonical" href="https://navidyar.ir/mcsa/">
@@ -332,17 +332,26 @@ details.content-details[open] summary{margin-bottom:12px;padding-bottom:10px;bor
 }
 
     </style>
+    <link rel="stylesheet" href="../assets/course-reader-nav.css">
+    <script src="../assets/course-reader-nav.js"></script>
 </head>
 
 <body>
 
     <!-- نوار ناوبری -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="ناوبری درسنامه MCSA">
         <div class="brand">
             <div class="brand-icon"><i class="fab fa-windows"></i></div>
             <span>ZeroDay · MCSA</span>
         </div>
-        <div class="nav-spacer"></div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+        </div>
         <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم" aria-label="تغییر تم">
             <i class="fas fa-moon theme-icon"></i>
         </button>
@@ -374,6 +383,27 @@ details.content-details[open] summary{margin-bottom:12px;padding-bottom:10px;bor
 
     <!-- محتوای اصلی -->
     <main class="main" id="mainContent"></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل MCSA">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <button type="button" data-reader-toc onclick="openSidebar()">فهرست مطالب</button>
+                <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
 
     <script>
         // ============================================================
@@ -5524,6 +5554,7 @@ Forwarder / Upstream DNS
         function showSection(index) {
             if (index < 0 || index >= allSections.length) return;
             currentIndex = index;
+            syncCourseNavigation?.(allSections[index]);
 
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             const target = document.getElementById(allSections[index].id);
@@ -5657,6 +5688,7 @@ Forwarder / Upstream DNS
         buildTOC();
         buildSections();
         wrapTables();
+        const syncCourseNavigation = window.setupCourseReaderNavigation?.(allSections, showSection);
         showSection(0);
     </script>
 

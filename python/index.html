@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>جزوه دوره پایتون و آموزش گام به گام | نویدیار</title>
     <meta name="description" content="جزوه فارسی دوره پایتون برای یادگیری مفاهیم برنامه نویسی، اجرای اولین برنامه و مرور مثال های کد.">
     <link rel="canonical" href="https://navidyar.ir/python/">
@@ -1335,17 +1335,28 @@
 }
 </style>
 
+    <link rel="stylesheet" href="../assets/course-reader-nav.css">
+    <script src="../assets/course-reader-nav.js"></script>
 </head>
 
 <body>
 
     <!-- نوار بالا -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="ناوبری درسنامه Python">
         <div class="brand">
             <div class="brand-icon"><i class="fab fa-python"></i></div>
             <span>دوره Python · ZeroDay</span>
         </div>
-        <div class="nav-spacer"></div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+            <a href="../python-exercises/">تمرین</a>
+            <a href="../finall-quiz-python/">آزمون نهایی</a>
+        </div>
         <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
             <i class="fas fa-moon theme-icon"></i>
         </button>
@@ -1377,6 +1388,29 @@
 
     <!-- محتوای اصلی -->
     <main class="main" id="mainContent"></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل Python">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <button type="button" data-reader-toc onclick="openSidebar()">فهرست مطالب</button>
+                <a href="../roadmaps/cybersecurity/">نقشه راه</a>
+                <a href="../python-exercises/">تمرین</a>
+                <a href="../finall-quiz-python/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
 
     <script>
         // ============================================================
@@ -40657,6 +40691,7 @@ Regex یک ابزار برای کار با <strong>الگوی متن</strong> ا
             if (index < 0 || index >= allSections.length) return;
 
             currentIndex = index;
+            syncCourseNavigation?.(allSections[index]);
 
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             const target = document.getElementById(allSections[index].id);
@@ -40794,6 +40829,7 @@ Regex یک ابزار برای کار با <strong>الگوی متن</strong> ا
         wrapTables();
         // Highlight all static code blocks after content is built
         setTimeout(function() { highlightCodeBlocks(document); }, 100);
+        const syncCourseNavigation = window.setupCourseReaderNavigation?.(allSections, showSection);
         showSection(0);
     </script>
 <!-- ===== اسکریپت‌های ویرایشگر ===== -->
