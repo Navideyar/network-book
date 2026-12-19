@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>man + آشنایی با ویرایش فایل | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «man + آشنایی با ویرایش فایل» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/command-line/man/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/command-line/man/">
+    <meta property="og:title" content="man + آشنایی با ویرایش فایل | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «man + آشنایی با ویرایش فایل» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/command-line/man/#page","url":"https://navidyar.ir/lpic1/command-line/man/","name":"man + آشنایی با ویرایش فایل | لینوکس LPIC-1 نویدیار","description":"درس «man + آشنایی با ویرایش فایل» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/command-line/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/command-line/man/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/command-line/man/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/command-line/man/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"کار با خط فرمان","item":"https://navidyar.ir/lpic1/command-line/"},{"@type":"ListItem","position":4,"name":"man + آشنایی با ویرایش فایل","item":"https://navidyar.ir/lpic1/command-line/man/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/command-line/man/#lesson","name":"man + آشنایی با ویرایش فایل","url":"https://navidyar.ir/lpic1/command-line/man/","description":"درس «man + آشنایی با ویرایش فایل» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch1-5"><div class="section active" id="ch1-5">
+<div class="section-header">
+    <div class="section-badge">۱</div>
+    <div>
+        <h1>man + آشنایی با ویرایش فایل</h1>
+        <div class="meta">کار با خط فرمان · بخش ۵ از ۱۴</div>
+    </div>
+</div>
+
+<p>در جلسات قبل با دستورات پایه لینوکس آشنا شدیم. اما یک سؤال مهم وجود دارد:</p>
+<blockquote>اگر دستور جدیدی دیدیم و نحوه استفاده از آن را بلد نبودیم، چه کار کنیم؟</blockquote>
+<p>در لینوکس تقریباً برای هر دستور یک راهنما وجود دارد. در این جلسه یاد می‌گیریم چگونه از این راهنماها استفاده کنیم و همچنین با ویرایشگرهای متنی لینوکس آشنا می‌شویم.</p>
+
+<h2>دریافت راهنما در لینوکس</h2>
+<p>لینوکس چند روش مختلف برای دریافت راهنمای دستورات در اختیار ما قرار می‌دهد. مهم‌ترین آن‌ها عبارتند از:</p>
+<ul>
+    <li><code>--help</code></li>
+    <li><code>-h</code></li>
+    <li><code>man</code></li>
+    <li><code>help</code></li>
+</ul>
+
+<h3>استفاده از <code>--help</code></h3>
+<p>بیشتر دستورات لینوکس از گزینه <code>--help</code> پشتیبانی می‌کنند.</p>
+<p>ساختار:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block">command --help</div></div>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ls --help</div></div>
+<p>یا</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">cp --help</div></div>
+<p>نمونه خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Usage: ls [OPTION]... [FILE]...
+List information about the FILEs...</div></div>
+<p>این روش یک راهنمای <strong>کوتاه و سریع</strong> ارائه می‌دهد.</p>
+
+<h3>استفاده از <code>-h</code></h3>
+<p>بعضی از برنامه‌ها از گزینه <code>-h</code> نیز استفاده می‌کنند.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">tar -h</div></div>
+<p>یا</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ssh -h</div></div>
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>نکته</strong>همه دستورات از <code>-h</code> پشتیبانی نمی‌کنند، بنابراین همیشه مطمئن‌ترین گزینه <code>--help</code> است.</div></div>
+
+<h3>مقایسه <code>-h</code> و <code>--help</code></h3>
+<table>
+<thead><tr><th>گزینه</th><th>کاربرد</th></tr></thead>
+<tbody>
+<tr><td><code>--help</code></td><td>راهنمای خلاصه (رایج‌تر)</td></tr>
+<tr><td><code>-h</code></td><td>راهنمای خلاصه (در برخی برنامه‌ها)</td></tr>
+</tbody>
+</table>
+
+<h2>دستور <code>man</code></h2>
+<p>اگر به توضیحات کامل یک دستور نیاز داشته باشیم، از <code>man</code> استفاده می‌کنیم.</p>
+<p><code>man</code> مخفف <strong>Manual</strong> است.</p>
+<p>ساختار:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block">man command</div></div>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">man ls</div></div>
+<p>یا</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">man cp</div></div>
+
+<h3>محیط <code>man</code></h3>
+<p>با اجرای دستور <code>man ls</code> صفحه‌ای مشابه زیر مشاهده می‌کنید:</p>
+<div class="code-container"><span class="code-label">نمونه</span><div class="code-block no-prompt">NAME
+SYNOPSIS
+DESCRIPTION
+OPTIONS
+...</div></div>
+<p>این صفحه شامل توضیح کامل دستور، گزینه‌ها و مثال‌ها است.</p>
+
+<h3>کلیدهای مهم در <code>man</code></h3>
+<table>
+<thead><tr><th>کلید</th><th>عملکرد</th></tr></thead>
+<tbody>
+<tr><td><code>↑</code> / <code>↓</code></td><td>حرکت بین خطوط</td></tr>
+<tr><td><code>Page Up</code> / <code>Page Down</code></td><td>جابه‌جایی بین صفحات</td></tr>
+<tr><td><code>/</code></td><td>جستجوی یک عبارت</td></tr>
+<tr><td><code>n</code></td><td>نتیجه بعدی جستجو</td></tr>
+<tr><td><code>q</code></td><td>خروج از <code>man</code></td></tr>
+</tbody>
+</table>
+<p>مثال: اگر داخل <code>man</code> بنویسید <code>/search</code>، عبارت موردنظر جستجو می‌شود.</p>
+
+<h3>تفاوت <code>man</code> و <code>--help</code></h3>
+<table>
+<thead><tr><th><code>--help</code></th><th><code>man</code></th></tr></thead>
+<tbody>
+<tr><td>خلاصه</td><td>کامل</td></tr>
+<tr><td>سریع</td><td>جزئیات بیشتر</td></tr>
+<tr><td>مناسب یادآوری</td><td>مناسب یادگیری</td></tr>
+</tbody>
+</table>
+
+<h2>دستور <code>help</code></h2>
+<p>برخی دستورات، <strong>Built-in</strong> هستند؛ یعنی توسط خود Shell اجرا می‌شوند و فایل اجرایی جداگانه ندارند.</p>
+<p>برای مشاهده راهنمای این دستورات از <code>help</code> استفاده می‌کنیم.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">help cd</div></div>
+<p>یا</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">help export</div></div>
+
+<h3>تفاوت <code>help</code> و <code>man</code></h3>
+<table>
+<thead><tr><th>دستور</th><th>کاربرد</th></tr></thead>
+<tbody>
+<tr><td><code>help</code></td><td>راهنمای دستورات داخلی Shell</td></tr>
+<tr><td><code>man</code></td><td>راهنمای دستورات سیستم</td></tr>
+</tbody>
+</table>
+
+<h2>اهمیت ویرایش فایل‌ها</h2>
+<p>یکی از مهم‌ترین مهارت‌های یک مدیر سیستم لینوکس، ویرایش فایل‌های متنی است.</p>
+<p>در لینوکس تقریباً همه تنظیمات داخل فایل ذخیره می‌شوند. برای مثال:</p>
+<ul>
+    <li>تنظیمات شبکه</li>
+    <li>تنظیمات SSH</li>
+    <li>تنظیمات کاربران</li>
+    <li>تنظیمات سرویس‌ها</li>
+    <li>فایل‌های لاگ</li>
+</ul>
+<p>همگی فایل متنی هستند.</p>
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>Everything is a File</strong>تقریباً همه چیز در لینوکس به شکل فایل قابل دسترسی است.</div></div>
+
+<h3>چرا باید ویرایش فایل را یاد بگیریم؟</h3>
+<p>در کار روزمره بارها مجبور خواهید شد:</p>
+<ul>
+    <li>تنظیمات را تغییر دهید.</li>
+    <li>یک فایل پیکربندی را اصلاح کنید.</li>
+    <li>متنی را جستجو کنید.</li>
+    <li>عبارتی را جایگزین کنید.</li>
+</ul>
+<p>این مهارت در آزمون LPIC-1 و همچنین در محیط کاری بسیار مهم است.</p>
+
+<h2>ویرایشگرهای متنی لینوکس</h2>
+<p>دو ویرایشگر متنی رایج در لینوکس عبارتند از:</p>
+<ul>
+    <li><code>vi</code> / <code>vim</code></li>
+    <li><code>nano</code></li>
+</ul>
+
+<h3>ویرایشگر <code>vi</code></h3>
+<p>قدیمی‌ترین و معروف‌ترین ویرایشگر لینوکس است.</p>
+<p>ویژگی‌ها:</p>
+<ul>
+    <li>بسیار سریع</li>
+    <li>روی تقریباً همه توزیع‌های لینوکس وجود دارد.</li>
+    <li>مناسب مدیران سیستم</li>
+</ul>
+<p><code>vi</code> دارای حالت‌های مختلف است؛ مهم‌ترین آن‌ها:</p>
+<ul>
+    <li>حالت فرمان (Command Mode)</li>
+    <li>حالت درج متن (Insert Mode)</li>
+</ul>
+<p>در جلسه بعد به‌صورت کامل با <code>vi</code> کار خواهیم کرد.</p>
+
+<h3>ویرایشگر <code>vim</code></h3>
+<p><code>vim</code> نسخه پیشرفته‌تر <code>vi</code> است.</p>
+<p>مزایا:</p>
+<ul>
+    <li>امکانات بیشتر</li>
+    <li>رنگ‌بندی کدها</li>
+    <li>جستجوی بهتر</li>
+    <li>قابلیت‌های بیشتر برای برنامه‌نویسی</li>
+</ul>
+<p>در بسیاری از سیستم‌ها، دستور <code>vi</code> در واقع <code>vim</code> را اجرا می‌کند.</p>
+
+<h3>ویرایشگر <code>nano</code></h3>
+<p><code>nano</code> یک ویرایشگر ساده و مناسب کاربران مبتدی است.</p>
+<p>مزایا:</p>
+<ul>
+    <li>یادگیری آسان</li>
+    <li>نمایش کلیدهای میانبر در پایین صفحه</li>
+    <li>مناسب برای ویرایش‌های سریع</li>
+</ul>
+<p>در جلسه ۷ به‌طور کامل با آن آشنا می‌شویم.</p>
+
+<h3>مقایسه <code>vi</code> و <code>nano</code></h3>
+<table>
+<thead><tr><th>ویژگی</th><th>vi / vim</th><th>nano</th></tr></thead>
+<tbody>
+<tr><td>یادگیری</td><td>سخت‌تر</td><td>آسان‌تر</td></tr>
+<tr><td>امکانات</td><td>بسیار زیاد</td><td>پایه</td></tr>
+<tr><td>مناسب آزمون LPIC-1</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐</td></tr>
+</tbody>
+</table>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته LPIC-1</strong>در Shellهای مختلف مانند bash و csh روش تعریف متغیر متفاوت است. اما در آزمون LPIC-1 معمولاً منظور Bash است.</div></div>
+
+<h2>چگونه مهارت خود را افزایش دهیم؟</h2>
+<p>برای حرفه‌ای شدن در لینوکس:</p>
+<ul>
+    <li>✔ یک ویرایشگر را انتخاب کنید.</li>
+    <li>✔ هر روز با همان ویرایشگر کار کنید.</li>
+    <li>✔ میانبرهای آن را یاد بگیرید.</li>
+    <li>✔ سعی کنید کارها را سریع‌تر انجام دهید.</li>
+    <li>✔ اگر دیدید کاری را چند بار تکرار می‌کنید، بررسی کنید آیا میانبر یا روش بهتری وجود دارد یا خیر.</li>
+</ul>
+<p>با گذشت زمان سرعت و دقت شما به شکل محسوسی افزایش پیدا می‌کند.</p>
+
+<div class="summary-box">
+<h3>🎯 نکات مهم LPIC-1</h3>
+<ul>
+    <li>⭐ برای مشاهده راهنمای سریع دستورات از <code>command --help</code> استفاده کنید.</li>
+    <li>⭐ برای مطالعه کامل یک دستور: <code>man command</code></li>
+    <li>⭐ برای راهنمای دستورات داخلی Bash: <code>help command</code></li>
+    <li>⭐ مهم‌ترین ویرایشگر آزمون LPIC-1: <code>vi / vim</code></li>
+    <li>⭐ ویرایش فایل‌های متنی یکی از مهارت‌های اصلی مدیر سیستم لینوکس است.</li>
+</ul>
+</div>
+
+<h2>🧪 تمرین</h2>
+<h3>تمرین ۱</h3>
+<p>راهنمای دستور <code>ls</code> را مشاهده کنید.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">ls --help</div></div>
+
+<h3>تمرین ۲</h3>
+<p>دفترچه راهنمای <code>cp</code> را باز کنید.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">man cp</div></div>
+<p>سپس با کلید <code>q</code> خارج شوید.</p>
+
+<h3>تمرین ۳</h3>
+<p>راهنمای دستور داخلی <code>cd</code> را مشاهده کنید.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">help cd</div></div>
+
+<h3>تمرین ۴</h3>
+<p>راهنمای دستور <code>export</code> را مشاهده کنید.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">help export</div></div>
+
+<h3>تمرین ۵</h3>
+<p>بررسی کنید آیا سیستم شما از <code>vi</code> و <code>nano</code> پشتیبانی می‌کند.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">vi
+nano</div></div>
+<p>(در صورت اجرا، بدون تغییر فایل از برنامه خارج شوید.)</p>
+
+<h2>خودآزمایی</h2>
+<div class="quiz-card"><p>❓ تست ۱: کدام دستور دفترچه راهنمای کامل دستور <code>ls</code> را نمایش می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>help ls</code></button>
+    <button onclick="selectOption(this)">ب) <code>man ls</code></button>
+    <button onclick="selectOption(this)">ج) <code>ls -h</code></button>
+    <button onclick="selectOption(this)">د) <code>history ls</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br><code>man</code> دفترچه راهنمای کامل را نمایش می‌دهد. <code>help</code> بیشتر برای دستورات داخلی Shell است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: برای مشاهده راهنمای سریع یک دستور معمولاً از کدام گزینه استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>--help</code></button>
+    <button onclick="selectOption(this)">ب) <code>-v</code></button>
+    <button onclick="selectOption(this)">ج) <code>-r</code></button>
+    <button onclick="selectOption(this)">د) <code>-x</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: الف</strong><br>رایج‌ترین گزینه برای نمایش راهنمای خلاصه، <code>--help</code> است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: دستور <code>help</code> بیشتر برای چه نوع دستوراتی استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) دستورات شبکه</button>
+    <button onclick="selectOption(this)">ب) دستورات داخلی Shell (Built-in)</button>
+    <button onclick="selectOption(this)">ج) فایل‌های متنی</button>
+    <button onclick="selectOption(this)">د) سرویس‌های Systemd</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br><code>help</code> راهنمای دستورات داخلی Bash مانند <code>cd</code> و <code>export</code> را نمایش می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: کدام ویرایشگر تقریباً روی همه سیستم‌های لینوکسی وجود دارد و در آزمون LPIC-1 اهمیت بیشتری دارد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) Nano</button>
+    <button onclick="selectOption(this)">ب) Gedit</button>
+    <button onclick="selectOption(this)">ج) vi</button>
+    <button onclick="selectOption(this)">د) VS Code</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>vi</code> استانداردترین ویرایشگر لینوکس است و یادگیری آن برای آزمون LPIC-1 ضروری است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: کدام عبارت درباره ویرایش فایل‌ها در لینوکس صحیح است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) فقط فایل‌های متنی قابل ویرایش هستند.</button>
+    <button onclick="selectOption(this)">ب) برای مدیریت لینوکس نیازی به ویرایش فایل‌ها نیست.</button>
+    <button onclick="selectOption(this)">ج) بسیاری از تنظیمات سیستم و سرویس‌ها در فایل‌های متنی ذخیره می‌شوند.</button>
+    <button onclick="selectOption(this)">د) تنظیمات فقط از طریق محیط گرافیکی انجام می‌شوند.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br>بخش بزرگی از پیکربندی لینوکس از طریق ویرایش فایل‌های متنی انجام می‌شود؛ به همین دلیل کار با ویرایشگرها یکی از مهارت‌های کلیدی مدیر سیستم است.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>جمع‌بندی جلسه ۵</strong><br>
+مهم‌ترین دستورات این جلسه:
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">command --help  → نمایش راهنمای سریع یک دستور
+man command     → نمایش دفترچه راهنمای کامل
+help command    → نمایش راهنمای دستورات داخلی Bash</div></div>
+همچنین یاد گرفتیم که:
+<ul>
+    <li><code>man</code> برای مطالعه کامل دستورات استفاده می‌شود.</li>
+    <li><code>help</code> مخصوص دستورات Built-in است.</li>
+    <li>ویرایش فایل‌های متنی یکی از مهم‌ترین مهارت‌های لینوکس است.</li>
+    <li><code>vi/vim</code> و <code>nano</code> دو ویرایشگر اصلی لینوکس هستند که در جلسات بعد به‌صورت عملی با آن‌ها کار خواهیم کرد.</li>
+</ul>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/command-line/variable-history/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/command-line/vi/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

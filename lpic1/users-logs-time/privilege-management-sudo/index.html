@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Privilege Management — مدیریت دسترسی با sudo | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Privilege Management — مدیریت دسترسی با sudo» از فصل «مدیریت کاربران، لاگ و سرور زمان» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/">
+    <meta property="og:title" content="Privilege Management — مدیریت دسترسی با sudo | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Privilege Management — مدیریت دسترسی با sudo» از فصل «مدیریت کاربران، لاگ و سرور زمان» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/#page","url":"https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/","name":"Privilege Management — مدیریت دسترسی با sudo | لینوکس LPIC-1 نویدیار","description":"درس «Privilege Management — مدیریت دسترسی با sudo» از فصل «مدیریت کاربران، لاگ و سرور زمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/users-logs-time/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"مدیریت کاربران، لاگ و سرور زمان","item":"https://navidyar.ir/lpic1/users-logs-time/"},{"@type":"ListItem","position":4,"name":"Privilege Management — مدیریت دسترسی با sudo","item":"https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/#lesson","name":"Privilege Management — مدیریت دسترسی با sudo","url":"https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/","description":"درس «Privilege Management — مدیریت دسترسی با sudo» از فصل «مدیریت کاربران، لاگ و سرور زمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch7-2"><div class="section active" id="ch7-2">
+<div class="section-header">
+    <div class="section-badge">۷</div>
+    <div>
+        <h1>Privilege Management — <code>sudo</code></h1>
+        <div class="meta">مدیریت کاربران، لاگ و سرور زمان · بخش ۲ از ۴</div>
+    </div>
+</div>
+
+<h2>اهداف یادگیری</h2>
+<p>در پایان این جلسه باید بتوانی:</p>
+<ol>
+    <li>مفهوم <strong>Privilege</strong> و تفاوت User عادی با <code>root</code> را توضیح بدهی.</li>
+    <li>دلیل استفاده از <code>sudo</code> به‌جای Login دائمی با <code>root</code> را درک کنی.</li>
+    <li>ساختار و منطق فایل <code>/etc/sudoers</code> را بشناسی.</li>
+    <li>با <code>visudo</code> و Syntax اصلی <code>sudoers</code> کار کنی.</li>
+    <li>دسترسی <code>sudo</code> را برای User و Group در حد LPIC-1 تنظیم و عیب‌یابی کنی.</li>
+</ol>
+
+<h2>معرفی جلسه</h2>
+<p>در جلسه قبل یاد گرفتیم:</p>
+<div class="code-container"><span class="code-label">مرور</span><div class="code-block no-prompt">User
+  ↓
+UID
+  ↓
+Group</div></div>
+<p>اما حالا سؤال طبیعی بعدی این است:</p>
+<blockquote>اگر <code>ali</code> یک User عادی باشد، چگونه می‌تواند یک دستور مدیریتی مثل <code>systemctl restart ...</code> را اجرا کند؟</blockquote>
+<p>اینجاست که <strong>Privilege Management</strong> وارد می‌شود.</p>
+<p>مدل کلی:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Normal User
+     │
+     │ sudo
+     ▼
+Privilege Elevation
+     │
+     ▼
+Command as root</div></div>
+<p>هدف <code>sudo</code> این نیست که User را برای همیشه تبدیل به <code>root</code> کند؛ بلکه اجازه می‌دهد <strong>یک دستور مشخص را با Privilege بالاتر اجرا کند</strong>.</p>
+
+<h2>Privilege یعنی چه؟ ⭐⭐⭐</h2>
+<p>Privilege یعنی سطح دسترسی User برای انجام عملیات مختلف روی سیستم.</p>
+<p>یک User عادی معمولاً نمی‌تواند هر کاری انجام دهد:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">systemctl restart sshd</div></div>
+<p>ممکن است با خطای Permission مواجه شود.</p>
+<p>اما:</p>
+<div class="code-container"><span class="code-label">با sudo</span><div class="code-block">sudo systemctl restart sshd</div></div>
+<p>می‌تواند دستور را با Privilege مناسب اجرا کند؛ البته فقط اگر User مجاز به استفاده از آن باشد.</p>
+
+<h2>چرا با root کار نکنیم؟ ⭐⭐⭐</h2>
+<p>فرض کن Administrator همیشه با:</p>
+<div class="code-container"><span class="code-label">root</span><div class="code-block no-prompt">root</div></div>
+<p>کار کند.</p>
+<p>در این حالت یک اشتباه ساده مثل:</p>
+<div class="code-container"><span class="code-label">خطرناک</span><div class="code-block">rm -rf ...</div></div>
+<p>می‌تواند خسارت بسیار زیادی ایجاد کند.</p>
+<p>اما با <code>sudo</code>:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Normal User
+     │
+     ├── command 1 → normal privilege
+     ├── command 2 → normal privilege
+     └── sudo command → elevated privilege</div></div>
+<p>Privilege فقط زمانی بالا می‌رود که لازم باشد.</p>
+<p>مزایای مهم:</p>
+<ul>
+    <li>کاهش استفاده مستقیم از <code>root</code></li>
+    <li>کنترل بهتر دسترسی</li>
+    <li>امکان محدود کردن دستورات</li>
+    <li>ثبت فعالیت‌های مدیریتی</li>
+</ul>
+
+<h2><code>sudo</code> دقیقاً چه کار می‌کند؟ ⭐⭐⭐</h2>
+<p><code>sudo</code> مخفف:</p>
+<blockquote><strong>superuser do</strong></blockquote>
+<p>است.</p>
+<p>وقتی می‌نویسی:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo command</div></div>
+<p>درخواست اجرای <code>command</code> با Privilege بالاتر ایجاد می‌کنی.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">sudo systemctl restart cups</div></div>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">User
+ │
+ │ sudo
+ ▼
+sudo Policy
+ │
+ ├── Allowed? → Yes → Execute
+ │
+ └── Allowed? → No  → Deny</div></div>
+<p>بنابراین <code>sudo</code> فقط یک دستور نیست؛ پشت آن یک <strong>Policy</strong> وجود دارد که مشخص می‌کند چه کسی چه کاری می‌تواند انجام دهد.</p>
+
+<h2><code>sudo</code> User را به root تبدیل نمی‌کند ⭐⭐⭐</h2>
+<p>این نکته مهم است.</p>
+<p>وقتی:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo systemctl restart sshd</div></div>
+<p>را اجرا می‌کنی، User همچنان همان User است.</p>
+<p>فقط همان Command با Privilege بالاتر اجرا می‌شود.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">ali
+ │
+ ├── ls
+ │    → ali
+ │
+ └── sudo systemctl ...
+      → elevated privilege</div></div>
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br><code>sudo</code> را این‌طور تصور کن:<br><strong>Run a command with elevated privileges</strong><br>نه:<br>تبدیل دائمی User به root.</div></div>
+
+<h2>چه کسی اجازه استفاده از <code>sudo</code> دارد؟ ⭐⭐⭐</h2>
+<p>هر User به‌صورت خودکار نمی‌تواند از <code>sudo</code> استفاده کند.</p>
+<p>مجوزها از طریق Configuration مربوط به <code>sudo</code> تعیین می‌شوند.</p>
+<p>فایل اصلی:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">/etc/sudoers</div></div>
+
+<h2><code>/etc/sudoers</code> ⭐⭐⭐</h2>
+<p>فایل:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">/etc/sudoers</div></div>
+<p>Policy مربوط به <code>sudo</code> را مشخص می‌کند.</p>
+<p>مثلاً یک Rule می‌تواند مفهومی شبیه این باشد:</p>
+<div class="code-container"><span class="code-label">Rule</span><div class="code-block no-prompt">ali ALL=(ALL) ALL</div></div>
+<p>یعنی <code>ali</code> می‌تواند طبق این Rule از <code>sudo</code> برای اجرای دستورات مجاز استفاده کند.</p>
+<p>ساختار کلی Rule مهم است:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">WHO    WHERE    AS-WHO    WHAT</div></div>
+<p>یا:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">User/Group
+    │
+    ↓
+Host
+    │
+    ↓
+Run as User
+    │
+    ↓
+Commands</div></div>
+
+<h2>Syntax اصلی sudoers ⭐⭐⭐</h2>
+<p>فرمت رایج:</p>
+<div class="code-container"><span class="code-label">فرمت</span><div class="code-block no-prompt">User Host=(Runas) Commands</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">ali ALL=(ALL) ALL</div></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>بخش</th><th>معنی</th></tr></thead>
+<tbody>
+<tr><td><code>ali</code></td><td>چه کسی؟</td></tr>
+<tr><td><code>ALL</code></td><td>روی کدام Host؟</td></tr>
+<tr><td><code>(ALL)</code></td><td>به نام چه Userی اجرا کند؟</td></tr>
+<tr><td><code>ALL</code></td><td>چه دستورهایی؟</td></tr>
+</tbody>
+</table>
+</div>
+<p>برای LPIC-1 باید این ساختار را بفهمی.</p>
+
+<h2>یک مثال محدودتر</h2>
+<p>فرض کن می‌خواهیم <code>ali</code> فقط بتواند <code>systemctl restart nginx</code> را با Privilege بالاتر اجرا کند.</p>
+<p>می‌توان Rule محدودتری نوشت، مانند:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">ali ALL=(root) /usr/bin/systemctl restart nginx</div></div>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">ali
+ │
+ └── sudo
+      │
+      └── systemctl restart nginx</div></div>
+<p>اما:</p>
+<div class="code-container"><span class="code-label">ممنوع</span><div class="code-block">sudo systemctl stop nginx</div></div>
+<p>لزوماً مجاز نخواهد بود.</p>
+<p>این یکی از مزایای مهم <code>sudo</code> است:</p>
+<blockquote>می‌توان Privilege را <strong>دقیقاً به عملیات موردنیاز</strong> محدود کرد.</blockquote>
+
+<h2>چرا نباید <code>/etc/sudoers</code> را با ویرایشگر معمولی تغییر دهیم؟ ⭐⭐⭐</h2>
+<p>ممکن است وسوسه شوی:</p>
+<div class="code-container"><span class="code-label">روش اشتباه</span><div class="code-block">sudo nano /etc/sudoers</div></div>
+<p>اما روش استاندارد:</p>
+<div class="code-container"><span class="code-label">روش صحیح</span><div class="code-block">sudo visudo</div></div>
+<p>است.</p>
+<p><code>visudo</code> برای ویرایش امن <code>sudoers</code> طراحی شده و Syntax فایل را بررسی می‌کند.</p>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">sudoers
+   ↑
+ visudo
+   │
+   ├── Edit
+   └── Syntax Check</div></div>
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br>اگر سؤال بپرسد:<br>بهترین روش ویرایش <code>/etc/sudoers</code> چیست؟<br>پاسخ:<br><code>visudo</code></div></div>
+
+<h2>چرا Syntax Check مهم است؟</h2>
+<p>فرض کن یک اشتباه Syntax در <code>sudoers</code> ایجاد کنی.</p>
+<p>در نتیجه ممکن است Policy مربوط به <code>sudo</code> دچار مشکل شود.</p>
+<p><code>visudo</code> قبل از اعمال تغییرات، Syntax را بررسی می‌کند.</p>
+<p>پس:</p>
+<div class="code-container"><span class="code-label">زنجیره</span><div class="code-block no-prompt">Wrong syntax
+     ↓
+sudoers problem
+     ↓
+Privilege management problem</div></div>
+<p>بنابراین <code>visudo</code> یک ابزار مهم Administrator است.</p>
+
+<h2>Groupها و sudo ⭐⭐⭐</h2>
+<p>در جلسه قبل دیدیم User می‌تواند عضو چند Group باشد.</p>
+<p>حالا می‌توانیم به جای اینکه برای تک‌تک Userها Rule بنویسیم، برای یک Group Rule تعریف کنیم.</p>
+<p>در <code>sudoers</code>، Group با <code>%</code> مشخص می‌شود.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">%developers ALL=(ALL) ALL</div></div>
+<p>یعنی اعضای Group:</p>
+<div class="code-container"><span class="code-label">گروه</span><div class="code-block no-prompt">developers</div></div>
+<p>طبق این Rule می‌توانند از <code>sudo</code> استفاده کنند.</p>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">developers
+├── ali
+├── sara
+└── reza
+       │
+       ↓
+     sudo</div></div>
+<p>این روش برای مدیریت چند Administrator بسیار کاربردی است.</p>
+
+<h2>ارتباط جلسه قبل با این جلسه</h2>
+<p>حالا دو جلسه را به هم وصل کنیم:</p>
+<p>جلسه قبل:</p>
+<div class="code-container"><span class="code-label">جلسه ۱</span><div class="code-block no-prompt">User
+ ↓
+UID
+ ↓
+Group</div></div>
+<p>جلسه فعلی:</p>
+<div class="code-container"><span class="code-label">جلسه ۲</span><div class="code-block no-prompt">Group
+ ↓
+sudo Policy
+ ↓
+Privilege</div></div>
+<p>پس Group فقط برای Permission فایل‌ها نیست؛ می‌تواند در <strong>Privilege Management</strong> نیز نقش داشته باشد.</p>
+
+<h2>فایل‌های مهم sudo</h2>
+<p>در سیستم‌های رایج، علاوه بر:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">/etc/sudoers</div></div>
+<p>ممکن است Configurationهای جداگانه در:</p>
+<div class="code-container"><span class="code-label">مسیر</span><div class="code-block no-prompt">/etc/sudoers.d/</div></div>
+<p>قرار داشته باشند.</p>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">/etc/sudoers
+      │
+      └── include
+             │
+             ↓
+       /etc/sudoers.d/
+             ├── ...
+             └── ...</div></div>
+<p>این ساختار باعث می‌شود Ruleها را بتوان مرتب‌تر و جداگانه مدیریت کرد.</p>
+<p>برای LPIC-1 مهم است بدانی:</p>
+<div class="code-container"><span class="code-label">نکته</span><div class="code-block no-prompt">/etc/sudoers
+/etc/sudoers.d/</div></div>
+<p>هر دو می‌توانند در Configuration <code>sudo</code> نقش داشته باشند.</p>
+
+<h2>بررسی اینکه User چه sudoهایی دارد ⭐⭐⭐</h2>
+<p>یکی از دستورات مفید:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo -l</div></div>
+<p>است.</p>
+<p>یعنی:</p>
+<blockquote>List کردن sudo privileges مربوط به User.</blockquote>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">sudo -l</div></div>
+<p>ممکن است نشان دهد User چه دستورهایی را می‌تواند اجرا کند.</p>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">sudo -l
+   ↓
+"What am I allowed to sudo?"</div></div>
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br><code>sudo -l</code> را با <code>sudo -L</code> اشتباه نکن.<br>برای بررسی Privilegeهای User، گزینه مهم:<br><code>-l</code></div></div>
+
+<h2>اجرای Shell با Privilege بالاتر</h2>
+<p>یک سؤال مهم:</p>
+<blockquote>آیا می‌توان با <code>sudo</code> یک Shell با Privilege بالا گرفت؟</blockquote>
+<p>بله، مثلاً:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo -i</div></div>
+<p>می‌تواند یک Login Shell با هویت root ایجاد کند، اگر Policy اجازه دهد.</p>
+<p>پس تفاوت:</p>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">sudo command
+→ یک Command با Privilege بالاتر
+
+sudo -i
+→ ورود به یک root login shell</div></div>
+<p>در استفاده روزمره معمولاً بهتر است فقط همان دستوری را که نیاز داری با <code>sudo</code> اجرا کنی.</p>
+
+<h2><code>sudo -u</code> ⭐⭐</h2>
+<p>به‌صورت پیش‌فرض <code>sudo</code> معمولاً Command را با هویت <code>root</code> اجرا می‌کند، اما می‌توان User مقصد را مشخص کرد.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">sudo -u alice id</div></div>
+<p>یعنی:</p>
+<blockquote>دستور <code>id</code> را با هویت <code>alice</code> اجرا کن.</blockquote>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Current User
+     │
+     │ sudo -u alice
+     ↓
+   alice
+     │
+     ↓
+   command</div></div>
+<p>در سطح LPIC-1، شناخت مفهوم <code>-u</code> کافی و مهم است.</p>
+
+<h2>Password و sudo ⭐⭐⭐</h2>
+<p>در بسیاری از Configurationهای معمول، وقتی User از <code>sudo</code> استفاده می‌کند، ممکن است Password خودش درخواست شود.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo systemctl restart nginx</div></div>
+<p>ممکن است:</p>
+<div class="code-container"><span class="code-label">پیام</span><div class="code-block no-prompt">[sudo] password for ali:</div></div>
+<p>نمایش دهد.</p>
+<p>نکته مهم:</p>
+<blockquote>User معمولاً Password <strong>خودش</strong> را وارد می‌کند، نه Password root.</blockquote>
+<p>این یکی از تفاوت‌های مفهومی <code>sudo</code> با Login مستقیم به root است.</p>
+
+<h2>اعتبار زمانی sudo</h2>
+<p>بعد از وارد کردن Password، <code>sudo</code> معمولاً برای مدتی Credential را cache می‌کند تا User مجبور نباشد برای هر Command دوباره Password وارد کند.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">sudo command1
+sudo command2
+sudo command3</div></div>
+<p>ممکن است فقط اولین Command Password بخواهد.</p>
+<p>در سطح LPIC-1 لازم نیست وارد جزئیات Timeout Configuration شوی؛ فقط مفهوم <strong>credential caching</strong> را بدان.</p>
+
+<h2><code>sudo</code> و Audit ⭐⭐</h2>
+<p>یکی از مزایای <code>sudo</code> این است که استفاده از Privilegeها را می‌توان در لاگ‌ها ثبت کرد.</p>
+<p>این موضوع برای Administrator مهم است:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">User
+ ↓
+sudo
+ ↓
+Privileged Command
+ ↓
+Log / Audit</div></div>
+<p>بنابراین مشخص‌تر است که چه Userای یک عملیات مدیریتی انجام داده است.</p>
+<p>این موضوع با مبحث Log Management در جلسه بعد ارتباط پیدا خواهد کرد.</p>
+
+<h2>Troubleshooting — کاربر sudo ندارد</h2>
+<p>سناریو:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo systemctl restart sshd</div></div>
+<p>و User با خطایی شبیه عدم اجازه مواجه می‌شود.</p>
+<p>به ترتیب فکر کن.</p>
+
+<h3>مرحله ۱ — User چه کسی است؟</h3>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">id</div></div>
+
+<h3>مرحله ۲ — آیا sudo privilege دارد؟</h3>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo -l</div></div>
+
+<h3>مرحله ۳ — Groupهای User چیست؟</h3>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">id username</div></div>
+
+<h3>مرحله ۴ — Ruleهای sudo را بررسی کن</h3>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo visudo</div></div>
+<p>و در صورت نیاز فایل‌های:</p>
+<div class="code-container"><span class="code-label">مسیر</span><div class="code-block no-prompt">/etc/sudoers.d/</div></div>
+<p>را نیز بررسی کن.</p>
+<p>مدل Troubleshooting:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">User
+ ↓
+Group membership
+ ↓
+sudo Policy
+ ↓
+Allowed Command?
+ ↓
+Execute / Deny</div></div>
+
+<h2>سناریوی ترکیبی</h2>
+
+<h3>سناریو: تیم Administrator</h3>
+<p>فرض کن در Server گروهی به نام:</p>
+<div class="code-container"><span class="code-label">گروه</span><div class="code-block no-prompt">sysadmins</div></div>
+<p>داری.</p>
+<p>می‌خواهی Userهای این گروه بتوانند دستورات مدیریتی را با <code>sudo</code> اجرا کنند.</p>
+
+<h4>مرحله ۱ — بررسی Group</h4>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">getent group sysadmins</div></div>
+<p>فرض کنیم:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">sysadmins:x:1100:ali,sara</div></div>
+<p>پس:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">ali
+sara
+   ↓
+sysadmins</div></div>
+
+<h4>مرحله ۲ — ایجاد Rule</h4>
+<p>فایل <code>sudoers</code> را مستقیم با <code>nano</code> ویرایش نمی‌کنیم.</p>
+<div class="code-container"><span class="code-label">ویرایش</span><div class="code-block">sudo visudo</div></div>
+<p>یک Rule مانند زیر می‌تواند اضافه شود:</p>
+<div class="code-container"><span class="code-label">Rule</span><div class="code-block no-prompt">%sysadmins ALL=(ALL) ALL</div></div>
+
+<h4>مرحله ۳ — تست</h4>
+<p>با User <code>ali</code>:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo -l</div></div>
+<p>باید بتواند Privilegeهای خود را ببیند.</p>
+<p>سپس مثلاً:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">sudo systemctl status sshd</div></div>
+<p>را اجرا می‌کند.</p>
+
+<h4>مرحله ۴ — چرا Group بهتر است؟</h4>
+<p>اگر بعداً User جدیدی به تیم اضافه شود:</p>
+<div class="code-container"><span class="code-label">کاربر جدید</span><div class="code-block no-prompt">reza → sysadmins</div></div>
+<p>به‌جای ساختن Rule جدید برای <code>reza</code>، عضویت او در Group باعث می‌شود همان Policy را دریافت کند.</p>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">                 sudo Policy
+                     ↑
+                     │
+                sysadmins
+              ┌──────┼──────┐
+              ↓      ↓      ↓
+             ali    sara   reza</div></div>
+<p>این یکی از دلایل مهم استفاده از Groupها در مدیریت Privilege است.</p>
+
+<h2>یک نکته مهم درباره <code>sudo</code> و Group</h2>
+<p>فرض کن:</p>
+<div class="code-container"><span class="code-label">کاربر</span><div class="code-block no-prompt">ali</div></div>
+<p>عضو Group مناسب شده است، اما در همان Session هنوز نتیجه مورد انتظار را نمی‌بینی.</p>
+<p>گاهی تغییر عضویت Group برای Session فعلی نیاز به <strong>Login مجدد</strong> دارد تا Group membership جدید اعمال شود.</p>
+<p>بنابراین اگر:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">id</div></div>
+<p>هنوز Group جدید را نشان نمی‌دهد، فقط <code>sudo</code> را مقصر ندان.</p>
+<p>ابتدا Membership واقعی Session را بررسی کن.</p>
+
+<h2>اشتباهات رایج ⚠️</h2>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۱</strong><br><code>sudo</code> User را برای همیشه root می‌کند.<br>❌<br>معمولاً فقط Command موردنظر با Privilege بالاتر اجرا می‌شود.</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۲</strong><br>برای تغییر <code>/etc/sudoers</code> از <code>nano</code> استفاده کنیم.<br>❌ روش استاندارد:<br><code>sudo visudo</code></div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۳</strong><br><code>-g</code> در <code>useradd</code> همان Groupی است که برای sudo استفاده می‌شود.<br>❌<br><code>-g</code> مربوط به <strong>Primary Group</strong> است.<br>اینکه Group بتواند sudo استفاده کند، به <strong>sudo Policy</strong> مربوط است.</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۴</strong><br><code>sudo -l</code> یعنی Logout.<br>❌<br><code>sudo -l → List sudo privileges</code></div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۵</strong><br>Password موردنیاز sudo همیشه Password root است.<br>❌ در حالت معمول Password خود User درخواست می‌شود.</div></div>
+
+<h2>نکات مهم جلسه</h2>
+<ol>
+    <li><code>sudo</code> برای اجرای Command با <strong>Elevated Privilege</strong> استفاده می‌شود.</li>
+    <li>استفاده محدود از Privilege بهتر از کار دائمی با <code>root</code> است.</li>
+    <li>Policy اصلی <code>sudo</code> در <code>/etc/sudoers</code> قرار دارد.</li>
+    <li>ویرایش امن آن با <code>visudo</code> انجام می‌شود.</li>
+    <li>ساختار مهم Rule:<br><code>User Host=(Runas) Commands</code></li>
+    <li><code>%group</code> در <code>sudoers</code> برای تعریف Rule برای Group استفاده می‌شود.</li>
+    <li><code>/etc/sudoers.d/</code> نیز می‌تواند شامل Ruleهای sudo باشد.</li>
+    <li><code>sudo -l</code> برای مشاهده Privilegeهای User است.</li>
+    <li><code>sudo -i</code> برای گرفتن Login Shell با Privilege بالا، در صورت مجاز بودن، استفاده می‌شود.</li>
+    <li><code>sudo -u USER</code> اجرای Command با هویت User مشخص را ممکن می‌کند.</li>
+</ol>
+
+<h2>جمع‌بندی مفهومی — به سبک فاینمن</h2>
+<p>در جلسه قبل فهمیدیم:</p>
+<blockquote>Linux باید بداند «این شخص کیست؟»</blockquote>
+<p>و جواب:</p>
+<div class="code-container"><span class="code-label">جواب</span><div class="code-block no-prompt">User → UID → Group/GID</div></div>
+<p>حالا سؤال جدید:</p>
+<blockquote>«این شخص چه کارهایی می‌تواند انجام دهد؟»</blockquote>
+<p>اینجا Permission و Privilege مطرح می‌شوند.</p>
+<p><code>sudo</code> یک پل بین User عادی و عملیات مدیریتی است:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Normal User
+     │
+     │ sudo
+     ▼
+ Policy Check
+     │
+ ┌───┴────┐
+ │        │
+Allowed  Denied
+ │
+ ▼
+Privileged Command</div></div>
+<p>و این Policy می‌تواند بر اساس:</p>
+<div class="code-container"><span class="code-label">معیارها</span><div class="code-block no-prompt">User
+Group
+Host
+Target User
+Command</div></div>
+<p>تعریف شود.</p>
+<p>پس <code>sudo</code> را صرفاً یک دستور حفظ نکن؛ آن را یک <strong>سیستم کنترل و اعطای Privilege</strong> ببین.</p>
+
+<h2>Cheat Sheet</h2>
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">sudo COMMAND                  → اجرای Command با Privilege بالاتر
+sudo -l                       → نمایش sudo privileges
+sudo -i                       → Login shell با هویت root
+sudo -u USER COMMAND          → اجرای Command با هویت USER
+/etc/sudoers                  → Policy اصلی sudo
+/etc/sudoers.d/               → Ruleهای جداگانه
+visudo                        → ویرایش/بررسی امن sudoers
+User Host=(Runas) Commands    → Syntax اصلی Rule
+%GROUP ALL=(ALL) ALL          → Rule برای Group</div></div>
+
+<h2>تست پایانی — ۷ سؤال LPIC-1</h2>
+
+<div class="quiz-card"><p>❓ سؤال ۱</p>
+<p>هدف اصلی <code>sudo</code> چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) تغییر دائمی UID کاربر</button>
+    <button onclick="selectOption(this)">B) اجرای Command با Privilege بالاتر طبق Policy</button>
+    <button onclick="selectOption(this)">C) ایجاد User جدید</button>
+    <button onclick="selectOption(this)">D) تغییر Password root</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B ✅</strong><br><code>sudo</code> برای اجرای Command با Privilege بالاتر و بر اساس Policy استفاده می‌شود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۲</p>
+<p>بهترین روش استاندارد برای ویرایش <code>/etc/sudoers</code> چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>nano /etc/sudoers</code></button>
+    <button onclick="selectOption(this)">B) <code>cat /etc/sudoers</code></button>
+    <button onclick="selectOption(this)">C) <code>visudo</code></button>
+    <button onclick="selectOption(this)">D) <code>passwd sudoers</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C ✅</strong><br><code>visudo</code> برای ویرایش و بررسی Syntax فایل <code>sudoers</code> طراحی شده است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۳</p>
+<p>در Rule زیر:</p>
+<div class="code-container"><span class="code-label">Rule</span><div class="code-block no-prompt">ali ALL=(ALL) ALL</div></div>
+<p>آخرین <code>ALL</code> چه چیزی را مشخص می‌کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) User</button>
+    <button onclick="selectOption(this)">B) Host</button>
+    <button onclick="selectOption(this)">C) Commands</button>
+    <button onclick="selectOption(this)">D) Password</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C ✅</strong><br>ساختار کلی:<br><code>User Host=(Runas) Commands</code><br>بنابراین آخرین <code>ALL</code> مربوط به Commandهاست.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۴</p>
+<p>کدام گزینه برای مشاهده sudo privilegeهای User فعلی مناسب است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>sudo -l</code></button>
+    <button onclick="selectOption(this)">B) <code>sudo -g</code></button>
+    <button onclick="selectOption(this)">C) <code>sudo -p</code></button>
+    <button onclick="selectOption(this)">D) <code>sudo -x</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: A ✅</strong><br><code>sudo -l</code> یعنی List کردن مجوزهای sudo.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۵ — سناریویی</p>
+<p>Administrator می‌خواهد تمام اعضای Group به نام <code>sysadmins</code> بتوانند از <code>sudo</code> استفاده کنند. کدام Rule مناسب است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>sysadmins ALL=(ALL) ALL</code></button>
+    <button onclick="selectOption(this)">B) <code>%sysadmins ALL=(ALL) ALL</code></button>
+    <button onclick="selectOption(this)">C) <code>@sysadmins ALL=(ALL) ALL</code></button>
+    <button onclick="selectOption(this)">D) <code>#sysadmins ALL=(ALL) ALL</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B ✅</strong><br>در <code>sudoers</code> برای مشخص کردن Group از <code>%</code> استفاده می‌شود:<br><code>%sysadmins</code></div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۶ — Troubleshooting</p>
+<p>User می‌گوید عضو Group <code>sysadmins</code> شده اما هنوز <code>sudo</code> برای او کار نمی‌کند. اولین بررسی منطقی کدام است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) حذف <code>/etc/sudoers</code></button>
+    <button onclick="selectOption(this)">B) بررسی <code>id</code> و عضویت واقعی User در Group</button>
+    <button onclick="selectOption(this)">C) تغییر UID به 0</button>
+    <button onclick="selectOption(this)">D) حذف Password User</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B ✅</strong><br>ابتدا باید ببینی Session واقعاً Group جدید را دارد:<br><code>id</code><br>اگر عضویت Group جدید هنوز در Session دیده نمی‌شود، ممکن است Login مجدد لازم باشد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۷ — سناریویی</p>
+<p>می‌خواهی <code>ali</code> فقط بتواند با <code>sudo</code> سرویس <code>nginx</code> را Restart کند و نتواند با همان Rule سرویس‌های دیگر را متوقف یا Restart کند. کدام رویکرد مناسب‌تر است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>ali ALL=(ALL) ALL</code></button>
+    <button onclick="selectOption(this)">B) <code>ali ALL=(root) /usr/bin/systemctl restart nginx</code></button>
+    <button onclick="selectOption(this)">C) <code>%ali ALL=(ALL) ALL</code></button>
+    <button onclick="selectOption(this)">D) <code>ali ALL=(root) /bin/bash</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B ✅</strong><br>چون Rule را به یک Command مشخص محدود کرده‌ای:<br><code>ali → sudo → systemctl restart nginx</code><br>گزینه A بیش از حد دسترسی می‌دهد و D عملاً Shell با Privilege بالا در اختیار User قرار می‌دهد.</div>
+</div>
+
+<div class="summary-box">
+    <h3>🎯 Recall نهایی</h3>
+    <p>اگر فقط چند نکته را بخواهی حفظ کنی:</p>
+    <div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">sudo → Elevated Privilege طبق Policy
+/etc/sudoers → sudo Policy
+visudo → ویرایش امن sudoers
+User Host=(Runas) Commands → Syntax
+%GROUP → Rule برای Group
+sudo -l → دیدن Privileges
+sudo -i → Root Login Shell
+sudo -u USER → اجرا با هویت User</div></div>
+    <p>و ارتباط دو جلسه:</p>
+    <div class="code-container"><span class="code-label">ارتباط</span><div class="code-block no-prompt">User
+ ↓
+UID / GID / Groups
+ ↓
+sudo Policy
+ ↓
+Privilege
+ ↓
+Allowed Command</div></div>
+    <p><strong>جلسه بعد</strong> وارد بخش <code>Mail Server &amp; Log Management</code> می‌شویم و یاد می‌گیریم Linux چگونه رویدادها و فعالیت‌های سیستم را ثبت و مدیریت می‌کند.</p>
+</div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/users-logs-time/linux-users-user-management-user/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Shell Fundamentals — Shellها و مبانی Shell Scripting | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Shell Fundamentals — Shellها و مبانی Shell Scripting» از فصل «اسکریپت نویسی (Shell Scripting)» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">
+    <meta property="og:title" content="Shell Fundamentals — Shellها و مبانی Shell Scripting | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Shell Fundamentals — Shellها و مبانی Shell Scripting» از فصل «اسکریپت نویسی (Shell Scripting)» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/#page","url":"https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/","name":"Shell Fundamentals — Shellها و مبانی Shell Scripting | لینوکس LPIC-1 نویدیار","description":"درس «Shell Fundamentals — Shellها و مبانی Shell Scripting» از فصل «اسکریپت نویسی (Shell Scripting)» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/shell-scripting/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"اسکریپت‌نویسی (Shell Scripting)","item":"https://navidyar.ir/lpic1/shell-scripting/"},{"@type":"ListItem","position":4,"name":"Shell Fundamentals — Shellها و مبانی Shell Scripting","item":"https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/#lesson","name":"Shell Fundamentals — Shellها و مبانی Shell Scripting","url":"https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/","description":"درس «Shell Fundamentals — Shellها و مبانی Shell Scripting» از فصل «اسکریپت نویسی (Shell Scripting)» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch9-1"><div class="section active" id="ch9-1">
+<div class="section-header">
+    <div class="section-badge">۹</div>
+    <div>
+        <h1>Shell Fundamentals</h1>
+        <div class="meta">اسکریپت‌نویسی (Shell Scripting) · بخش ۱ از ۷</div>
+    </div>
+</div>
+
+<h2>اهداف یادگیری</h2>
+<p>در پایان این جلسه باید بتوانی:</p>
+<ol>
+    <li>مفهوم <strong>Shell</strong> و نقش آن بین کاربر و سیستم‌عامل را توضیح بدهی.</li>
+    <li>تفاوت <strong>Shell، Terminal و Kernel</strong> را درک کنی.</li>
+    <li>Shellهای رایج Linux و مفهوم <strong>Shell پیش‌فرض</strong> را بشناسی.</li>
+    <li>یک Script ساده بنویسی، اجرا کنی و با <code>shebang</code> آشنا باشی.</li>
+    <li>تفاوت اجرای مستقیم Script و اجرای آن توسط یک Shell را بفهمی.</li>
+</ol>
+
+<h2>معرفی جلسه</h2>
+<p>تا اینجا بیشتر با Linux از طریق دستورهای جداگانه کار کردیم:</p>
+<div class="code-container"><span class="code-label">دستورات</span><div class="code-block">ls
+pwd
+ip addr
+df -h</div></div>
+<p>اما تصور کن بخواهی ۲۰ دستور را پشت سر هم اجرا کنی، یا یک کار تکراری را هر روز انجام بدهی.</p>
+<p>اینجاست که <strong>Shell Scripting</strong> وارد می‌شود.</p>
+<p>مدل کلی:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">User
+  │
+  │ commands
+  ↓
+Shell
+  │
+  ↓
+Kernel
+  │
+  ↓
+Hardware / System Resources</div></div>
+<p><strong>Shell</strong> فقط محلی برای تایپ دستور نیست؛ یک محیط و زبان برای اجرای دستورها و ساختن برنامه‌های ساده است.</p>
+
+<h2>Shell چیست؟ ⭐⭐⭐</h2>
+<p><strong>Shell</strong> برنامه‌ای است که دستورات کاربر را دریافت می‌کند و آنها را اجرا می‌کند.</p>
+<p>مثلاً وقتی می‌نویسی:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ls</div></div>
+<p>Shell دستور را دریافت کرده و اجرای آن را مدیریت می‌کند.</p>
+<p>به زبان ساده:</p>
+<blockquote>Shell واسطه‌ای بین کاربر و سیستم‌عامل است که علاوه بر اجرای Commandها، امکاناتی برای کنترل و خودکارسازی آنها فراهم می‌کند.</blockquote>
+
+<h2>Shell، Terminal و Kernel را قاطی نکن ⭐⭐⭐</h2>
+<p>این سه مفهوم بسیار مهم‌اند.</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">┌──────────────┐
+│     User     │
+└──────┬───────┘
+       ↓
+┌──────────────┐
+│   Terminal   │
+└──────┬───────┘
+       ↓
+┌──────────────┐
+│    Shell     │
+└──────┬───────┘
+       ↓
+┌──────────────┐
+│    Kernel    │
+└──────┬───────┘
+       ↓
+    Hardware</div></div>
+
+<h3>Terminal</h3>
+<p>Terminal محیطی است که ورودی و خروجی متنی را در اختیار کاربر قرار می‌دهد.</p>
+<p>مثلاً Terminal Emulatorهای گرافیکی:</p>
+<div class="code-container"><span class="code-label">نمونه</span><div class="code-block no-prompt">GNOME Terminal
+Konsole
+xterm</div></div>
+
+<h3>Shell</h3>
+<p>برنامه‌ای است که Commandها را تفسیر و اجرا می‌کند.</p>
+<p>مثل:</p>
+<div class="code-container"><span class="code-label">نمونه</span><div class="code-block no-prompt">bash
+zsh
+sh
+ksh</div></div>
+
+<h3>Kernel</h3>
+<p>هسته سیستم‌عامل است و منابع سیستم مانند CPU، Memory، Deviceها و Processها را مدیریت می‌کند.</p>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br><code>Terminal ≠ Shell ≠ Kernel</code><br>Terminal محل تعامل است؛ Shell مفسر Command است؛ Kernel هسته سیستم‌عامل است.</div></div>
+
+<h2>چرا Shell اهمیت دارد؟</h2>
+<p>فرض کن هر روز باید این کارها را انجام دهی:</p>
+<div class="code-container"><span class="code-label">کارها</span><div class="code-block no-prompt">1. وارد Directory خاص شو
+2. فایل‌های قدیمی را پیدا کن
+3. آنها را فشرده کن
+4. Backup بگیر
+5. نتیجه را گزارش کن</div></div>
+<p>می‌توانی هر بار دستی دستورها را اجرا کنی.</p>
+<p>اما Shell به تو اجازه می‌دهد آنها را در یک فایل قرار دهی:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">backup.sh</div></div>
+<p>و بعد فقط آن Script را اجرا کنی.</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">چندین دستور
+    ↓
+Shell Script
+    ↓
+یک اجرای ساده</div></div>
+<p>این پایه <strong>Automation</strong> در Linux است.</p>
+
+<h2>Shellهای رایج ⭐⭐⭐</h2>
+<p>در Linux Shellهای مختلفی وجود دارند.</p>
+<p>برخی Shellهای مهم:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Shell</th><th>توضیح</th></tr></thead>
+<tbody>
+<tr><td><code>sh</code></td><td>نام/استاندارد تاریخی خانواده Bourne Shell</td></tr>
+<tr><td><code>bash</code></td><td>Bourne Again Shell؛ بسیار رایج</td></tr>
+<tr><td><code>zsh</code></td><td>Shell محبوب دیگر</td></tr>
+<tr><td><code>ksh</code></td><td>KornShell</td></tr>
+</tbody>
+</table>
+</div>
+<p>برای LPIC-1، <strong>Bash</strong> اهمیت ویژه‌ای دارد.</p>
+<div class="code-container"><span class="code-label">Bash</span><div class="code-block">bash</div></div>
+
+<h2>Shell فعلی را چطور بفهمیم؟</h2>
+<p>یک روش رایج:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">echo $SHELL</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">/bin/bash</div></div>
+<p>این معمولاً Shell پیش‌فرض Login User را نشان می‌دهد.</p>
+<p>اما یک نکته ظریف:</p>
+<blockquote><code>$SHELL</code> را نباید همیشه به معنی «Shellی که همین لحظه Process فعلی را اجرا می‌کند» در نظر گرفت.</blockquote>
+<p>برای دیدن Shell Process فعلی می‌توان از:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">ps -p $$ -o comm=</div></div>
+<p>استفاده کرد.</p>
+<p>در سطح LPIC-1 مهم است این دو مفهوم را از هم جدا بدانی:</p>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">$SHELL
+   ↓
+Shell پیش‌فرض/ثبت‌شده کاربر
+
+Process فعلی
+   ↓
+Shellی که اکنون در حال اجراست</div></div>
+
+<h2>Login Shell چیست؟ ⭐⭐</h2>
+<p>هنگام Login کردن، سیستم برای User یک Shell مشخص دارد.</p>
+<p>این اطلاعات معمولاً در:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">/etc/passwd</div></div>
+<p>ثبت می‌شود.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">خط</span><div class="code-block no-prompt">amir:x:1000:1000:Amir:/home/amir:/bin/bash</div></div>
+<p>آخرین فیلد:</p>
+<div class="code-container"><span class="code-label">Shell</span><div class="code-block no-prompt">/bin/bash</div></div>
+<p>Login Shell کاربر است.</p>
+<p>می‌توانی آن را با:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">grep '^amir:' /etc/passwd</div></div>
+<p>مشاهده کنی.</p>
+<p>البته برای بررسی کاربر فعلی، روش ساده‌تر:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">getent passwd "$USER"</div></div>
+
+<h2>Bash چیست؟ ⭐⭐⭐</h2>
+<p><strong>Bash</strong> مخفف:</p>
+<blockquote>Bourne Again Shell</blockquote>
+<p>است.</p>
+<p>Bash هم یک Command Interpreter است و هم امکاناتی برای Shell Programming فراهم می‌کند.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">echo "Hello"</div></div>
+<p>یک Command ساده است.</p>
+<p>اما می‌توانیم چند دستور را در یک فایل قرار دهیم:</p>
+<div class="code-container"><span class="code-label">Script</span><div class="code-block no-prompt">#!/bin/bash
+
+echo "Starting backup..."
+date
+echo "Backup finished."</div></div>
+<p>این دیگر یک <strong>Shell Script</strong> است.</p>
+
+<h2>Shell Script چیست؟ ⭐⭐⭐</h2>
+<p>Shell Script یک فایل متنی است که شامل مجموعه‌ای از Commandها و ساختارهای Shell است که Shell می‌تواند آنها را اجرا کند.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">#!/bin/bash
+
+echo "Hello"
+pwd
+date</div></div>
+<p>این Script سه کار انجام می‌دهد:</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">echo
+  ↓
+pwd
+  ↓
+date</div></div>
+<p>Shell آنها را به ترتیب اجرا می‌کند.</p>
+
+<h2>آیا Script حتماً باید <code>.sh</code> باشد؟</h2>
+<p>خیر.</p>
+<p>این یک نکته مهم است.</p>
+<p>پسوند:</p>
+<div class="code-container"><span class="code-label">پسوند</span><div class="code-block no-prompt">.sh</div></div>
+<p>یک قرارداد رایج است، اما Linux برای تشخیص Script به آن وابسته نیست.</p>
+<p>مثلاً فایلی به نام:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">backup</div></div>
+<p>هم می‌تواند Shell Script باشد.</p>
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br><code>.sh</code> <strong>اجباری نیست.</strong><br>محتوای فایل و نحوه اجرای آن مهم است.</div></div>
+
+<h2>اولین Script</h2>
+<p>یک فایل ایجاد کن:</p>
+<div class="code-container"><span class="code-label">ایجاد</span><div class="code-block">nano hello.sh</div></div>
+<p>و داخل آن:</p>
+<div class="code-container"><span class="code-label">محتوا</span><div class="code-block no-prompt">#!/bin/bash
+
+echo "Hello Linux"
+echo "Today is:"
+date</div></div>
+<p>ذخیره کن.</p>
+<p>محتوای Script:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">#!/bin/bash
+    ↓
+Shebang
+
+echo
+    ↓
+Command
+
+date
+    ↓
+Command</div></div>
+
+<h2>Shebang چیست؟ ⭐⭐⭐</h2>
+<p>خط اول:</p>
+<div class="code-container"><span class="code-label">Shebang</span><div class="code-block no-prompt">#!/bin/bash</div></div>
+<p>را <strong>Shebang</strong> می‌گوییم.</p>
+<p>این خط مشخص می‌کند Script برای اجرا باید با چه Interpreterای اجرا شود.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">#!/bin/bash</div></div>
+<p>یعنی:</p>
+<blockquote>این فایل را با <code>/bin/bash</code> اجرا کن.</blockquote>
+<p>نمونه دیگر:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">#!/bin/sh</div></div>
+<p>یعنی Interpreter موردنظر <code>sh</code> است.</p>
+
+<h2>چرا Shebang مهم است؟</h2>
+<p>فرض کن Script با امکانات خاص Bash نوشته شده است:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">#!/bin/bash</div></div>
+<p>اگر آن را با Shell دیگری اجرا کنیم، ممکن است رفتار متفاوتی داشته باشد.</p>
+<p>بنابراین Shebang کمک می‌کند Script بگوید:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Script
+  │
+  └── Shebang
+        ↓
+     /bin/bash
+        ↓
+      Bash
+        ↓
+    Execute Script</div></div>
+
+<h2>اجرای Script — روش اول ⭐⭐⭐</h2>
+<p>حتی بدون Executable بودن فایل، می‌توانی Script را مستقیماً به Bash بدهی:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">bash hello.sh</div></div>
+<p>در این حالت:</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">bash
+ ↓
+hello.sh</div></div>
+<p>Bash فایل را می‌خواند و اجرا می‌کند.</p>
+
+<h2>اجرای Script — روش دوم ⭐⭐⭐</h2>
+<p>می‌توانی Script را Executable کنی:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">chmod +x hello.sh</div></div>
+<p>سپس:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">./hello.sh</div></div>
+<p>اینجا Shebang اهمیت پیدا می‌کند.</p>
+<p>سیستم از Shebang متوجه می‌شود که Script باید با:</p>
+<div class="code-container"><span class="code-label">مسیر</span><div class="code-block no-prompt">/bin/bash</div></div>
+<p>اجرا شود.</p>
+
+<h2>چرا <code>./hello.sh</code>؟</h2>
+<p>ممکن است بپرسی چرا نمی‌نویسیم:</p>
+<div class="code-container"><span class="code-label">اشتباه</span><div class="code-block">hello.sh</div></div>
+<p>ولی می‌نویسیم:</p>
+<div class="code-container"><span class="code-label">درست</span><div class="code-block">./hello.sh</div></div>
+<p>دلیل آن <strong>PATH</strong> است.</p>
+<p>Shell برای پیدا کردن Commandهای بدون مسیر، Directoryهای موجود در <code>$PATH</code> را جست‌وجو می‌کند.</p>
+<p>معمولاً Directory فعلی:</p>
+<div class="code-container"><span class="code-label">نقطه</span><div class="code-block no-prompt">.</div></div>
+<p>به دلایل امنیتی در <code>$PATH</code> نیست.</p>
+<p>بنابراین اگر فایل در Directory فعلی باشد، مسیر آن را مشخص می‌کنیم:</p>
+<div class="code-container"><span class="code-label">مسیر</span><div class="code-block">./hello.sh</div></div>
+<p>یعنی:</p>
+<blockquote>فایل <code>hello.sh</code> در همین Directory فعلی را اجرا کن.</blockquote>
+
+<h2><code>$PATH</code> چیست؟ ⭐⭐⭐</h2>
+<p><code>PATH</code> یک Environment Variable است که Directoryهای قابل جست‌وجو برای اجرای Commandها را مشخص می‌کند.</p>
+<p>مشاهده:</p>
+<div class="code-container"><span class="code-label">مشاهده</span><div class="code-block">echo $PATH</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">/usr/local/bin:/usr/bin:/bin</div></div>
+<p>Shell هنگام اجرای:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ls</div></div>
+<p>در این مسیرها دنبال <code>ls</code> می‌گردد.</p>
+<p>اما برای:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">./hello.sh</div></div>
+<p>مسیر را خودمان مشخص کرده‌ایم.</p>
+
+<h2>دو روش اجرای Script را مقایسه کن</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>روش</th><th>نیاز به <code>chmod +x</code></th><th>Shebang</th></tr></thead>
+<tbody>
+<tr><td><code>bash hello.sh</code></td><td>خیر</td><td>برای این اجرا لازم نیست</td></tr>
+<tr><td><code>./hello.sh</code></td><td>بله</td><td>مهم است</td></tr>
+</tbody>
+</table>
+</div>
+<p>این تفاوت برای آزمون مهم است.</p>
+
+<h2>اجرای Script با <code>sh</code></h2>
+<p>می‌توانی بنویسی:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">sh hello.sh</div></div>
+<p>اما اگر Script مخصوص Bash باشد، بهتر است آن را با Bash اجرا کنی:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">bash hello.sh</div></div>
+<p>یا با Executable کردن و استفاده از Shebang:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">./hello.sh</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه رایج</strong><br>اینکه:<br><code>sh</code><br>و:<br><code>bash</code><br>را همیشه دقیقاً یکسان فرض کنیم، اشتباه است.<br>Bash امکانات و Syntaxهایی دارد که ممکن است در Shellهای دیگر وجود نداشته باشند.</div></div>
+
+<h2>اجرای دستورات پشت سر هم</h2>
+<p>یکی از ساده‌ترین پایه‌های Scripting این است که چند Command را پشت سر هم قرار دهیم:</p>
+<div class="code-container"><span class="code-label">Script</span><div class="code-block no-prompt">#!/bin/bash
+
+echo "Start"
+pwd
+ls
+date
+echo "End"</div></div>
+<p>Bash آنها را به ترتیب اجرا می‌کند.</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">Start
+  ↓
+pwd
+  ↓
+ls
+  ↓
+date
+  ↓
+End</div></div>
+<p>این ساده‌ترین شکل Automation است.</p>
+
+<h2>Comment در Shell Script ⭐⭐</h2>
+<p>برای نوشتن توضیح داخل Script از:</p>
+<div class="code-container"><span class="code-label">نماد</span><div class="code-block">#</div></div>
+<p>استفاده می‌کنیم.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">#!/bin/bash
+
+# Show current directory
+pwd
+
+# Show current date
+date</div></div>
+<p>Shell خطوط Comment را اجرا نمی‌کند.</p>
+<p>Comment برای خوانایی Script بسیار مفید است.</p>
+
+<h2>Script یک Program کامپایل‌شده نیست</h2>
+<p>در سطح مقدماتی می‌توانی این مدل ذهنی را داشته باشی:</p>
+<div class="code-container"><span class="code-label">کامپایل</span><div class="code-block no-prompt">Compiled Program
+   ↓
+Compile
+   ↓
+Executable Machine Code</div></div>
+<p>ولی Shell Script معمولاً:</p>
+<div class="code-container"><span class="code-label">اسکریپت</span><div class="code-block no-prompt">Shell Script
+   ↓
+Shell Interpreter
+   ↓
+Execute Commands</div></div>
+<p>است.</p>
+<p>به همین دلیل Shell را <strong>Interpreted</strong> در نظر می‌گیریم.</p>
+
+<h2>خطا در Script</h2>
+<p>اگر یک Command اشتباه باشد، Shell ممکن است Error تولید کند و در حالت عادی اجرای دستورات بعدی را ادامه دهد.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">#!/bin/bash
+
+echo "Start"
+command_that_does_not_exist
+echo "End"</div></div>
+<p>ممکن است ببینی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Start
+command_that_does_not_exist: command not found
+End</div></div>
+<p>یعنی وقوع Error لزوماً به معنی توقف خودکار Script نیست.</p>
+<p>این موضوع در جلسات بعد که به <strong>Exit Status و کنترل اجرای Script</strong> برسیم بسیار مهم می‌شود.</p>
+<p>فعلاً فقط این را به خاطر بسپار:</p>
+<blockquote>Shell Script به‌صورت خودکار همیشه با اولین خطا متوقف نمی‌شود.</blockquote>
+
+<h2>یک سناریوی ترکیبی — ساخت اولین Automation</h2>
+<p>فرض کن می‌خواهیم Scriptی بسازیم که اطلاعات پایه سیستم را نمایش دهد.</p>
+
+<h3>مرحله ۱ — ایجاد فایل</h3>
+<div class="code-container"><span class="code-label">ایجاد</span><div class="code-block">nano system-info.sh</div></div>
+<p>محتوا:</p>
+<div class="code-container"><span class="code-label">محتوا</span><div class="code-block no-prompt">#!/bin/bash
+
+# System information
+
+echo "=== System Information ==="
+
+echo "User:"
+whoami
+
+echo "Current Directory:"
+pwd
+
+echo "Date:"
+date
+
+echo "Kernel:"
+uname -r</div></div>
+
+<h3>مرحله ۲ — Executable کردن</h3>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">chmod +x system-info.sh</div></div>
+
+<h3>مرحله ۳ — اجرا</h3>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">./system-info.sh</div></div>
+<p>حالا به‌جای اجرای جداگانه:</p>
+<div class="code-container"><span class="code-label">دستورات</span><div class="code-block">whoami
+pwd
+date
+uname -r</div></div>
+<p>فقط یک Script اجرا کردیم.</p>
+<p>این دقیقاً فلسفه اصلی Shell Scripting است:</p>
+<div class="code-container"><span class="code-label">فلسفه</span><div class="code-block no-prompt">Repeated Commands
+       ↓
+     Script
+       ↓
+   Automation</div></div>
+
+<h2>اگر <code>./system-info.sh</code> خطا داد چه کنیم؟</h2>
+<p>اگر:</p>
+<div class="code-container"><span class="code-label">خطا</span><div class="code-block">./system-info.sh</div></div>
+<p>اجرا نشد و مثلاً Permission Denied دیدی، بررسی کن:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">ls -l system-info.sh</div></div>
+<p>باید Permission اجرای فایل وجود داشته باشد.</p>
+<p>در صورت نیاز:</p>
+<div class="code-container"><span class="code-label">اصلاح</span><div class="code-block">chmod +x system-info.sh</div></div>
+<p>اگر مشکل از Interpreter باشد، خط اول را بررسی کن:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">head -n 1 system-info.sh</div></div>
+<p>باید مثلاً:</p>
+<div class="code-container"><span class="code-label">Shebang</span><div class="code-block no-prompt">#!/bin/bash</div></div>
+<p>باشد.</p>
+
+<h2>نقشه مفهومی جلسه</h2>
+<div class="code-container"><span class="code-label">نقشه</span><div class="code-block no-prompt">                    Linux
+                      │
+                   Kernel
+                      │
+                    Shell
+                      │
+        ┌─────────────┴─────────────┐
+        ↓                           ↓
+   Interactive                  Scripting
+   Commands                       │
+        │                         ↓
+       ls                     Script File
+       pwd                        │
+       ip                         ↓
+       df                    Shebang
+                                  │
+                                  ↓
+                              Interpreter
+                                  │
+                                  ↓
+                              Execution</div></div>
+<p>این همان پلی است که ما را از <strong>Command Line</strong> وارد <strong>Shell Scripting</strong> می‌کند.</p>
+
+<h2>نکات مهم جلسه</h2>
+<ul>
+    <li>Shell مفسر Command و محیط اجرای Shell Commands است.</li>
+    <li>Terminal با Shell یکی نیست.</li>
+    <li>Kernel با Shell یکی نیست.</li>
+    <li>Bash مهم‌ترین Shell موردنظر ما در این بخش است.</li>
+    <li>Shell Script فایل متنی شامل Commandها و ساختارهای Shell است.</li>
+    <li>پسوند <code>.sh</code> اجباری نیست.</li>
+    <li><code>#!/bin/bash</code> یک <strong>Shebang</strong> است و Interpreter را مشخص می‌کند.</li>
+    <li><code>bash script.sh</code> بدون Executable Permission هم قابل اجراست.</li>
+    <li><code>./script.sh</code> نیازمند Executable Permission و مسیر مناسب است.</li>
+    <li><code>$PATH</code> مسیرهایی است که Shell برای یافتن Commandها جست‌وجو می‌کند.</li>
+    <li><code>#</code> برای Comment استفاده می‌شود.</li>
+    <li>Shell Script معمولاً توسط Interpreter اجرا می‌شود.</li>
+    <li>وقوع یک Error لزوماً باعث توقف خودکار Script نمی‌شود.</li>
+</ul>
+
+<h2>جمع‌بندی مفهومی</h2>
+<p>اگر بخواهیم کل جلسه را در یک تصویر ببینیم:</p>
+<div class="code-container"><span class="code-label">تصویر</span><div class="code-block no-prompt">Terminal
+   ↓
+Shell
+   ↓
+Command</div></div>
+<p>وقتی تعداد Commandها زیاد شود:</p>
+<div class="code-container"><span class="code-label">اتوماسیون</span><div class="code-block no-prompt">Command 1
+Command 2
+Command 3
+Command 4
+    ↓
+Shell Script
+    ↓
+Automation</div></div>
+<p>و Script باید بداند با چه Shellای اجرا شود:</p>
+<div class="code-container"><span class="code-label">Shebang</span><div class="code-block no-prompt">#!/bin/bash
+      ↓
+    Bash
+      ↓
+   Execute</div></div>
+<p>پس Shell Scripting در اصل چیز پیچیده‌ای نیست:</p>
+<blockquote><strong>ما دستورهایی را که می‌توانستیم دستی در Shell اجرا کنیم، داخل یک فایل قرار می‌دهیم تا بتوانیم آنها را منظم، تکرارشونده و قابل‌خودکارسازی اجرا کنیم.</strong></blockquote>
+<p>در جلسات بعد، همین Script ساده را به یک برنامه واقعی‌تر تبدیل می‌کنیم؛ ابتدا با <strong>Variables و Input/Output</strong>.</p>
+
+<h2>Cheat Sheet</h2>
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">echo $SHELL                    # Shell پیش‌فرض کاربر
+echo $PATH                     # مسیر جست‌وجوی Commandها
+bash script.sh                 # اجرای Script با Bash
+chmod +x script.sh             # Executable کردن
+./script.sh                    # اجرای مستقیم Script
+#!/bin/bash                    # Shebang
+# comment                      # Comment
+ps -p $$ -o comm=              # Shell Process فعلی
+getent passwd "$USER"          # اطلاعات User و Login Shell</div></div>
+
+<h2>تست پایانی — ۷ سؤال</h2>
+
+<div class="quiz-card"><p>❓ سؤال ۱</p>
+<p>کدام گزینه تفاوت Terminal و Shell را درست بیان می‌کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) Terminal هسته سیستم‌عامل است و Shell سخت‌افزار را مدیریت می‌کند.</button>
+    <button onclick="selectOption(this)">B) Terminal محیط تعامل متنی است و Shell Commandها را تفسیر و اجرا می‌کند.</button>
+    <button onclick="selectOption(this)">C) Shell همان Kernel است.</button>
+    <button onclick="selectOption(this)">D) هیچ تفاوتی ندارند.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B ✅</strong><br>Terminal و Shell دو مفهوم متفاوت‌اند و Kernel نیز لایه‌ای کاملاً متفاوت است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۲</p>
+<p>هدف اصلی خط زیر چیست؟</p>
+<div class="code-container"><span class="code-label">خط</span><div class="code-block no-prompt">#!/bin/bash</div></div>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) ایجاد User جدید</button>
+    <button onclick="selectOption(this)">B) تعیین Directory فعلی</button>
+    <button onclick="selectOption(this)">C) مشخص کردن Interpreter مورد استفاده برای اجرای Script</button>
+    <button onclick="selectOption(this)">D) فعال کردن Network</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C ✅</strong><br>این خط <strong>Shebang</strong> است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۳</p>
+<p>کدام دستور بدون نیاز به Executable Permission می‌تواند Script را با Bash اجرا کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>./script.sh</code></button>
+    <button onclick="selectOption(this)">B) <code>bash script.sh</code></button>
+    <button onclick="selectOption(this)">C) <code>chmod script.sh</code></button>
+    <button onclick="selectOption(this)">D) <code>run script.sh</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B ✅</strong><br>در این حالت خود <code>bash</code> فایل Script را می‌خواند و اجرا می‌کند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۴</p>
+<p>کدام عبارت درباره <code>.sh</code> صحیح است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) Linux فقط فایل‌های <code>.sh</code> را به‌عنوان Script می‌شناسد.</button>
+    <button onclick="selectOption(this)">B) <code>.sh</code> یک پسوند اجباری برای Bash Script است.</button>
+    <button onclick="selectOption(this)">C) <code>.sh</code> قرارداد رایجی برای Shell Script است اما اجباری نیست.</button>
+    <button onclick="selectOption(this)">D) <code>.sh</code> مشخص می‌کند فایل Binary است.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C ✅</strong><br>نام فایل تعیین‌کننده اصلی نیست.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۵ — سناریویی</p>
+<p>فایلی به نام <code>backup.sh</code> در Directory فعلی وجود دارد. کاربر اجرا می‌کند:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">backup.sh</div></div>
+<p>و Shell می‌گوید:</p>
+<div class="code-container"><span class="code-label">خطا</span><div class="code-block no-prompt">command not found</div></div>
+<p>اما فایل واقعاً وجود دارد. محتمل‌ترین دلیل چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) Bash نمی‌تواند Script اجرا کند.</button>
+    <button onclick="selectOption(this)">B) Directory فعلی احتمالاً در <code>$PATH</code> نیست.</button>
+    <button onclick="selectOption(this)">C) فایل حتماً خراب است.</button>
+    <button onclick="selectOption(this)">D) DNS مشکل دارد.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B ✅</strong><br>باید مسیر فایل را مشخص کنیم:<br><code>./backup.sh</code><br>البته فایل باید Executable باشد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۶ — Troubleshooting</p>
+<p>کاربر این Script را ساخته است:</p>
+<div class="code-container"><span class="code-label">Script</span><div class="code-block no-prompt">#!/bin/bash
+
+echo "Hello"</div></div>
+<p>سپس:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">./hello.sh</div></div>
+<p>را اجرا می‌کند و می‌گیرد:</p>
+<div class="code-container"><span class="code-label">خطا</span><div class="code-block no-prompt">Permission denied</div></div>
+<p>بهترین اقدام چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) تغییر DNS</button>
+    <button onclick="selectOption(this)">B) نصب Kernel جدید</button>
+    <button onclick="selectOption(this)">C) دادن Executable Permission با <code>chmod +x hello.sh</code></button>
+    <button onclick="selectOption(this)">D) اجرای <code>ip route</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C ✅</strong><br>اگر می‌خواهیم Script را مستقیماً با <code>./</code> اجرا کنیم، فایل باید Executable باشد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۷ — سناریویی</p>
+<p>Script زیر اجرا شده است:</p>
+<div class="code-container"><span class="code-label">Script</span><div class="code-block no-prompt">#!/bin/bash
+
+echo "Start"
+unknown_command
+echo "End"</div></div>
+<p>خروجی شامل Error مربوط به <code>unknown_command</code> است، اما <code>End</code> نیز نمایش داده می‌شود.</p>
+<p>کدام توضیح درست‌تر است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) Bash همیشه بعد از اولین Error متوقف می‌شود.</button>
+    <button onclick="selectOption(this)">B) Shell Script بدون نیاز به شرط خاصی الزاماً تمام دستورات بعدی را اجرا نمی‌کند.</button>
+    <button onclick="selectOption(this)">C) Error یک Command لزوماً باعث توقف خودکار Script نمی‌شود.</button>
+    <button onclick="selectOption(this)">D) <code>echo</code> فقط در صورت موفق بودن همه Commandها اجرا می‌شود.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C ✅</strong><br>این موضوع مقدمه‌ای برای <strong>Exit Status و کنترل جریان اجرای Script</strong> است که در جلسه‌های بعدی یاد می‌گیریم.</div>
+</div>
+
+<div class="summary-box">
+    <h3>🎯 Recall نهایی</h3>
+    <div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">Terminal → محیط تعامل
+Shell    → مفسر Command
+Kernel   → هسته سیستم‌عامل
+
+Bash     → Shell اصلی این دوره
+Script   → مجموعه Commandها در یک فایل
+Shebang  → تعیین Interpreter
+PATH     → مسیر جست‌وجوی Commandها
+
+bash x.sh → اجرا با Bash
+./x.sh    → اجرای مستقیم + نیاز به Execute Permission</div></div>
+    <p><strong>جلسه بعد:</strong></p>
+    <p><strong>Variables &amp; Input/Output — <code>Variables</code> + <code>echo</code> + <code>read</code></strong></p>
+</div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/linux-networking/network-tools-dns-dns/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/shell-scripting/variables-i-o-echo-read/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

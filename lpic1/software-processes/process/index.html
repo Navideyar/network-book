@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مرور و جمع بندی مدیریت نرم افزار و Processها | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «مرور و جمع بندی مدیریت نرم افزار و Processها» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/software-processes/process/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/software-processes/process/">
+    <meta property="og:title" content="مرور و جمع بندی مدیریت نرم افزار و Processها | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «مرور و جمع بندی مدیریت نرم افزار و Processها» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/software-processes/process/#page","url":"https://navidyar.ir/lpic1/software-processes/process/","name":"مرور و جمع بندی مدیریت نرم افزار و Processها | لینوکس LPIC-1 نویدیار","description":"درس «مرور و جمع بندی مدیریت نرم افزار و Processها» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/software-processes/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/software-processes/process/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/software-processes/process/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/software-processes/process/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"مدیریت نرم‌افزار و فرآیندها","item":"https://navidyar.ir/lpic1/software-processes/"},{"@type":"ListItem","position":4,"name":"مرور و جمع بندی مدیریت نرم افزار و Processها","item":"https://navidyar.ir/lpic1/software-processes/process/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/software-processes/process/#lesson","name":"مرور و جمع بندی مدیریت نرم افزار و Processها","url":"https://navidyar.ir/lpic1/software-processes/process/","description":"درس «مرور و جمع بندی مدیریت نرم افزار و Processها» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch2-8"><div class="section active" id="ch2-8">
+<div class="section-header">
+    <div class="section-badge">۲</div>
+    <div>
+        <h1>مرور و جمع‌بندی فصل دوم — مدیریت نرم‌افزار و فرآیندها</h1>
+        <div class="meta">مدیریت نرم‌افزار و فرآیندها · بخش ۸ از ۸</div>
+    </div>
+</div>
+
+<p>به آخرین جلسه فصل دوم رسیدیم. در این جلسه به جای مطلب جدید، کل مسیری که طی کردیم را مرور می‌کنیم، مفاهیم پراکنده را کنار هم می‌چینیم و یک نقشه ذهنی واحد از کل فصل می‌سازیم.</p>
+
+<p>مسیر فصل دوم تا اینجا:</p>
+<div class="code-container"><span class="code-label">مسیر</span><div class="code-block no-prompt">1. Basic Installations
+2. Install Tmux From Source + RPM and DEB
+3. Install in Debian + Install in RedHat
+4. Snap and AppImage + Install Zabbix
+5. ldd + top and ps
+6. tmux
+7. kill
+8. مرور و جمع‌بندی  ← اینجا هستیم</div></div>
+
+<h2>بخش اول — مرور نصب نرم‌افزار</h2>
+
+<h3>دو خانواده اصلی Package Management</h3>
+
+<p>کل فصل با دو خانواده اصلی توزیع‌های Linux شروع شد:</p>
+
+<div class="code-container"><span class="code-label">خانواده‌ها</span><div class="code-block no-prompt">Debian Family              Red Hat Family
+     │                          │
+   .deb                       .rpm
+     │                          │
+ dpkg / apt                dnf (rpm)</div></div>
+
+<p>جدول جامع دستورات:</p>
+
+<table>
+<thead><tr><th>عملیات</th><th>Debian (<code>apt</code>)</th><th>Red Hat (<code>dnf</code>)</th></tr></thead>
+<tbody>
+<tr><td>نصب Package</td><td><code>sudo apt install name</code></td><td><code>sudo dnf install name</code></td></tr>
+<tr><td>حذف Package</td><td><code>sudo apt remove name</code></td><td><code>sudo dnf remove name</code></td></tr>
+<tr><td>به‌روزرسانی لیست Repository</td><td><code>sudo apt update</code></td><td>(خودکار در <code>dnf</code>)</td></tr>
+<tr><td>ارتقای Packageها</td><td><code>sudo apt upgrade</code></td><td><code>sudo dnf upgrade</code></td></tr>
+<tr><td>ابزار سطح پایین</td><td><code>dpkg -i file.deb</code></td><td><code>rpm -i file.rpm</code></td></tr>
+</tbody>
+</table>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته آزمونی</strong>
+<div class="code-container"><span class="code-label">سطح ابزارها</span><div class="code-block no-prompt">dpkg و rpm → ابزارهای سطح پایین (Low-Level) — به Dependency توجه نمی‌کنند
+apt و dnf  → ابزارهای سطح بالا (High-Level) — Dependencyها را هم مدیریت می‌کنند</div></div>
+</div></div>
+
+<h3>نصب از Source Code</h3>
+
+<p>روش سنتی دیگر، کامپایل از Source است؛ سه مرحله کلاسیک:</p>
+
+<div class="code-container"><span class="code-label">مراحل</span><div class="code-block no-prompt">Source Code → ./configure → make → make install</div></div>
+
+<div class="code-container"><span class="code-label">توضیح</span><div class="code-block no-prompt">configure  → بررسی محیط و آماده‌سازی Makefile
+make       → کامپایل کد
+make install → کپی فایل‌های نهایی به مسیرهای سیستم</div></div>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته</strong>نصب از Source معمولاً به Package Manager سیستم شناخته نمی‌شود؛ یعنی به‌راحتی با <code>apt remove</code> یا <code>dnf remove</code> قابل حذف نیست، مگر با ابزارهایی مانند <code>make uninstall</code> (در صورت وجود) یا حذف دستی.</div></div>
+
+<h3>روش‌های جایگزین نصب</h3>
+
+<p>در کنار Package Manager و Source، سه روش دیگر را هم دیدیم:</p>
+
+<div class="code-container"><span class="code-label">روش‌ها</span><div class="code-block no-prompt">روش‌های جایگزین نصب
+│
+├── Repository اختصاصی پروژه (مثل Zabbix)
+├── Snap
+└── AppImage</div></div>
+
+<h4>Snap</h4>
+<div class="code-container"><span class="code-label">Snap</span><div class="code-block no-prompt">Snap → بسته‌های نسبتاً مستقل (Containerized) → مدیریت با ابزار: snap</div></div>
+
+<p>دستورات کلیدی:</p>
+<div class="code-container"><span class="code-label">دستورات</span><div class="code-block">snap find name
+sudo snap install name
+snap list
+sudo snap remove name</div></div>
+
+<h4>AppImage</h4>
+<div class="code-container"><span class="code-label">AppImage</span><div class="code-block no-prompt">AppImage → فایل اجرایی قابل حمل → بدون نیاز به نصب سنتی</div></div>
+
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">chmod +x program.AppImage
+./program.AppImage</div></div>
+
+<h4>مقایسه نهایی</h4>
+<table>
+<thead><tr><th>ویژگی</th><th>Snap</th><th>AppImage</th></tr></thead>
+<tbody>
+<tr><td>مدل</td><td>Package مدیریت‌شده</td><td>فایل اجرایی مستقل</td></tr>
+<tr><td>ابزار مدیریت</td><td><code>snap</code></td><td>نیازی ندارد</td></tr>
+<tr><td>نصب سنتی</td><td>دارد</td><td>ندارد</td></tr>
+</tbody>
+</table>
+
+<h4>Zabbix و Repository اختصاصی پروژه</h4>
+<div class="code-container"><span class="code-label">Zabbix</span><div class="code-block no-prompt">پروژه (مثل Zabbix) → Repository رسمی خودش را ارائه می‌دهد → معرفی به Package Manager سیستم → نصب با apt / dnf</div></div>
+
+<p>Zabbix خودش یک نرم‌افزار <strong>Monitoring شبکه</strong>، رایگان و Open Source است که روی سرورهای Linux نصب می‌شود.</p>
+
+<h2>بخش دوم — مرور Libraryها و <code>ldd</code></h2>
+
+<h3>Static در برابر Shared Library</h3>
+
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">Static Library → هنگام Compile داخل برنامه کپی می‌شود
+Shared Library → هنگام اجرای برنامه از فایل جداگانه Load می‌شود</div></div>
+
+<p>مسیرهای جستجوی Library به این ترتیب:</p>
+<div class="code-container"><span class="code-label">مسیرها</span><div class="code-block no-prompt">1. LD_LIBRARY_PATH
+2. PATH برنامه
+3. /etc/ld.so.conf.d/
+4. /etc/ld.so.conf
+5. /lib*/
+6. /usr/lib*/</div></div>
+
+<h3><code>ldd</code> و <code>chroot</code></h3>
+
+<div class="code-container"><span class="code-label">ldd</span><div class="code-block">ldd /usr/bin/ls</div></div>
+<p>→ نمایش Libraryهای موردنیاز یک برنامه.</p>
+
+<div class="code-container"><span class="code-label">chroot</span><div class="code-block no-prompt">chroot → Change Root → Restricted Environment / Jail</div></div>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته آزمونی</strong>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">ldd      → نمایش Library Dependencies
+ldconfig → مدیریت/به‌روزرسانی Cache سیستمی Libraryها</div></div>
+</div></div>
+
+<h2>بخش سوم — مرور Processها</h2>
+
+<h3>Process و PID</h3>
+
+<div class="code-container"><span class="code-label">تعریف</span><div class="code-block no-prompt">هر برنامه/فرمان در حال اجرا → Process → PID (Process ID)</div></div>
+
+<h3><code>ps</code> در برابر <code>top</code></h3>
+
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">ps  → Snapshot (عکس لحظه‌ای)
+top → Dynamic (نمایش مداوم و به‌روزرسانی‌شونده)</div></div>
+
+<table>
+<thead><tr><th>دستور</th><th>نوع نمایش</th><th>کاربرد رایج</th></tr></thead>
+<tbody>
+<tr><td><code>ps</code></td><td>Snapshot</td><td><code>ps aux</code>، <code>ps -ef</code></td></tr>
+<tr><td><code>top</code></td><td>Dynamic</td><td>مانیتورینگ لحظه‌ای CPU/RAM</td></tr>
+</tbody>
+</table>
+
+<h2>بخش چهارم — مرور <code>tmux</code></h2>
+
+<h3>مفهوم اصلی</h3>
+
+<div class="code-container"><span class="code-label">تعریف</span><div class="code-block no-prompt">tmux → Terminal Multiplexer → Session مستقل از اتصال Terminal</div></div>
+
+<p>سلسله‌مراتب:</p>
+<div class="code-container"><span class="code-label">ترتیب</span><div class="code-block no-prompt">Session > Window > Pane</div></div>
+
+<p>Prefix پیش‌فرض:</p>
+<div class="code-container"><span class="code-label">Prefix</span><div class="code-block no-prompt">Ctrl+b</div></div>
+
+<h3>دستورات و Key Bindingهای کلیدی</h3>
+
+<table>
+<thead><tr><th>از Shell</th><th>داخل Session (Prefix: <code>Ctrl+b</code>)</th></tr></thead>
+<tbody>
+<tr><td><code>tmux new -s name</code></td><td><code>d</code> → Detach</td></tr>
+<tr><td><code>tmux ls</code></td><td><code>c</code> → Window جدید</td></tr>
+<tr><td><code>tmux attach -t name</code></td><td><code>n</code> / <code>p</code> → Window بعدی/قبلی</td></tr>
+<tr><td><code>tmux kill-session -t name</code></td><td><code>%</code> / <code>"</code> → تقسیم افقی/عمودی Pane</td></tr>
+</tbody>
+</table>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته آزمونی</strong>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">Detach (Ctrl+b d) → Session زنده می‌ماند، فقط پنهان می‌شود
+kill-session → Session کاملاً حذف می‌شود</div></div>
+</div></div>
+
+<h2>بخش پنجم — مرور <code>kill</code> و مدیریت Processهای پس‌زمینه</h2>
+
+<h3>Foreground / Background</h3>
+
+<div class="code-container"><span class="code-label">یادآوری</span><div class="code-block no-prompt">command &     → اجرای مستقیم در Background
+jobs          → نمایش Jobهای Shell فعلی
+Ctrl+Z        → توقف موقت (Foreground → Stopped)
+bg %number    → ادامه در Background
+fg %number    → بازگشت به Foreground</div></div>
+
+<h3><code>kill</code> و Signalها</h3>
+
+<div class="code-container"><span class="code-label">دستورات</span><div class="code-block no-prompt">kill PID        → ارسال SIGTERM (پیش‌فرض، شماره 15)
+kill -9 PID     → ارسال SIGKILL (اجباری، شماره 9)
+killall name    → پایان همه Processهای هم‌نام
+kill %number    → پایان دادن به یک Job پس‌زمینه</div></div>
+
+<p>جدول نهایی Signalها:</p>
+
+<table>
+<thead><tr><th>Signal</th><th>شماره</th><th>ویژگی</th></tr></thead>
+<tbody>
+<tr><td><code>SIGTERM</code></td><td>15</td><td>پیش‌فرض <code>kill</code>، قابل مدیریت توسط برنامه</td></tr>
+<tr><td><code>SIGINT</code></td><td>2</td><td>معادل <code>Ctrl+C</code>، قابل مدیریت توسط برنامه</td></tr>
+<tr><td><code>SIGKILL</code></td><td>9</td><td>اجباری، غیرقابل‌نادیده‌گیری</td></tr>
+<tr><td><code>SIGSTOP</code></td><td>—</td><td>توقف اجباری، غیرقابل‌نادیده‌گیری</td></tr>
+</tbody>
+</table>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته طلایی</strong>
+<div class="code-container"><span class="code-label">تقسیم‌بندی</span><div class="code-block no-prompt">قابل نادیده‌گیری   → SIGTERM, SIGINT
+غیرقابل نادیده‌گیری → SIGKILL, SIGSTOP</div></div>
+</div></div>
+
+<h2>نقشه ذهنی کل فصل دوم</h2>
+
+<div class="code-container"><span class="code-label">نقشه</span><div class="code-block no-prompt">                          فصل دوم
+                             │
+        ┌─────────────┬──────┴──────┬─────────────┐
+        ↓             ↓             ↓             ↓
+    نصب Package    Library         Process        tmux
+        │             │             │             │
+  apt/dnf, dpkg/     Static/       PID, ps,     Session/
+  rpm, Source,       Shared,       top          Window/
+  Snap, AppImage,    ldd,                       Pane
+  Zabbix             chroot
+                                    │
+                                    ↓
+                              kill / Signal
+                              foreground/
+                              background</div></div>
+
+<div class="summary-box">
+    <h3>⭐ نکات طلایی نهایی فصل دوم (چکیده کامل)</h3>
+    <div class="code-container"><span class="code-label">چکیده</span><div class="code-block no-prompt">1. apt/dpkg → Debian     |  dnf/rpm → Red Hat
+2. Source: configure → make → make install
+3. Snap → بسته مستقل + ابزار snap
+4. AppImage → فایل اجرایی قابل حمل، بدون نصب سنتی
+5. Zabbix → Monitoring شبکه، Free و Open Source
+6. Static Library → زمان Compile  |  Shared Library → زمان Run
+7. ldd → نمایش Library Dependencies
+8. chroot → تغییر Root Directory / Jail
+9. PID → شناسه یکتای هر Process
+10. ps → Snapshot   |   top → Dynamic
+11. tmux → Terminal Multiplexer، Session > Window > Pane، Prefix = Ctrl+b
+12. Detach (Ctrl+b d) → Session زنده می‌ماند  |  kill-session → حذف کامل
+13. kill PID → SIGTERM (15، پیش‌فرض)
+14. kill -9 PID → SIGKILL (9، اجباری)
+15. killall name → بر اساس نام، نه PID
+16. SIGKILL و SIGSTOP → غیرقابل‌نادیده‌گیری
+17. Ctrl+C = SIGINT (2)</div></div>
+</div>
+
+<h2>خودآزمایی جامع فصل دوم</h2>
+
+<div class="quiz-card"><p>❓ تست ۱: کدام ابزار برای نصب Packageهای <code>.rpm</code> به همراه مدیریت خودکار Dependency استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>dpkg</code></button>
+    <button onclick="selectOption(this)">ب) <code>dnf</code></button>
+    <button onclick="selectOption(this)">ج) <code>snap</code></button>
+    <button onclick="selectOption(this)">د) <code>ldd</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br><code>dnf</code> ابزار سطح بالای مدیریت Package در خانواده Red Hat است که علاوه بر نصب <code>.rpm</code>، Dependencyها را نیز به‌طور خودکار مدیریت می‌کند. <code>dpkg</code> مربوط به Debian است، <code>snap</code> یک روش جایگزین است و <code>ldd</code> برای نمایش Library Dependencyهاست.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: کدام گزینه به‌درستی مراحل نصب از Source Code را نشان می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>make install</code> → <code>make</code> → <code>./configure</code></button>
+    <button onclick="selectOption(this)">ب) <code>./configure</code> → <code>make</code> → <code>make install</code></button>
+    <button onclick="selectOption(this)">ج) <code>apt install</code> → <code>make</code> → <code>dnf install</code></button>
+    <button onclick="selectOption(this)">د) <code>snap install</code> → <code>./configure</code> → <code>make</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br>ترتیب صحیح نصب از Source Code: <code>./configure → make → make install</code>. گزینه‌های A، C و D ترکیب اشتباهی از مراحل یا ابزارهای دیگر هستند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: اگر بخواهیم Libraryهای موردنیاز یک برنامه را ببینیم و همچنین بدانیم که Process فعلی چه PID ای دارد، به‌ترتیب از کدام دستورات استفاده می‌کنیم؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>top</code> و سپس <code>chroot</code></button>
+    <button onclick="selectOption(this)">ب) <code>ldd</code> و سپس <code>ps</code></button>
+    <button onclick="selectOption(this)">ج) <code>snap find</code> و سپس <code>kill</code></button>
+    <button onclick="selectOption(this)">د) <code>bg</code> و سپس <code>fg</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br>برای دیدن Libraryهای موردنیاز یک برنامه از <code>ldd</code> استفاده می‌شود، و برای دیدن PID Processهای در حال اجرا (به‌صورت Snapshot) از <code>ps</code> استفاده می‌کنیم.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: کدام گزینه درباره تفاوت <code>Ctrl+b d</code> و <code>tmux kill-session -t name</code> در <code>tmux</code> صحیح است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) هر دو Session را کاملاً حذف می‌کنند.</button>
+    <button onclick="selectOption(this)">ب) <code>Ctrl+b d</code> Session را حذف می‌کند و <code>kill-session</code> آن را زنده نگه می‌دارد.</button>
+    <button onclick="selectOption(this)">ج) <code>Ctrl+b d</code> فقط از Session خارج می‌شود و Session زنده می‌ماند، اما <code>kill-session</code> آن را کاملاً حذف می‌کند.</button>
+    <button onclick="selectOption(this)">د) این دو فقط در نسخه‌های مختلف Linux کاربرد دارند.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج</strong><br><code>Ctrl+b d</code> عملیات Detach را انجام می‌دهد؛ یعنی فقط از دید ما خارج می‌شود ولی Session در پس‌زمینه فعال باقی می‌ماند. در مقابل، <code>tmux kill-session -t name</code> Session را به‌طور کامل از بین می‌برد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: کدام گزینه بهترین توصیف تفاوت <code>SIGTERM</code> و <code>SIGKILL</code> است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) هر دو دقیقاً یک عملکرد دارند و تفاوتی ندارند.</button>
+    <button onclick="selectOption(this)">ب) <code>SIGTERM</code> قابل مدیریت توسط برنامه است و فرصت پایان مرتب می‌دهد، اما <code>SIGKILL</code> اجباری و غیرقابل‌نادیده‌گیری است.</button>
+    <button onclick="selectOption(this)">ج) <code>SIGTERM</code> فقط برای Jobهای پس‌زمینه است و <code>SIGKILL</code> فقط برای Foreground.</button>
+    <button onclick="selectOption(this)">د) <code>SIGKILL</code> قابل مدیریت است اما <code>SIGTERM</code> غیرقابل‌نادیده‌گیری است.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br><code>SIGTERM</code> (سیگنال پیش‌فرض <code>kill</code>، شماره ۱۵) به برنامه اجازه می‌دهد قبل از پایان، عملیات تمیزکاری انجام دهد. اما <code>SIGKILL</code> (شماره ۹) بدون هیچ مهلتی، Process را به‌صورت اجباری و غیرقابل‌نادیده‌گیری متوقف می‌کند.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>🎯 جمع‌بندی نهایی فصل دوم</strong><br>
+فصل دوم LPIC-1 را با چهار محور اصلی جمع‌بندی می‌کنیم:
+
+<div class="code-container"><span class="code-label">چهار محور</span><div class="code-block no-prompt">1. نصب نرم‌افزار
+   apt/dpkg, dnf/rpm, Source, Snap, AppImage, Repository اختصاصی (Zabbix)
+
+2. Library
+   Static vs Shared, ldd, chroot
+
+3. Process
+   PID, ps (Snapshot), top (Dynamic)
+
+4. مدیریت Session و Process
+   tmux (Session/Window/Pane)
+   kill, killall, Signal (SIGTERM/SIGKILL/SIGSTOP/SIGINT)
+   foreground/background (&, jobs, fg, bg, Ctrl+Z)</div></div>
+
+<p>با این جلسه، فصل دوم به پایان رسید. هر زمان آماده بودی، می‌توانیم وارد <strong>فصل سوم</strong> دوره LPIC-1 شویم.</p>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/software-processes/kill-process/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

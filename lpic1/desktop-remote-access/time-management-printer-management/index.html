@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Time Management + Printer Management | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Time Management + Printer Management» از فصل «محیط گرافیکی و دسترسی از راه دور» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/">
+    <meta property="og:title" content="Time Management + Printer Management | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Time Management + Printer Management» از فصل «محیط گرافیکی و دسترسی از راه دور» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/#page","url":"https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/","name":"Time Management + Printer Management | لینوکس LPIC-1 نویدیار","description":"درس «Time Management + Printer Management» از فصل «محیط گرافیکی و دسترسی از راه دور» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/desktop-remote-access/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"محیط گرافیکی و دسترسی از راه دور","item":"https://navidyar.ir/lpic1/desktop-remote-access/"},{"@type":"ListItem","position":4,"name":"Time Management + Printer Management","item":"https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/#lesson","name":"Time Management + Printer Management","url":"https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/","description":"درس «Time Management + Printer Management» از فصل «محیط گرافیکی و دسترسی از راه دور» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch6-4"><div class="section active" id="ch6-4">
+<div class="section-header">
+    <div class="section-badge">۶</div>
+    <div>
+        <h1>Time Management + Printer Management</h1>
+        <div class="meta">محیط گرافیکی و دسترسی از راه دور · بخش ۴ از ۵</div>
+    </div>
+</div>
+
+<h2>اهداف یادگیری</h2>
+<p>در پایان این جلسه باید بتوانی:</p>
+<ol>
+    <li>تفاوت <strong>System Time</strong> و <strong>Hardware/RTC Clock</strong> را توضیح بدهی.</li>
+    <li>زمان و Timezone سیستم Linux را با ابزارهای استاندارد بررسی و تنظیم کنی.</li>
+    <li>مفهوم <strong>NTP</strong> و سرویس <strong>chrony</strong> را درک کنی.</li>
+    <li>معماری کلی چاپ در Linux و نقش <strong>CUPS</strong> را بشناسی.</li>
+    <li>Printer را با ابزارهای خط فرمان در حد LPIC-1 مدیریت و عیب‌یابی کنی.</li>
+</ol>
+
+<h2>معرفی جلسه</h2>
+<p>دو موضوع ظاهراً متفاوت داریم، اما هر دو از کارهای معمول Administrator هستند:</p>
+<div class="code-container"><span class="code-label">مدیریت سیستم</span><div class="code-block no-prompt">System Administration
+│
+├── Time Management
+│    ├── Time
+│    ├── Timezone
+│    └── NTP / chrony
+│
+└── Printer Management
+     ├── CUPS
+     ├── Printer
+     └── Print Jobs</div></div>
+<p>چرا Time مهم است؟ چون اگر ساعت سیستم اشتباه باشد:</p>
+<ul>
+    <li>Logها زمان اشتباه دارند.</li>
+    <li>Authentication ممکن است مشکل پیدا کند.</li>
+    <li>Certificateها ممکن است نامعتبر به نظر برسند.</li>
+    <li>ارتباطات Network و سرویس‌های زمان‌محور دچار مشکل می‌شوند.</li>
+</ul>
+<p>Printer هم یکی از سرویس‌های کلاسیک Linux Desktop است و شناخت <strong>CUPS</strong> برای LPIC-1 مهم است.</p>
+
+<h2>بخش اول — Time Management</h2>
+
+<h3>سه مفهوم مهم زمان در Linux ⭐⭐⭐</h3>
+<p>قبل از دستورها، این سه مفهوم را جدا کن:</p>
+<div class="code-container"><span class="code-label">مفاهیم</span><div class="code-block no-prompt">System Clock
+      +
+Hardware Clock (RTC)
+      +
+Timezone</div></div>
+<p>این‌ها یکی نیستند.</p>
+
+<h3>System Clock ⭐⭐⭐</h3>
+<p><strong>System Clock</strong> ساعتی است که Kernel و سیستم‌عامل از آن استفاده می‌کنند. مثلاً:</p>
+<div class="code-container"><span class="code-label">نمایش</span><div class="code-block">date</div></div>
+<p>ممکن است نشان دهد:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Thu Aug 27 02:10:15 +0330 2026</div></div>
+<p>این همان زمانی است که بسیاری از برنامه‌ها و Logهای سیستم استفاده می‌کنند.</p>
+
+<h3>Hardware Clock / RTC ⭐⭐⭐</h3>
+<p>کامپیوتر یک ساعت سخت‌افزاری نیز دارد که معمولاً با نام:</p>
+<blockquote>RTC — Real-Time Clock</blockquote>
+<p>شناخته می‌شود. این ساعت حتی وقتی سیستم‌عامل در حال اجرا نیست، می‌تواند زمان را نگه دارد؛ معمولاً با باتری مادربرد. مدل ذهنی:</p>
+<div class="code-container"><span class="code-label">RTC</span><div class="code-block no-prompt">Hardware
+   │
+   └── RTC
+        │
+        │ هنگام Boot
+        ↓
+      Linux
+        │
+        ↓
+   System Clock</div></div>
+<p>بنابراین:</p>
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">RTC ≠ System Clock</div></div>
+<p>هرچند Linux می‌تواند آن‌ها را با هم هماهنگ کند.</p>
+
+<h3>مشاهده System Time ⭐⭐⭐</h3>
+<p>ساده‌ترین دستور:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">date</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Thu Aug 27 02:15:30 +0330 2026</div></div>
+<p>برای دیدن زمان به شکل‌های مختلف نیز می‌توان از گزینه‌های <code>date</code> استفاده کرد. مثلاً:</p>
+<div class="code-container"><span class="code-label">فرمت</span><div class="code-block">date +"%Y-%m-%d %H:%M:%S"</div></div>
+<p>خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">2026-08-27 02:15:30</div></div>
+<p>در LPIC-1 مهم است بدانی <code>date</code> برای <strong>نمایش و تنظیم تاریخ/زمان سیستم</strong> استفاده می‌شود.</p>
+
+<h3>تنظیم دستی System Time ⭐⭐</h3>
+<p>اگر لازم باشد زمان سیستم را دستی تغییر دهی، <code>date</code> می‌تواند این کار را انجام دهد. مثلاً:</p>
+<div class="code-container"><span class="code-label">تنظیم</span><div class="code-block">sudo date -s "2026-08-27 03:00:00"</div></div>
+<p>اما در یک سیستم واقعی معمولاً ترجیح می‌دهیم زمان را از یک Time Server بگیریم. چرا؟ چون ساعت سیستم باید دائماً دقیق بماند.</p>
+
+<h3>مشاهده Hardware Clock ⭐⭐⭐</h3>
+<p>برای RTC از:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo hwclock</div></div>
+<p>استفاده می‌شود. مثلاً:</p>
+<div class="code-container"><span class="code-label">نمایش</span><div class="code-block">sudo hwclock --show</div></div>
+<p>یا:</p>
+<div class="code-container"><span class="code-label">نمایش</span><div class="code-block">sudo hwclock -r</div></div>
+<p>این دستور زمان Hardware Clock را نشان می‌دهد. پس:</p>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">date
+  ↓
+System Clock
+
+hwclock
+  ↓
+Hardware Clock / RTC</div></div>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br>
+اگر سؤال بپرسد: «کدام ابزار برای دسترسی به Hardware Clock استفاده می‌شود؟» پاسخ: <code>hwclock</code></div></div>
+
+<h3>System Clock و Hardware Clock را هماهنگ کنیم ⭐⭐</h3>
+<p><code>hwclock</code> گزینه‌هایی برای انتقال زمان بین دو Clock دارد. به صورت مفهومی:</p>
+<div class="code-container"><span class="code-label">جهت‌ها</span><div class="code-block no-prompt">System Clock → RTC
+RTC → System Clock</div></div>
+<p>گزینه‌های مهم:</p>
+<div class="code-container"><span class="code-label">systohc</span><div class="code-block">sudo hwclock --systohc</div></div>
+<p>یعنی: System Clock → Hardware Clock</p>
+<div class="code-container"><span class="code-label">hctosys</span><div class="code-block">sudo hwclock --hctosys</div></div>
+<p>یعنی: Hardware Clock → System Clock</p>
+<p>در سیستم‌های مدرن معمولاً سرویس زمان‌بندی Network مدیریت زمان را انجام می‌دهد، بنابراین این دستورات بیشتر برای شناخت و برخی سناریوهای مدیریتی مهم‌اند.</p>
+
+<h3>Timezone چیست؟ ⭐⭐⭐</h3>
+<p>فرض کن یک لحظه مشخص در جهان داریم. UTC. کشورهای مختلف آن را با Offset متفاوت نمایش می‌دهند. مثلاً:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">UTC
+ ↓
+Timezone
+ ↓
+Local Time</div></div>
+<p>Timezone تعیین می‌کند زمان محلی سیستم چگونه از زمان مرجع محاسبه شود.</p>
+
+<h3>چرا Timezone مهم است؟</h3>
+<p>فرض کن Server در یک کشور و Administrator در کشور دیگری باشد. اگر Timezone درست تنظیم نشده باشد، Logها می‌توانند گیج‌کننده شوند. مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">Server:
+2026-08-27 10:00
+
+Administrator:
+2026-08-27 06:30</div></div>
+<p>ممکن است هر دو زمان درست باشند، اما Timezone متفاوت باشد.</p>
+
+<h3>systemd و Time Management ⭐⭐⭐</h3>
+<p>در سیستم‌های جدید Linux که از systemd استفاده می‌کنند، ابزار مهم:</p>
+<div class="code-container"><span class="code-label">ابزار</span><div class="code-block">timedatectl</div></div>
+<p>است. اجرای:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">timedatectl</div></div>
+<p>اطلاعاتی مانند:</p>
+<ul>
+    <li>Local time</li>
+    <li>Universal time</li>
+    <li>RTC time</li>
+    <li>Time zone</li>
+    <li>NTP status</li>
+</ul>
+<p>را نمایش می‌دهد. مثلاً:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Local time: Thu 2026-08-27 02:20:00 +0330
+Universal time: Wed 2026-08-26 22:50:00 UTC
+RTC time: Wed 2026-08-26 22:50:00
+Time zone: Asia/...
+System clock synchronized: yes
+NTP service: active</div></div>
+
+<h3>دیدن Timezone ⭐⭐⭐</h3>
+<p>دستور <code>timedatectl</code> Timezone فعلی را نشان می‌دهد. برای دیدن Timezoneهای موجود:</p>
+<div class="code-container"><span class="code-label">لیست</span><div class="code-block">timedatectl list-timezones</div></div>
+<p>خروجی شامل مواردی مانند:</p>
+<div class="code-container"><span class="code-label">نمونه</span><div class="code-block no-prompt">UTC
+Europe/London
+Asia/Tokyo
+America/New_York</div></div>
+
+<h3>تغییر Timezone ⭐⭐⭐</h3>
+<p>برای تغییر Timezone:</p>
+<div class="code-container"><span class="code-label">تغییر</span><div class="code-block">sudo timedatectl set-timezone Europe/London</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">sudo timedatectl set-timezone UTC</div></div>
+<p>بعد <code>timedatectl</code> را اجرا کن تا نتیجه را ببینی.</p>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br>
+<code>timedatectl set-timezone ZONE</code> → تغییر Timezone</div></div>
+
+<h3>NTP چیست؟ ⭐⭐⭐</h3>
+<p>حالا به مهم‌ترین قسمت Time Management می‌رسیم. فرض کن ساعت Server هر روز کمی عقب بیفتد. مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">Day 1 → 10:00:00
+Day 2 → 09:59:57
+Day 3 → 09:59:54
+...</div></div>
+<p>اگر بخواهیم مرتباً دستی ساعت را تنظیم کنیم، کار درستی نیست. راه‌حل:</p>
+<blockquote>NTP — Network Time Protocol</blockquote>
+<p>NTP اجازه می‌دهد سیستم زمان خود را با Time Serverهای Network هماهنگ کند. مدل:</p>
+<div class="code-container"><span class="code-label">NTP</span><div class="code-block no-prompt">Linux Server
+     │
+     │ NTP
+     ↓
+Time Server
+     │
+     ↓
+Accurate Time</div></div>
+
+<h3>chrony ⭐⭐⭐</h3>
+<p>در Linuxهای مدرن، یکی از ابزارهای مهم برای Time Synchronization:</p>
+<blockquote>chrony</blockquote>
+<p>است. Chrony مجموعه‌ای از ابزارها برای هماهنگ نگه داشتن ساعت سیستم با منابع زمانی است. دو جزء مهم:</p>
+<div class="code-container"><span class="code-label">اجزا</span><div class="code-block no-prompt">chronyd
+   ↓
+Background daemon
+
+chronyc
+   ↓
+Command-line client</div></div>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">           Time Sources
+                ↓
+             chronyd
+                ↓
+          System Clock
+                ↑
+             chronyc</div></div>
+
+<h3>chronyd و chronyc را قاطی نکن ⭐⭐⭐</h3>
+<p>این تفاوت را خوب حفظ کن:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ابزار</th><th>نقش</th></tr></thead>
+<tbody>
+<tr><td><code>chronyd</code></td><td>سرویس/Daemon زمان</td></tr>
+<tr><td><code>chronyc</code></td><td>ابزار خط فرمان برای کنترل و مشاهده chronyd</td></tr>
+</tbody>
+</table>
+</div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">وضعیت</span><div class="code-block">systemctl status chronyd</div></div>
+<p>و:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">chronyc tracking</div></div>
+
+<h3>بررسی وضعیت Time Synchronization ⭐⭐⭐</h3>
+<p>برای بررسی وضعیت کلی:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">timedatectl</div></div>
+<p>برای بررسی chrony:</p>
+<div class="code-container"><span class="code-label">tracking</span><div class="code-block">chronyc tracking</div></div>
+<p>و:</p>
+<div class="code-container"><span class="code-label">sources</span><div class="code-block">chronyc sources</div></div>
+<p><code>tracking</code> اطلاعاتی درباره وضعیت Synchronization می‌دهد. <code>sources</code> منابع زمانی مورد استفاده را نشان می‌دهد.</p>
+
+<h3>فعال کردن NTP با timedatectl ⭐⭐</h3>
+<p>در سیستم‌هایی که <code>timedatectl</code> مدیریت NTP را ارائه می‌کند:</p>
+<div class="code-container"><span class="code-label">فعال</span><div class="code-block">sudo timedatectl set-ntp true</div></div>
+<p>و برای غیرفعال کردن:</p>
+<div class="code-container"><span class="code-label">غیرفعال</span><div class="code-block">sudo timedatectl set-ntp false</div></div>
+<p>اما اینکه دقیقاً کدام سرویس پشت آن قرار دارد به Distribution و پیکربندی سیستم بستگی دارد. در AlmaLinux معمولاً <strong>chronyd</strong> نقش اصلی را دارد.</p>
+
+<h3>Time Management — مدل کامل</h3>
+<p>حالا کل بحث زمان:</p>
+<div class="code-container"><span class="code-label">مدل کامل</span><div class="code-block no-prompt">                  Time Management
+                         │
+          ┌──────────────┼──────────────┐
+          ↓              ↓              ↓
+     System Clock      RTC          Timezone
+          │              │              │
+        date          hwclock       timedatectl
+          │
+          ↓
+   Network Time Sync
+          │
+          ↓
+       NTP/chrony</div></div>
+<p>این مدل را به خاطر بسپار.</p>
+
+<h2>بخش دوم — Printer Management</h2>
+
+<h3>چاپ در Linux چگونه کار می‌کند؟ ⭐⭐⭐</h3>
+<p>در Linux معمولاً Application مستقیماً با Printer صحبت نمی‌کند. یک سیستم چاپ بین Application و Printer قرار می‌گیرد. مهم‌ترین فناوری:</p>
+<blockquote>CUPS — Common UNIX Printing System</blockquote>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Application
+     ↓
+    CUPS
+     ↓
+Print Queue
+     ↓
+ Printer</div></div>
+
+<h3>CUPS چیست؟ ⭐⭐⭐</h3>
+<p>CUPS سیستم چاپ رایج در Linux و Unix است. وظایفی مانند:</p>
+<ul>
+    <li>مدیریت Printer</li>
+    <li>مدیریت Print Queue</li>
+    <li>دریافت Print Job</li>
+    <li>ارسال Job به Printer</li>
+    <li>مدیریت Printerهای Local و Network</li>
+</ul>
+<p>را انجام می‌دهد. پس:</p>
+<blockquote>CUPS قلب سیستم Printing در Linux است.</blockquote>
+
+<h3>Print Queue چیست؟ ⭐⭐⭐</h3>
+<p>فرض کن سه نفر همزمان چیزی برای چاپ بفرستند:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">User A → Job 1
+User B → Job 2
+User C → Job 3</div></div>
+<p>Printer نمی‌تواند هر سه را همزمان چاپ کند. CUPS آن‌ها را در Queue قرار می‌دهد:</p>
+<div class="code-container"><span class="code-label">Queue</span><div class="code-block no-prompt">CUPS
+ │
+ └── Queue
+      ├── Job 1
+      ├── Job 2
+      └── Job 3
+             ↓
+          Printer</div></div>
+<p>این همان مفهوم <strong>Print Queue</strong> است.</p>
+
+<h3>Printer و Print Job</h3>
+<p>دو مفهوم را جدا کن:</p>
+<h4>Printer</h4>
+<p>دستگاه یا مقصد چاپ.</p>
+<h4>Print Job</h4>
+<p>یک درخواست چاپ. مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">Printer:
+Office-Printer
+
+Jobs:
+123
+124
+125</div></div>
+
+<h3>بررسی Printerها</h3>
+<p>یکی از ابزارهای مهم CUPS:</p>
+<div class="code-container"><span class="code-label">ابزار</span><div class="code-block">lpstat</div></div>
+<p>است. مثلاً:</p>
+<div class="code-container"><span class="code-label">Printerها</span><div class="code-block">lpstat -p</div></div>
+<p>Printerهای موجود را نشان می‌دهد. برای دیدن وضعیت کلی:</p>
+<div class="code-container"><span class="code-label">اطلاعات کامل</span><div class="code-block">lpstat -t</div></div>
+<p>این گزینه اطلاعات گسترده‌تری درباره Printing System می‌دهد.</p>
+
+<h3>ارسال Print Job با <code>lp</code> ⭐⭐⭐</h3>
+<p>برای چاپ یک فایل:</p>
+<div class="code-container"><span class="code-label">چاپ</span><div class="code-block">lp file.txt</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">lp report.pdf</div></div>
+<p>CUPS آن را به یک Print Job تبدیل می‌کند. مدل:</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">report.pdf
+    ↓
+   lp
+    ↓
+   CUPS
+    ↓
+ Queue
+    ↓
+ Printer</div></div>
+
+<h3>انتخاب Printer ⭐⭐⭐</h3>
+<p>اگر چند Printer داشته باشیم، می‌توانیم Printer مقصد را مشخص کنیم. مثلاً:</p>
+<div class="code-container"><span class="code-label">انتخاب</span><div class="code-block">lp -d OfficePrinter report.pdf</div></div>
+<p>ساختار:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">lp -d PRINTER FILE</div></div>
+<p>یعنی: فایل را برای Printer مشخص‌شده ارسال کن.</p>
+
+<h3>Default Printer ⭐⭐</h3>
+<p>می‌توان یک Printer را به عنوان Default تعیین کرد. مثلاً با <code>lpoptions</code>:</p>
+<div class="code-container"><span class="code-label">تنظیم</span><div class="code-block">lpoptions -d OfficePrinter</div></div>
+<p>حالا وقتی فقط:</p>
+<div class="code-container"><span class="code-label">چاپ</span><div class="code-block">lp report.pdf</div></div>
+<p>را اجرا کنی، سیستم از Default Printer استفاده می‌کند.</p>
+
+<h3>Print Job ID ⭐⭐⭐</h3>
+<p>وقتی فایلی را چاپ می‌کنی:</p>
+<div class="code-container"><span class="code-label">چاپ</span><div class="code-block">lp report.pdf</div></div>
+<p>معمولاً CUPS یک Job ID ایجاد می‌کند. مثلاً:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">request id is OfficePrinter-42</div></div>
+<p>این ID برای مدیریت Job مفید است.</p>
+
+<h3>مشاهده Print Jobs ⭐⭐⭐</h3>
+<p>برای دیدن Queue:</p>
+<div class="code-container"><span class="code-label">Queue</span><div class="code-block">lpq</div></div>
+<p>یا:</p>
+<div class="code-container"><span class="code-label">Jobs</span><div class="code-block">lpstat -o</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">OfficePrinter-42  user  1024  report.pdf
+OfficePrinter-43  user  2048  notes.pdf</div></div>
+
+<h3>حذف Print Job ⭐⭐⭐</h3>
+<p>اگر Job اشتباهی ارسال شده باشد:</p>
+<div class="code-container"><span class="code-label">لغو</span><div class="code-block">cancel OfficePrinter-42</div></div>
+<p>می‌توان آن را لغو کرد. برای لغو Job، داشتن Job ID مهم است. مدل:</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">Print Job
+    ↓
+Job ID
+    ↓
+cancel</div></div>
+
+<h3>CUPS Service ⭐⭐⭐</h3>
+<p>CUPS یک Service نیز دارد. نام رایج Service:</p>
+<div class="code-container"><span class="code-label">نام</span><div class="code-block no-prompt">cups</div></div>
+<p>می‌توان وضعیت آن را بررسی کرد:</p>
+<div class="code-container"><span class="code-label">وضعیت</span><div class="code-block">systemctl status cups</div></div>
+<p>اگر Service فعال نباشد، سیستم Printing ممکن است کار نکند. برای فعال کردن:</p>
+<div class="code-container"><span class="code-label">شروع</span><div class="code-block">sudo systemctl start cups</div></div>
+<p>و برای فعال شدن خودکار هنگام Boot:</p>
+<div class="code-container"><span class="code-label">فعال</span><div class="code-block">sudo systemctl enable cups</div></div>
+<p>البته در سیستم‌های جدید ممکن است Socket Activation و جزئیات اجرایی متفاوت باشد؛ برای LPIC-1 شناخت نام سرویس و نقش آن کافی است.</p>
+
+<h3>CUPS و Web Interface ⭐⭐</h3>
+<p>CUPS یک Web Interface نیز ارائه می‌کند. به‌صورت معمول از:</p>
+<div class="code-container"><span class="code-label">آدرس</span><div class="code-block no-prompt">http://localhost:631</div></div>
+<p>قابل دسترسی است. این رابط می‌تواند برای:</p>
+<ul>
+    <li>مدیریت Printer</li>
+    <li>مشاهده Queue</li>
+    <li>تنظیم Printer</li>
+</ul>
+<p>استفاده شود. پورت استاندارد CUPS:</p>
+<div class="code-container"><span class="code-label">پورت</span><div class="code-block no-prompt">631</div></div>
+<p>است.</p>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br>
+<code>CUPS → Port 631</code> را به عنوان یک نکته مهم بشناس.</div></div>
+
+<h3>Printer Local و Network ⭐⭐⭐</h3>
+<p>Printer می‌تواند مستقیماً به سیستم متصل باشد:</p>
+<div class="code-container"><span class="code-label">Local</span><div class="code-block no-prompt">Linux
+  ↓
+  USB
+  ↓
+Printer</div></div>
+<p>یا روی Network باشد:</p>
+<div class="code-container"><span class="code-label">Network</span><div class="code-block no-prompt">Linux
+  ↓
+Network
+  ↓
+Printer</div></div>
+<p>CUPS می‌تواند هر دو مدل را مدیریت کند.</p>
+
+<h3>Driver و Printer</h3>
+<p>برای چاپ صحیح، Linux باید بتواند با Printer ارتباط برقرار کند. بسته به Printer و CUPS، ممکن است نیاز به Driver یا اطلاعات توصیفی مناسب باشد. در سطح LPIC-1 لازم نیست وارد جزئیات Driverهای خاص هر Printer شویم. فقط بدان:</p>
+<div class="code-container"><span class="code-label">زنجیره</span><div class="code-block no-prompt">Application
+   ↓
+CUPS
+   ↓
+Printer Support
+   ↓
+Printer</div></div>
+
+<h2>سناریوی ترکیبی</h2>
+<h3>سناریو: تنظیم زمان و بررسی Printer</h3>
+<p>فرض کن یک Workstation با Linux داری.</p>
+
+<h4>مرحله ۱ — بررسی زمان</h4>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">timedatectl</div></div>
+<p>می‌بینی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Time zone: UTC</div></div>
+<p>اما سیستم باید با Timezone محلی کار کند. Timezone مناسب را پیدا می‌کنی:</p>
+<div class="code-container"><span class="code-label">لیست</span><div class="code-block">timedatectl list-timezones</div></div>
+<p>سپس:</p>
+<div class="code-container"><span class="code-label">تغییر</span><div class="code-block">sudo timedatectl set-timezone Europe/London</div></div>
+
+<h4>مرحله ۲ — بررسی Synchronization</h4>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">timedatectl</div></div>
+<p>و:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">chronyc tracking</div></div>
+<p>اگر chrony فعال باشد، وضعیت Synchronization را بررسی می‌کنی.</p>
+
+<h4>مرحله ۳ — بررسی CUPS</h4>
+<div class="code-container"><span class="code-label">وضعیت</span><div class="code-block">systemctl status cups</div></div>
+<p>اگر فعال نباشد:</p>
+<div class="code-container"><span class="code-label">شروع</span><div class="code-block">sudo systemctl start cups</div></div>
+
+<h4>مرحله ۴ — دیدن Printer</h4>
+<div class="code-container"><span class="code-label">Printerها</span><div class="code-block">lpstat -p</div></div>
+<p>فرض کن:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">printer OfficePrinter is idle</div></div>
+
+<h4>مرحله ۵ — چاپ</h4>
+<div class="code-container"><span class="code-label">چاپ</span><div class="code-block">lp -d OfficePrinter report.pdf</div></div>
+
+<h4>مرحله ۶ — بررسی Queue</h4>
+<div class="code-container"><span class="code-label">Queue</span><div class="code-block">lpq</div></div>
+<p>اگر Job اشتباهی بود:</p>
+<div class="code-container"><span class="code-label">لغو</span><div class="code-block">cancel OfficePrinter-42</div></div>
+<p>سناریو تمام شد.</p>
+
+<h2>اشتباهات رایج ⚠️</h2>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۱</strong><br><code>date</code> زمان Hardware Clock را نشان می‌دهد.<br><strong>❌ خیر.</strong>
+<div class="code-container"><span class="code-label">درست</span><div class="code-block no-prompt">date → System Clock
+hwclock → Hardware Clock / RTC</div></div>
+</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۲</strong><br>Timezone همان Time Synchronization است.<br><strong>❌ خیر.</strong><br>Timezone مشخص می‌کند زمان محلی چگونه نمایش داده شود. NTP/chrony زمان سیستم را با منبع زمانی هماهنگ می‌کند.
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">Timezone → نمایش Local Time
+NTP → Synchronization</div></div>
+</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۳</strong><br>CUPS خود Printer است.<br><strong>❌ خیر.</strong><br>CUPS سیستم مدیریت چاپ است.
+<div class="code-container"><span class="code-label">درست</span><div class="code-block no-prompt">CUPS
+ ↓
+Printer</div></div>
+</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۴</strong><br><code>lp</code> برای مشاهده Queue است.<br><strong>❌</strong>
+<div class="code-container"><span class="code-label">درست</span><div class="code-block no-prompt">lp → ارسال Print Job
+lpq → مشاهده Queue</div></div>
+</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۵</strong><br><code>cancel</code> کل Printer را خاموش می‌کند.<br><strong>❌</strong><br><code>cancel</code> برای لغو Print Job استفاده می‌شود.</div></div>
+
+<h2>نکات مهم جلسه</h2>
+
+<h3>Time</h3>
+<ul>
+    <li><code>date</code> → مشاهده/تنظیم System Clock</li>
+    <li><code>hwclock</code> → Hardware Clock / RTC</li>
+    <li><code>timedatectl</code> → مدیریت Time و Timezone</li>
+    <li><code>timedatectl list-timezones</code> → لیست Timezoneها</li>
+    <li><code>timedatectl set-timezone ...</code> → تغییر Timezone</li>
+    <li>NTP → هماهنگ‌سازی زمان روی Network</li>
+    <li><code>chronyd</code> → سرویس زمان</li>
+    <li><code>chronyc</code> → ابزار مدیریت/بررسی chrony</li>
+    <li><code>chronyc tracking</code> → وضعیت Synchronization</li>
+</ul>
+
+<h3>Printer</h3>
+<ul>
+    <li><strong>CUPS</strong> → سیستم چاپ Linux/Unix</li>
+    <li><code>cups</code> → سرویس CUPS</li>
+    <li><code>lp</code> → ارسال Print Job</li>
+    <li><code>lpstat</code> → اطلاعات Printer/Job</li>
+    <li><code>lpq</code> → Queue</li>
+    <li><code>cancel</code> → لغو Job</li>
+    <li><code>lpoptions -d</code> → تنظیم Default Printer</li>
+    <li>CUPS Web Interface → معمولاً Port <code>631</code></li>
+</ul>
+
+<h2>جمع‌بندی مفهومی — به سبک فاینمن</h2>
+<p>برای Time یک ساعت را تصور کن. سه چیز داریم:</p>
+<div class="code-container"><span class="code-label">زمان</span><div class="code-block no-prompt">             Time
+              │
+       ┌──────┼──────┐
+       ↓      ↓      ↓
+    System    RTC  Timezone
+     Clock          │
+       │            ↓
+       └──────→ Local Time
+              ↑
+           NTP/chrony</div></div>
+<p><strong>System Clock</strong> چیزی است که Linux هنگام اجرا استفاده می‌کند. <strong>RTC</strong> ساعت سخت‌افزاری است. <strong>Timezone</strong> تعیین می‌کند زمان برای منطقه موردنظر چگونه نمایش داده شود. <strong>NTP/chrony</strong> کمک می‌کند System Clock دقیق بماند.</p>
+
+<p>برای Printer هم یک مسیر داریم:</p>
+<div class="code-container"><span class="code-label">چاپ</span><div class="code-block no-prompt">Application
+     ↓
+   CUPS
+     ↓
+Print Queue
+     ↓
+ Print Job
+     ↓
+ Printer</div></div>
+
+<p>پس اگر پرسیدند: «چه چیزی بین Application و Printer قرار دارد؟» به <strong>CUPS</strong> فکر کن. اگر پرسیدند: «فایل را برای چاپ ارسال کنم؟» <code>lp file.txt</code>. اگر پرسیدند: «Queue را ببینم؟» <code>lpq</code>. اگر پرسیدند: «Job را لغو کنم؟» <code>cancel JOB-ID</code>.</p>
+
+<h2>Cheat Sheet</h2>
+<div class="code-container"><span class="code-label">خلاصه سریع</span><div class="code-block no-prompt">date → System Clock
+hwclock → Hardware Clock / RTC
+timedatectl → Time/Timezone status
+timedatectl set-timezone ZONE → تغییر Timezone
+chronyc tracking → وضعیت Synchronization
+chronyc sources → منابع زمان
+CUPS → سیستم چاپ Linux
+lp FILE → ارسال Print Job
+lpstat -p → Printerها
+lpq / lpstat -o → Print Queue
+cancel JOB-ID → لغو Job</div></div>
+
+<h2>تست پایانی</h2>
+
+<div class="quiz-card"><p>❓ سؤال ۱</p>
+<p>کدام دستور برای مشاهده Hardware Clock مناسب است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>date</code></button>
+    <button onclick="selectOption(this)">B) <code>hwclock</code></button>
+    <button onclick="selectOption(this)">C) <code>lpq</code></button>
+    <button onclick="selectOption(this)">D) <code>chronyc</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B — <code>hwclock</code></strong><br><code>hwclock</code> برای دسترسی به RTC/Hardware Clock استفاده می‌شود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۲</p>
+<p>کدام گزینه تفاوت Timezone و NTP را درست بیان می‌کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) هر دو دقیقاً یک کار انجام می‌دهند.</button>
+    <button onclick="selectOption(this)">B) Timezone زمان را با Time Server هماهنگ می‌کند و NTP منطقه زمانی را تغییر می‌دهد.</button>
+    <button onclick="selectOption(this)">C) Timezone نحوه نمایش Local Time را مشخص می‌کند و NTP برای Synchronization زمان استفاده می‌شود.</button>
+    <button onclick="selectOption(this)">D) NTP فقط برای Printer استفاده می‌شود.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C</strong><br>این تفاوت مفهومی بسیار مهم است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۳</p>
+<p>کدام ابزار معمولاً برای بررسی وضعیت chrony استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>chronyc</code></button>
+    <button onclick="selectOption(this)">B) <code>lp</code></button>
+    <button onclick="selectOption(this)">C) <code>hwclock</code></button>
+    <button onclick="selectOption(this)">D) <code>cupsctl</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: A — <code>chronyc</code></strong><br>مثلاً: <code>chronyc tracking</code></div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۴</p>
+<p>کدام گزینه سیستم چاپ رایج Linux را نشان می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) GRUB</button>
+    <button onclick="selectOption(this)">B) CUPS</button>
+    <button onclick="selectOption(this)">C) systemd</button>
+    <button onclick="selectOption(this)">D) chrony</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B — CUPS</strong><br>CUPS مسئول مدیریت Printing است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۵</p>
+<p>Administrator می‌خواهد فایل <code>report.pdf</code> را روی Printer به نام <code>OfficePrinter</code> چاپ کند. کدام دستور درست است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>lpq -d OfficePrinter report.pdf</code></button>
+    <button onclick="selectOption(this)">B) <code>cancel OfficePrinter report.pdf</code></button>
+    <button onclick="selectOption(this)">C) <code>lp -d OfficePrinter report.pdf</code></button>
+    <button onclick="selectOption(this)">D) <code>hwclock -d OfficePrinter report.pdf</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C — <code>lp -d OfficePrinter report.pdf</code></strong><br>ساختار: <code>lp -d PRINTER FILE</code></div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۶</p>
+<p>کدام دستور برای مشاهده Print Queue مناسب است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>lpq</code></button>
+    <button onclick="selectOption(this)">B) <code>lp</code></button>
+    <button onclick="selectOption(this)">C) <code>date</code></button>
+    <button onclick="selectOption(this)">D) <code>timedatectl</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: A — <code>lpq</code></strong><br><code>lpq</code> وضعیت Queue را نمایش می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۷ — سناریویی</p>
+<p>Administrator متوجه می‌شود Logهای سیستم زمان اشتباهی دارند. بررسی می‌کند <code>timedatectl</code> و متوجه می‌شود Timezone اشتباه است. همچنین می‌خواهد مطمئن شود ساعت سیستم از یک منبع Network به‌روز می‌شود. کدام اقدامات مناسب‌ترند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) فقط اجرای <code>lp report.txt</code></button>
+    <button onclick="selectOption(this)">B) تنظیم Timezone با <code>timedatectl</code> و بررسی Synchronization با <code>chronyc</code></button>
+    <button onclick="selectOption(this)">C) تغییر Printer با <code>lpoptions</code></button>
+    <button onclick="selectOption(this)">D) اجرای <code>hwclock --systohc</code> به‌عنوان راه‌حل دائمی NTP</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B</strong><br>چون دو مشکل جدا داریم: Timezone اشتباه → <code>timedatectl set-timezone</code> و Synchronization → <code>chronyc tracking</code>. <code>hwclock --systohc</code> صرفاً System Clock را روی RTC می‌نویسد و جایگزین Network Time Synchronization نیست.</div>
+</div>
+
+<div class="box important"><i class="fas fa-flag-checkered"></i><div><strong>🎯 Recall نهایی</strong><br>
+<p>سه جفت را حتماً در ذهن نگه دار:</p>
+<div class="code-container"><span class="code-label">جفت‌ها</span><div class="code-block no-prompt">date      → System Clock
+hwclock   → Hardware Clock
+
+Timezone  → Local Time representation
+NTP/chrony → Time Synchronization
+
+lp        → Print
+lpq       → Queue
+cancel    → Cancel Job</div></div>
+<p>و مهم‌تر از همه:</p>
+<div class="code-container"><span class="code-label">دو مدل</span><div class="code-block no-prompt">Time:
+System Clock ← chrony/NTP → Time Source
+     ↑
+    RTC
+
+Printing:
+Application
+    ↓
+   CUPS
+    ↓
+ Queue
+    ↓
+ Printer</div></div>
+<p>با این جلسه، چهار جلسه آموزشی اصلی فصل ۶ تمام شد؛ جلسه بعد <strong>مرور و جمع‌بندی فصل</strong> است و همه مفاهیم را یک‌جا به هم وصل می‌کنیم.</p>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/desktop-remote-access/ch6-5/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

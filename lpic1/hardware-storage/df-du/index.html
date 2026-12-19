@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>df و du — مدیریت و بررسی فضای دیسک | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «df و du — مدیریت و بررسی فضای دیسک» از فصل «سخت افزار، دیسک و سیستم فایل» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/hardware-storage/df-du/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/hardware-storage/df-du/">
+    <meta property="og:title" content="df و du — مدیریت و بررسی فضای دیسک | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «df و du — مدیریت و بررسی فضای دیسک» از فصل «سخت افزار، دیسک و سیستم فایل» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/hardware-storage/df-du/#page","url":"https://navidyar.ir/lpic1/hardware-storage/df-du/","name":"df و du — مدیریت و بررسی فضای دیسک | لینوکس LPIC-1 نویدیار","description":"درس «df و du — مدیریت و بررسی فضای دیسک» از فصل «سخت افزار، دیسک و سیستم فایل» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/hardware-storage/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/hardware-storage/df-du/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/hardware-storage/df-du/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/hardware-storage/df-du/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"سخت‌افزار، دیسک و سیستم فایل","item":"https://navidyar.ir/lpic1/hardware-storage/"},{"@type":"ListItem","position":4,"name":"df و du — مدیریت و بررسی فضای دیسک","item":"https://navidyar.ir/lpic1/hardware-storage/df-du/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/hardware-storage/df-du/#lesson","name":"df و du — مدیریت و بررسی فضای دیسک","url":"https://navidyar.ir/lpic1/hardware-storage/df-du/","description":"درس «df و du — مدیریت و بررسی فضای دیسک» از فصل «سخت افزار، دیسک و سیستم فایل» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch3-df-du"><div class="section active" id="ch3-df-du">
+<div class="section-header">
+    <div class="section-badge">۳</div>
+    <div>
+        <h1>df و du — مدیریت و بررسی فضای دیسک</h1>
+        <div class="meta">سخت‌افزار، دیسک و سیستم فایل · بخش ۱۰ از ۱۰</div>
+    </div>
+</div>
+
+<p>در جلسات قبلی با مفاهیمی مانند:</p>
+
+<ul>
+    <li>Disk</li>
+    <li>Partition</li>
+    <li>Filesystem</li>
+    <li>Mount</li>
+    <li>LVM</li>
+    <li>RAID</li>
+</ul>
+
+<p>آشنا شدیم.</p>
+
+<p>در این جلسه قرار است یاد بگیریم <strong>فضای ذخیره‌سازی در Linux را بررسی و عیب‌یابی کنیم</strong>.</p>
+
+<p>در پایان جلسه باید بتوانی:</p>
+
+<ul>
+    <li>میزان فضای آزاد و مصرف‌شده یک Filesystem را بررسی کنی.</li>
+    <li>بفهمی کدام Directory بیشترین فضا را مصرف کرده است.</li>
+    <li>تفاوت <code>df</code> و <code>du</code> را تشخیص بدهی.</li>
+    <li>ارتباط Disk، Partition، Filesystem و Mount را در خروجی ابزارها درک کنی.</li>
+    <li>در سناریوی <code>Disk Full</code> مرحله‌به‌مرحله مشکل را پیدا کنی.</li>
+    <li>تفاوت مشکل <strong>Capacity</strong> و مشکل <strong>I/O Performance</strong> را بفهمی.</li>
+</ul>
+
+<h2>مدل ذخیره‌سازی در Linux</h2>
+
+<h3>Linux یک درخت فایل واحد دارد</h3>
+
+<p>در Linux برخلاف Windows که با Drive Letterهایی مثل:</p>
+
+<div class="code-container"><span class="code-label">ویندوز</span><div class="code-block no-prompt">C:\
+D:\
+E:\</div></div>
+
+<p>کار می‌کند، تمام فایل‌ها در یک درخت واحد قرار دارند.</p>
+
+<p>ریشه این درخت:</p>
+
+<div class="code-container"><span class="code-label">ریشه</span><div class="code-block no-prompt">/</div></div>
+
+<p>است.</p>
+
+<p>به آن <strong>Root Directory</strong> می‌گوییم.</p>
+
+<p>ساختار ساده:</p>
+
+<div class="code-container"><span class="code-label">درخت</span><div class="code-block no-prompt">/
+├── boot
+├── dev
+├── etc
+├── home
+│   ├── ali
+│   └── sara
+├── mnt
+├── opt
+├── usr
+└── var</div></div>
+
+<p>تمام این مسیرها بخشی از یک Filesystem Tree واحد هستند.</p>
+
+<h3>Disk چگونه وارد این درخت می‌شود؟</h3>
+
+<p>یک Partition مانند:</p>
+
+<div class="code-container"><span class="code-label">Partition</span><div class="code-block no-prompt">/dev/sdb1</div></div>
+
+<p>به‌صورت مستقیم یک Drive Letter ایجاد نمی‌کند.</p>
+
+<p>ابتدا روی آن Filesystem قرار می‌گیرد و سپس Filesystem در یک Directory به نام <strong>Mount Point</strong> متصل می‌شود.</p>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">Mount</span><div class="code-block">sudo mount /dev/sdb1 /mnt</div></div>
+
+<p>مفهوم کلی:</p>
+
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">/dev/sdb1
+    │
+    ▼
+Filesystem
+    │
+    ▼
+Mount
+    │
+    ▼
+/mnt</div></div>
+
+<p>بنابراین:</p>
+
+<blockquote><strong>Mount Point مسیری است که Filesystem از طریق آن وارد Directory Tree لینوکس می‌شود.</strong></blockquote>
+
+<h3>زنجیره‌ای که باید به خاطر بسپاری</h3>
+
+<p>برای درک ابزارهای این جلسه، این زنجیره مهم است:</p>
+
+<div class="code-container"><span class="code-label">زنجیره</span><div class="code-block no-prompt">Disk
+  ↓
+Partition
+  ↓
+Filesystem
+  ↓
+Mount
+  ↓
+Directory Tree
+  ↓
+Files</div></div>
+
+<p>ابزارهای این جلسه هر کدام در قسمت متفاوتی از این زنجیره نگاه می‌کنند.</p>
+
+<h2><code>df</code></h2>
+
+<h3><code>df</code> چیست؟</h3>
+
+<p><code>df</code> مخفف:</p>
+
+<div class="code-container"><span class="code-label">معنی</span><div class="code-block no-prompt">Disk Free</div></div>
+
+<p>است.</p>
+
+<p>وظیفه اصلی آن بررسی <strong>فضای Filesystemها</strong> است.</p>
+
+<p>به زبان ساده:</p>
+
+<blockquote><code>df</code> به تو می‌گوید یک Filesystem چقدر فضا دارد و چه مقدار از آن استفاده شده است.</blockquote>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">df</div></div>
+
+<p>ممکن است خروجی‌ای شبیه این داشته باشد:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Filesystem     1024-blocks     Used Available Capacity Mounted on
+/dev/sda2        20000000  9000000  11000000      45% /</div></div>
+
+<h3><code>df</code> چه اطلاعاتی می‌دهد؟</h3>
+
+<p>مهم‌ترین ستون‌ها:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>ستون</th><th>مفهوم</th></tr></thead>
+<tbody>
+<tr><td><code>Filesystem</code></td><td>نام Filesystem</td></tr>
+<tr><td><code>Size</code></td><td>ظرفیت کل</td></tr>
+<tr><td><code>Used</code></td><td>فضای استفاده‌شده</td></tr>
+<tr><td><code>Avail</code></td><td>فضای قابل استفاده</td></tr>
+<tr><td><code>Use%</code></td><td>درصد استفاده</td></tr>
+<tr><td><code>Mounted on</code></td><td>محل Mount</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        20G   12G    8G  60% /</div></div>
+
+<p>یعنی:</p>
+
+<div class="code-container"><span class="code-label">تفسیر</span><div class="code-block no-prompt">کل فضا       = 20G
+مصرف‌شده     = 12G
+قابل استفاده = 8G
+درصد مصرف    = 60%
+Mount Point  = /</div></div>
+
+<h2><code>df -h</code></h2>
+
+<h3>چرا <code>-h</code>؟</h3>
+
+<p>خروجی معمول <code>df</code> ممکن است بر اساس Block نمایش داده شود.</p>
+
+<p>برای خروجی قابل فهم‌تر:</p>
+
+<div class="code-container"><span class="code-label">خوانا</span><div class="code-block">df -h</div></div>
+
+<p>استفاده می‌کنیم.</p>
+
+<p><code>-h</code> یعنی:</p>
+
+<div class="code-container"><span class="code-label">معنی</span><div class="code-block no-prompt">Human-readable</div></div>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        20G   12G    8G  60% /</div></div>
+
+<p>این خروجی برای بررسی روزمره بسیار خواناتر است.</p>
+
+<h3>سؤال کلیدی <code>df</code></h3>
+
+<p>اگر سؤال این باشد:</p>
+
+<blockquote>«Filesystem من چقدر فضای آزاد دارد؟»</blockquote>
+
+<p>اولین دستوری که باید به ذهن برسد:</p>
+
+<div class="code-container"><span class="code-label">پاسخ</span><div class="code-block">df -h</div></div>
+
+<p>است.</p>
+
+<h2><code>du</code></h2>
+
+<h3><code>du</code> چیست؟</h3>
+
+<p><code>du</code> مخفف:</p>
+
+<div class="code-container"><span class="code-label">معنی</span><div class="code-block no-prompt">Disk Usage</div></div>
+
+<p>است.</p>
+
+<p>برخلاف <code>df</code> که از دید <strong>Filesystem</strong> نگاه می‌کند، <code>du</code> از دید <strong>Files و Directories</strong> به مصرف فضا نگاه می‌کند.</p>
+
+<p>به زبان ساده:</p>
+
+<blockquote><code>du</code> کمک می‌کند بفهمیم چه فایل‌ها و Directoryهایی فضای دیسک را مصرف کرده‌اند.</blockquote>
+
+<h3><code>du</code> ساده</h3>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">du /home</div></div>
+
+<p>می‌تواند میزان مصرف زیرشاخه‌های <code>/home</code> را نشان دهد.</p>
+
+<p>اما خروجی ممکن است برای انسان چندان خوانا نباشد.</p>
+
+<p>برای همین معمولاً از:</p>
+
+<div class="code-container"><span class="code-label">خوانا</span><div class="code-block">du -h</div></div>
+
+<p>استفاده می‌کنیم.</p>
+
+<h3><code>du -h</code></h3>
+
+<p>گزینه <code>-h</code> یعنی:</p>
+
+<div class="code-container"><span class="code-label">معنی</span><div class="code-block no-prompt">Human-readable</div></div>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">4.0K    ./Documents
+200M    ./Downloads
+500M    ./Videos
+705M    .</div></div>
+
+<p>اکنون می‌توانیم راحت‌تر بفهمیم کدام Directory فضای بیشتری مصرف کرده است.</p>
+
+<h2>مهم‌ترین ترکیب <code>du</code></h2>
+
+<h3><code>du -sh</code></h3>
+
+<p>یکی از مهم‌ترین دستورهای این جلسه:</p>
+
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">du -sh /home</div></div>
+
+<p>گزینه‌ها:</p>
+
+<div class="code-container"><span class="code-label">گزینه‌ها</span><div class="code-block no-prompt">-s → Summary
+-h → Human-readable</div></div>
+
+<p>بنابراین:</p>
+
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block">du -sh /home</div></div>
+
+<p>یعنی:</p>
+
+<blockquote>مجموع فضای مصرف‌شده توسط <code>/home</code> را به شکل خوانا نمایش بده.</blockquote>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">12G    /home</div></div>
+
+<h2>تفاوت <code>df</code> و <code>du</code></h2>
+
+<h3>تفاوت اصلی</h3>
+
+<p>این مهم‌ترین مفهوم جلسه است.</p>
+
+<h4><code>df</code></h4>
+
+<p>از دید:</p>
+
+<div class="code-container"><span class="code-label">df</span><div class="code-block no-prompt">Filesystem</div></div>
+
+<p>نگاه می‌کند.</p>
+
+<p>یعنی:</p>
+
+<blockquote>«Filesystem چقدر فضا دارد و چقدر از آن مصرف شده؟»</blockquote>
+
+<h4><code>du</code></h4>
+
+<p>از دید:</p>
+
+<div class="code-container"><span class="code-label">du</span><div class="code-block no-prompt">Files
+Directories</div></div>
+
+<p>نگاه می‌کند.</p>
+
+<p>یعنی:</p>
+
+<blockquote>«چه فایل‌ها و Directoryهایی این فضا را مصرف کرده‌اند؟»</blockquote>
+
+<h3>روش ساده برای حفظ کردن</h3>
+
+<div class="code-container"><span class="code-label">df</span><div class="code-block no-prompt">df
+ ↓
+Filesystem
+ ↓
+چقدر فضا دارم؟</div></div>
+
+<p>در مقابل:</p>
+
+<div class="code-container"><span class="code-label">du</span><div class="code-block no-prompt">du
+ ↓
+Files / Directories
+ ↓
+چه چیزی فضا را مصرف کرده؟</div></div>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>جمله طلایی LPIC-1</strong><br>
+<strong><code>df</code> فضای Filesystem را بررسی می‌کند؛ <code>du</code> مصرف فضا توسط Files و Directories را بررسی می‌کند.</strong></div></div>
+
+<h2>سناریوی اصلی Troubleshooting</h2>
+
+<h3>وقتی Disk پر شده است چه کنیم؟</h3>
+
+<p>فرض کن سیستم خطای زیر می‌دهد:</p>
+
+<div class="code-container"><span class="code-label">خطا</span><div class="code-block no-prompt">No space left on device</div></div>
+
+<p>اولین کار:</p>
+
+<div class="code-container"><span class="code-label">مرحله ۱</span><div class="code-block">df -h</div></div>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        20G   20G     0  100% /</div></div>
+
+<p>نتیجه:</p>
+
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">/ → 100% full</div></div>
+
+<p>اما هنوز نمی‌دانیم <strong>چه چیزی</strong> این فضا را مصرف کرده است.</p>
+
+<p>اینجا <code>du</code> وارد می‌شود.</p>
+
+<h3>مرحله دوم: پیدا کردن Directory حجیم</h3>
+
+<p>برای بررسی Directoryهای اصلی:</p>
+
+<div class="code-container"><span class="code-label">مرحله ۲</span><div class="code-block">sudo du -sh /*</div></div>
+
+<p>ممکن است چیزی شبیه این ببینیم:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">500M    /boot
+2.0G    /home
+8.5G    /var
+4.0G    /usr</div></div>
+
+<p>مشخص است که:</p>
+
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">/var</div></div>
+
+<p>مشکوک است.</p>
+
+<h3>مرحله سوم: ورود به Directory مشکوک</h3>
+
+<p>حالا:</p>
+
+<div class="code-container"><span class="code-label">مرحله ۳</span><div class="code-block">sudo du -sh /var/*</div></div>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">6G      /var/log
+1G      /var/cache
+500M    /var/tmp</div></div>
+
+<p>پس:</p>
+
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">/var/log</div></div>
+
+<p>بخش عمده فضا را مصرف کرده است.</p>
+
+<p>می‌توانیم یک مرحله دیگر جلو برویم:</p>
+
+<div class="code-container"><span class="code-label">ادامه</span><div class="code-block">sudo du -sh /var/log/*</div></div>
+
+<p>به این ترتیب مرحله‌به‌مرحله به منبع مصرف فضا نزدیک می‌شویم.</p>
+
+<h2>یک Workflow مهم برای امتحان و کار واقعی</h2>
+
+<h3>الگوریتم بررسی Disk Full</h3>
+
+<p>این روند را حفظ کن:</p>
+
+<div class="code-container"><span class="code-label">الگوریتم</span><div class="code-block no-prompt">Disk Full?
+    │
+    ▼
+ df -h
+    │
+    ▼
+کدام Filesystem پر است؟
+    │
+    ▼
+ du -sh /*
+    │
+    ▼
+کدام Directory بزرگ است؟
+    │
+    ▼
+ du -sh /directory/*
+    │
+    ▼
+تکرار بررسی
+    │
+    ▼
+پیدا کردن عامل اصلی</div></div>
+
+<p>مثال:</p>
+
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">df -h
+  ↓
+/ = 95%
+  ↓
+du -sh /*
+  ↓
+/var = 8.5G
+  ↓
+du -sh /var/*
+  ↓
+/var/log = 6G</div></div>
+
+<p>این یکی از مهم‌ترین سناریوهای عملی این جلسه است.</p>
+
+<h2>چرا <code>df</code> و <code>du</code> ممکن است متفاوت باشند؟</h2>
+
+<h3>اختلاف بین <code>df</code> و <code>du</code></h3>
+
+<p>گاهی ممکن است:</p>
+
+<div class="code-container"><span class="code-label">df</span><div class="code-block">df -h</div></div>
+
+<p>فضای مصرف‌شده بیشتری نسبت به:</p>
+
+<div class="code-container"><span class="code-label">du</span><div class="code-block">du -sh /</div></div>
+
+<p>نشان دهد.</p>
+
+<p>یکی از دلایل معروف:</p>
+
+<blockquote><strong>فایلی حذف شده، اما هنوز توسط یک Process باز نگه داشته شده است.</strong></blockquote>
+
+<p>در این حالت:</p>
+
+<div class="code-container"><span class="code-label">دلیل</span><div class="code-block no-prompt">File
+ ↓
+Delete
+ ↓
+نام فایل از Directory حذف می‌شود
+ ↓
+Process هنوز File را باز نگه داشته
+ ↓
+فضا همچنان توسط Filesystem مصرف می‌شود</div></div>
+
+<p>بنابراین:</p>
+
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">du
+↓
+ممکن است فایل را نبیند
+
+df
+↓
+فضای اشغال‌شده را همچنان نشان می‌دهد</div></div>
+
+<p>این موضوع در Troubleshooting بسیار مهم است.</p>
+
+<h2><code>lsblk</code></h2>
+
+<h3><code>lsblk</code> چیست؟</h3>
+
+<p><code>lsblk</code> مخفف:</p>
+
+<div class="code-container"><span class="code-label">معنی</span><div class="code-block no-prompt">List Block Devices</div></div>
+
+<p>است.</p>
+
+<p>برای مشاهده ساختار Block Deviceها، Diskها و Partitionها بسیار مفید است.</p>
+
+<p>مثلاً:</p>
+
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">lsblk</div></div>
+
+<p>ممکن است:</p>
+
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">NAME   SIZE TYPE MOUNTPOINTS
+sda     20G disk
+├─sda1   1G part /boot
+└─sda2  19G part /
+sdb     10G disk
+└─sdb1  10G part /mnt/data</div></div>
+
+<p>را نشان دهد.</p>
+
+<h3><code>lsblk</code> چه سؤالی را جواب می‌دهد؟</h3>
+
+<p>اگر سؤال این باشد:</p>
+
+<blockquote>«چه Disk و Partitionهایی دارم و کجا Mount شده‌اند؟»</blockquote>
+
+<p>دستور مناسب:</p>
+
+<div class="code-container"><span class="code-label">پاسخ</span><div class="code-block">lsblk</div></div>
+
+<p>است.</p>
+
+<p>بنابراین:</p>
+
+<div class="code-container"><span class="code-label">تفکیک</span><div class="code-block no-prompt">lsblk → ساختار Storage
+df    → فضای Filesystem
+du    → مصرف Files و Directories</div></div>
+
+<h2><code>df</code> در مقابل <code>lsblk</code></h2>
+
+<p>این دو را هم اشتباه نکن.</p>
+
+<h3><code>lsblk</code></h3>
+
+<p>تمرکز روی:</p>
+
+<div class="code-container"><span class="code-label">lsblk</span><div class="code-block no-prompt">Disk
+Partition
+Block Device
+Mount Point</div></div>
+
+<h3><code>df</code></h3>
+
+<p>تمرکز روی:</p>
+
+<div class="code-container"><span class="code-label">df</span><div class="code-block no-prompt">Filesystem
+Used
+Available
+Use%</div></div>
+
+<p>پس:</p>
+
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">lsblk
+  ↓
+ساختار Storage
+
+df
+  ↓
+وضعیت فضای Filesystem</div></div>
+
+<h2><code>iostat</code></h2>
+
+<h3>Capacity با Performance فرق دارد</h3>
+
+<p>ممکن است یک Disk:</p>
+
+<div class="code-container"><span class="code-label">فضا</span><div class="code-block no-prompt">20 GB total
+5 GB free</div></div>
+
+<p>فضای آزاد داشته باشد، اما بسیار کند باشد.</p>
+
+<p>در این حالت مشکل لزوماً کمبود فضا نیست.</p>
+
+<p>ممکن است مشکل:</p>
+
+<div class="code-container"><span class="code-label">مشکل</span><div class="code-block no-prompt">I/O Performance</div></div>
+
+<p>باشد.</p>
+
+<p>برای بررسی عملکرد I/O می‌توان از:</p>
+
+<div class="code-container"><span class="code-label">ابزار</span><div class="code-block">iostat</div></div>
+
+<p>استفاده کرد.</p>
+
+<h3><code>iostat</code></h3>
+
+<p><code>iostat</code> برای بررسی فعالیت و عملکرد I/O سیستم استفاده می‌شود.</p>
+
+<p>مثلاً اطلاعات مرتبط با:</p>
+
+<div class="code-container"><span class="code-label">معیارها</span><div class="code-block no-prompt">Read
+Write
+I/O</div></div>
+
+<p>را بررسی می‌کند.</p>
+
+<p>در این جلسه کافی است تفاوت زیر را کاملاً بفهمی:</p>
+
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">df / du
+   ↓
+Storage Capacity
+
+iostat
+   ↓
+Storage I/O Performance</div></div>
+
+<h3><code>iostat -x</code></h3>
+
+<p>برای اطلاعات گسترده‌تر:</p>
+
+<div class="code-container"><span class="code-label">جزئیات</span><div class="code-block">iostat -x</div></div>
+
+<p>استفاده می‌شود.</p>
+
+<p>این دستور برای Troubleshooting مشکلات I/O مفید است.</p>
+
+<p>در سیستم‌هایی که <code>iostat</code> در دسترس نیست، معمولاً این فرمان همراه بسته <code>sysstat</code> ارائه می‌شود.</p>
+
+<h2>ابزارهای جلسه در یک نگاه</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>فرمان</th><th>سؤال اصلی</th></tr></thead>
+<tbody>
+<tr><td><code>lsblk</code></td><td>چه Disk و Partitionهایی دارم؟</td></tr>
+<tr><td><code>mount</code></td><td>چه چیزی Mount شده یا چگونه Mount کنم؟</td></tr>
+<tr><td><code>df</code></td><td>Filesystem چقدر فضا دارد؟</td></tr>
+<tr><td><code>df -h</code></td><td>فضای Filesystem را خوانا ببینم؟</td></tr>
+<tr><td><code>du</code></td><td>Files و Directoryها چقدر فضا مصرف کرده‌اند؟</td></tr>
+<tr><td><code>du -h</code></td><td>مصرف را خوانا ببینم؟</td></tr>
+<tr><td><code>du -sh</code></td><td>مجموع مصرف یک Directory چقدر است؟</td></tr>
+<tr><td><code>iostat</code></td><td>وضعیت I/O چگونه است؟</td></tr>
+<tr><td><code>iostat -x</code></td><td>جزئیات بیشتری از I/O چیست؟</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>ارتباط جلسه با جلسات قبلی</h2>
+
+<p>در جلسات قبلی ساختار Storage را یاد گرفتیم:</p>
+
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">Disk
+ ↓
+Partition
+ ↓
+LVM / RAID
+ ↓
+Filesystem
+ ↓
+Mount
+ ↓
+Directory Tree
+ ↓
+Files</div></div>
+
+<p>حالا در این جلسه یاد می‌گیریم این ساختار را <strong>بررسی و Troubleshoot</strong> کنیم:</p>
+
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block no-prompt">lsblk
+ ↓
+Disk / Partition / Mount</div></div>
+
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block no-prompt">df -h
+ ↓
+Filesystem Usage</div></div>
+
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block no-prompt">du -sh
+ ↓
+File / Directory Usage</div></div>
+
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block no-prompt">iostat
+ ↓
+I/O Performance</div></div>
+
+<div class="summary-box">
+    <h3>⭐ نکات طلایی LPIC-1</h3>
+
+    <h4>نکته ۱</h4>
+    <p>ریشه Directory Tree لینوکس:</p>
+    <div class="code-container"><span class="code-label">ریشه</span><div class="code-block no-prompt">/</div></div>
+
+    <h4>نکته ۲</h4>
+    <p>Linux از یک درخت فایل واحد استفاده می‌کند، نه Drive Letterهایی مانند <code>C:</code> و <code>D:</code>.</p>
+
+    <h4>نکته ۳</h4>
+    <p><code>df</code> برای بررسی <strong>Filesystem Space</strong> است.</p>
+    <div class="code-container"><span class="code-label">df</span><div class="code-block">df -h</div></div>
+
+    <h4>نکته ۴</h4>
+    <p><code>du</code> برای بررسی <strong>File/Directory Usage</strong> است.</p>
+    <div class="code-container"><span class="code-label">du</span><div class="code-block">du -sh /home</div></div>
+
+    <h4>نکته ۵</h4>
+    <p><code>-h</code> یعنی:</p>
+    <div class="code-container"><span class="code-label">معنی</span><div class="code-block no-prompt">Human-readable</div></div>
+
+    <h4>نکته ۶</h4>
+    <p><code>-s</code> در <code>du</code> یعنی:</p>
+    <div class="code-container"><span class="code-label">معنی</span><div class="code-block no-prompt">Summary</div></div>
+
+    <h4>نکته ۷</h4>
+    <p>برای پیدا کردن عامل پر شدن Root:</p>
+    <div class="code-container"><span class="code-label">پیدا کردن</span><div class="code-block">sudo du -sh /*</div></div>
+
+    <h4>نکته ۸</h4>
+    <p>برای بررسی ساختار Disk و Partition:</p>
+    <div class="code-container"><span class="code-label">بررسی</span><div class="code-block">lsblk</div></div>
+
+    <h4>نکته ۹</h4>
+    <p>Mountهای دائمی معمولاً در:</p>
+    <div class="code-container"><span class="code-label">fstab</span><div class="code-block no-prompt">/etc/fstab</div></div>
+    <p>تعریف می‌شوند.</p>
+
+    <h4>نکته ۱۰</h4>
+    <p><code>iostat</code> بیشتر برای بررسی <strong>I/O Performance</strong> است، نه مقدار فضای آزاد.</p>
+</div>
+
+<h2>چیت‌شیت جلسه</h2>
+
+<div class="code-container"><span class="code-label">چیت‌شیت</span><div class="code-block no-prompt">┌──────────────────────────────────────┐
+│         Disk Space Troubleshooting   │
+└──────────────────────────────────────┘
+
+df -h
+  ↓
+Filesystem چقدر پر است؟
+  ↓
+du -sh /*
+  ↓
+کدام Directory بزرگ است؟
+  ↓
+du -sh /var/*
+  ↓
+کدام Subdirectory بزرگ است؟
+  ↓
+رسیدن به عامل اصلی</div></div>
+
+<p>و برای تشخیص نوع مشکل:</p>
+
+<div class="code-container"><span class="code-label">ابزارها</span><div class="code-block no-prompt">lsblk
+ ↓
+Storage Structure
+
+df
+ ↓
+Filesystem Capacity
+
+du
+ ↓
+File / Directory Usage
+
+iostat
+ ↓
+I/O Performance</div></div>
+
+<h2>خودآزمایی</h2>
+
+<div class="quiz-card"><p>❓ تست ۱: کدام دستور میزان فضای استفاده‌شده و آزاد Filesystemها را نمایش می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>du</code></button>
+    <button onclick="selectOption(this)">ب) <code>df</code></button>
+    <button onclick="selectOption(this)">ج) <code>lsblk</code></button>
+    <button onclick="selectOption(this)">د) <code>mount</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب — <code>df</code></strong><br><code>df</code> فضای Filesystem را نمایش می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: برای نمایش خواناتر خروجی <code>df</code> کدام گزینه استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>df -s</code></button>
+    <button onclick="selectOption(this)">ب) <code>df -h</code></button>
+    <button onclick="selectOption(this)">ج) <code>df -x</code></button>
+    <button onclick="selectOption(this)">د) <code>df -r</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب — <code>df -h</code></strong><br><code>-h</code> مخفف Human-readable است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: کدام دستور برای بررسی میزان فضای مصرف‌شده توسط <code>/home</code> مناسب است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>du -sh /home</code></button>
+    <button onclick="selectOption(this)">ب) <code>df /home</code></button>
+    <button onclick="selectOption(this)">ج) <code>lsblk /home</code></button>
+    <button onclick="selectOption(this)">د) <code>iostat /home</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: الف — <code>du -sh /home</code></strong><br><code>du -sh</code> مجموع مصرف یک Directory را نشان می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: گزینه <code>-s</code> در:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">du -sh /home</div></div>
+<p>چه مفهومی دارد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) Sort</button>
+    <button onclick="selectOption(this)">ب) Summary</button>
+    <button onclick="selectOption(this)">ج) System</button>
+    <button onclick="selectOption(this)">د) Secure</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب — Summary</strong><br><code>-s</code> یعنی فقط خلاصه (Summary) را نمایش بده.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: کاربر با خطای:</p>
+<div class="code-container"><span class="code-label">خطا</span><div class="code-block no-prompt">No space left on device</div></div>
+<p>مواجه شده است. اولین دستور مناسب برای بررسی وضعیت Filesystem چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>du -sh /*</code></button>
+    <button onclick="selectOption(this)">ب) <code>df -h</code></button>
+    <button onclick="selectOption(this)">ج) <code>lsblk</code></button>
+    <button onclick="selectOption(this)">د) <code>iostat</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب — <code>df -h</code></strong><br>اولین قدم در Troubleshooting Disk Full، بررسی فضای Filesystem با <code>df -h</code> است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۶: بعد از اجرای:</p>
+<div class="code-container"><span class="code-label">df -h</span><div class="code-block">df -h</div></div>
+<p>مشخص شده <code>/</code> برابر 95٪ پر است. برای پیدا کردن Directoryهای حجیم چه دستوری مناسب است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>du -sh /*</code></button>
+    <button onclick="selectOption(this)">ب) <code>lsblk</code></button>
+    <button onclick="selectOption(this)">ج) <code>iostat</code></button>
+    <button onclick="selectOption(this)">د) <code>mount</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: الف — <code>du -sh /*</code></strong><br><code>du -sh /*</code> مصرف Directoryهای اصلی زیر <code>/</code> را نشان می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۷: کدام دستور ساختار Diskها و Partitionها را به‌صورت درختی نمایش می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>df</code></button>
+    <button onclick="selectOption(this)">ب) <code>du</code></button>
+    <button onclick="selectOption(this)">ج) <code>lsblk</code></button>
+    <button onclick="selectOption(this)">د) <code>iostat</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج — <code>lsblk</code></strong><br><code>lsblk</code> ساختار درختی Block Deviceها را نشان می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۸: کدام فایل برای تعریف Mountهای دائمی استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>/etc/hosts</code></button>
+    <button onclick="selectOption(this)">ب) <code>/etc/passwd</code></button>
+    <button onclick="selectOption(this)">ج) <code>/etc/fstab</code></button>
+    <button onclick="selectOption(this)">د) <code>/etc/profile</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج — <code>/etc/fstab</code></strong><br><code>/etc/fstab</code> برای تعریف Mountهای دائمی استفاده می‌شود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۹: کدام ابزار بیشتر برای بررسی Performance مربوط به Disk I/O استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>df</code></button>
+    <button onclick="selectOption(this)">ب) <code>du</code></button>
+    <button onclick="selectOption(this)">ج) <code>iostat</code></button>
+    <button onclick="selectOption(this)">د) <code>lsblk</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج — <code>iostat</code></strong><br><code>iostat</code> برای بررسی عملکرد I/O دیسک استفاده می‌شود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۱۰ — سناریویی: خروجی زیر را داریم:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2        20G   20G     0  100% /</div></div>
+<p>مدیر سیستم می‌خواهد بفهمد کدام Directory باعث پر شدن Filesystem شده است. کدام دستور انتخاب مناسب‌تری برای مرحله بعد است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>du -sh /*</code></button>
+    <button onclick="selectOption(this)">ب) <code>lsblk</code></button>
+    <button onclick="selectOption(this)">ج) <code>iostat</code></button>
+    <button onclick="selectOption(this)">د) <code>mount</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: الف — <code>du -sh /*</code></strong><br>بعد از تشخیص Filesystem پر، باید Directory حجیم را با <code>du -sh /*</code> پیدا کرد.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>جمع‌بندی نهایی</strong><br>
+<p>اگر بخواهیم کل جلسه ۱۰ را در چند خط خلاصه کنیم:</p>
+
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">Filesystem Full?
+       │
+       ▼
+    df -h
+       │
+       ▼
+کدام Filesystem؟
+       │
+       ▼
+   du -sh /*
+       │
+       ▼
+کدام Directory؟
+       │
+       ▼
+ du -sh /directory/*
+       │
+       ▼
+پیدا کردن عامل مصرف فضا</div></div>
+
+<p>و تفاوت اصلی ابزارها:</p>
+
+<div class="code-container"><span class="code-label">ابزارها</span><div class="code-block no-prompt">┌──────────┬──────────────────────────────┐
+│ lsblk    │ ساختار Disk و Partition      │
+├──────────┼──────────────────────────────┤
+│ df       │ فضای Filesystem              │
+├──────────┼──────────────────────────────┤
+│ du       │ مصرف Files و Directories     │
+├──────────┼──────────────────────────────┤
+│ iostat   │ عملکرد I/O                   │
+└──────────┴──────────────────────────────┘</div></div>
+
+<h3>سه دستور مهمی که باید از این جلسه کاملاً مسلط باشی:</h3>
+
+<div class="code-container"><span class="code-label">دستور ۱</span><div class="code-block">df -h</div></div>
+<p><strong>Filesystem چقدر فضا دارد؟</strong></p>
+
+<div class="code-container"><span class="code-label">دستور ۲</span><div class="code-block">du -sh /path</div></div>
+<p><strong>این Directory چقدر فضا مصرف کرده؟</strong></p>
+
+<div class="code-container"><span class="code-label">دستور ۳</span><div class="code-block">sudo du -sh /*</div></div>
+<p><strong>کدام Directory اصلی باعث مصرف فضا شده؟</strong></p>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>مهم‌ترین نکته امتحانی جلسه</strong><br>
+<code>df</code> از دید <strong>Filesystem</strong> به فضای دیسک نگاه می‌کند، در حالی که <code>du</code> از دید <strong>Files و Directories</strong> به مصرف فضا نگاه می‌کند.</div></div>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/hardware-storage/raid/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/files-permissions/intro-file-directory-management/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

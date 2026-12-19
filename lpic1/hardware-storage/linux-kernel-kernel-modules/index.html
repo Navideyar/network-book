@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Linux Kernel &amp; Kernel Modules | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Linux Kernel &amp; Kernel Modules» از فصل «سخت افزار، دیسک و سیستم فایل» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/">
+    <meta property="og:title" content="Linux Kernel &amp; Kernel Modules | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Linux Kernel &amp; Kernel Modules» از فصل «سخت افزار، دیسک و سیستم فایل» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/#page","url":"https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/","name":"Linux Kernel & Kernel Modules | لینوکس LPIC-1 نویدیار","description":"درس «Linux Kernel & Kernel Modules» از فصل «سخت افزار، دیسک و سیستم فایل» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/hardware-storage/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"سخت‌افزار، دیسک و سیستم فایل","item":"https://navidyar.ir/lpic1/hardware-storage/"},{"@type":"ListItem","position":4,"name":"Linux Kernel & Kernel Modules","item":"https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/#lesson","name":"Linux Kernel & Kernel Modules","url":"https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/","description":"درس «Linux Kernel & Kernel Modules» از فصل «سخت افزار، دیسک و سیستم فایل» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch3-kernel-modules"><div class="section active" id="ch3-kernel-modules">
+<div class="section-header">
+    <div class="section-badge">۳</div>
+    <div>
+        <h1>Linux Kernel & Kernel Modules</h1>
+        <div class="meta">سخت‌افزار، دیسک و سیستم فایل · بخش ۳ از ۱۰</div>
+    </div>
+</div>
+
+<p>در جلسه قبل دیدیم که پس از اجرای GRUB، نوبت به <strong>Linux Kernel</strong> می‌رسد. کرنل مغز سیستم‌عامل است؛ وظیفه دارد:</p>
+
+<ul>
+    <li><strong>منابع سخت‌افزاری</strong> (CPU، حافظه، دیسک، شبکه) را مدیریت کند.</li>
+    <li><strong>درایورها</strong> را برای ارتباط با دستگاه‌ها اجرا کند.</li>
+    <li><strong>فضای کاربری (User Space)</strong> را از سخت‌افزار جدا کند تا برنامه‌ها به صورت امن و یکسان با سخت‌افزار ارتباط برقرار کنند.</li>
+</ul>
+
+<div class="code-container"><span class="code-label">لایه‌ها</span><div class="code-block no-prompt">+------------------+
+|   برنامه‌های کاربر  |
++------------------+
+         ↓
++------------------+
+|     Kernel       |  ← هسته سیستم
++------------------+
+         ↓
++------------------+
+|    سخت‌افزار      |
++------------------+</div></div>
+
+<h2>چالش: چگونه قابلیت جدید به Kernel اضافه کنیم؟</h2>
+
+<p>فرض کنید یک <strong>کارت شبکه جدید</strong> خریداری کرده‌اید که کرنل فعلی آن را نمی‌شناسد. برای پشتیبانی از این کارت، دو راه داریم:</p>
+
+<h3>روش اول: کامپایل مجدد کل Kernel (روش قدیمی)</h3>
+
+<ul>
+    <li>کد منبع کرنل را دریافت کنید.</li>
+    <li>تنظیمات (Config) را تغییر دهید تا درایور جدید فعال شود.</li>
+    <li>کل کرنل را کامپایل کنید (مدت زمان طولانی).</li>
+    <li>کرنل جدید را نصب کرده و سیستم را ریبوت کنید.</li>
+</ul>
+
+<p><strong>مشکلات این روش:</strong></p>
+<ul>
+    <li>زمان‌بر و پیچیده.</li>
+    <li>نیاز به ابزارهای کامپایل و وابستگی‌های متعدد.</li>
+    <li>امکان بروز خطا در هر مرحله (از تنظیمات تا نصب).</li>
+    <li>برای هر تغییر کوچک، باید کل فرایند را تکرار کنید.</li>
+</ul>
+
+<h3>روش دوم: استفاده از Kernel Module (روش مدرن)</h3>
+
+<ul>
+    <li>فقط <strong>همان درایور</strong> را به صورت یک ماژول جداگانه کامپایل کنید.</li>
+    <li>ماژول را در زمان اجرا به کرنل متصل (Load) کنید.</li>
+    <li>بدون ریبوت، قابلیت جدید در دسترس خواهد بود.</li>
+    <li>در صورت نیاز، ماژول را از کرنل جدا (Unload) کنید.</li>
+</ul>
+
+<p><strong>مزایا:</strong></p>
+<ul>
+    <li>سریع و کم‌هزینه.</li>
+    <li>فقط بخش مورد نظر ساخته می‌شود.</li>
+    <li>امکان بارگذاری و باربرداری پویا.</li>
+    <li>کاهش حجم کرنل اصلی.</li>
+</ul>
+
+<h2>Kernel Module دقیقاً چیست؟</h2>
+
+<p>یک <strong>Kernel Module</strong> یک فایل باینری (معمولاً با پسوند <code>.ko</code>) است که شامل کد قابل اجرا در فضای کرنل می‌باشد. این فایل می‌تواند:</p>
+
+<ul>
+    <li>یک <strong>درایور سخت‌افزاری</strong> (مثلاً برای کارت شبکه، چاپگر، یا USB) باشد.</li>
+    <li>یک <strong>قابلیت سیستمی</strong> جدید (مثل یک سیستم فایل جدید) اضافه کند.</li>
+    <li>یک <strong>قابلیت امنیتی</strong> یا <strong>ابزار ردیابی</strong> را فراهم آورد.</li>
+</ul>
+
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">        Kernel (هسته اصلی)
+            │
+    ┌───────┼───────┐
+    │       │       │
+ ماژول A   ماژول B  ماژول C
+ (درایور)  (ویژگی)  (ابزار)</div></div>
+
+<h2>چرخه حیات یک Module</h2>
+
+<ol>
+    <li><strong>ایجاد (Compile)</strong> – کد منبع ماژول با استفاده از امکانات کرنل ساخته می‌شود.</li>
+    <li><strong>بارگذاری (Loading)</strong> – ماژول با دستوراتی مثل <code>insmod</code> یا <code>modprobe</code> به کرنل اضافه می‌شود.</li>
+    <li><strong>استفاده (Using)</strong> – قابلیت جدید در دسترس سیستم و برنامه‌ها قرار می‌گیرد.</li>
+    <li><strong>باربرداری (Unloading)</strong> – در صورت عدم نیاز، ماژول با دستور <code>rmmod</code> از کرنل خارج می‌شود.</li>
+</ol>
+
+<div class="code-container"><span class="code-label">چرخه</span><div class="code-block no-prompt">Compile → Load → Use → Unload</div></div>
+
+<h2>دستورات مدیریت ماژول (کاربردی و آزمونی)</h2>
+
+<h3><code>lsmod</code> – نمایش ماژول‌های بارگذاری‌شده</h3>
+
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">lsmod</div></div>
+
+<p>ستون‌های خروجی:</p>
+<ul>
+    <li><strong>Module</strong>: نام ماژول</li>
+    <li><strong>Size</strong>: اندازه (بایت)</li>
+    <li><strong>Used by</strong>: تعداد دفعات استفاده و ماژول‌های وابسته</li>
+</ul>
+
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Module                  Size  Used by
+nvidia                  12345  3
+usb_storage             9876  1</div></div>
+
+<h3><code>modinfo</code> – دریافت اطلاعات یک ماژول خاص</h3>
+
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">modinfo &lt;نام ماژول&gt;</div></div>
+
+<p>نمایش مواردی مانند:</p>
+<ul>
+    <li>مسیر فایل ماژول</li>
+    <li>توضیحات</li>
+    <li>وابستگی‌ها</li>
+    <li>مجوز (License)</li>
+</ul>
+
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">modinfo usb_storage</div></div>
+
+<h3><code>insmod</code> – بارگذاری ساده ماژول</h3>
+
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo insmod /path/to/module.ko</div></div>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>توجه</strong><br><code>insmod</code> وابستگی‌های ماژول را <strong>به صورت خودکار</strong> مدیریت نمی‌کند. اگر ماژول A به ماژول B وابسته باشد، ابتدا باید B را با <code>insmod</code> بارگذاری کنید، سپس A را.</div></div>
+
+<h3><code>modprobe</code> – بارگذاری هوشمند ماژول</h3>
+
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo modprobe &lt;نام ماژول&gt;</div></div>
+
+<p><code>modprobe</code> با استفاده از اطلاعات موجود در <code>/lib/modules/$(uname -r)/modules.dep</code> وابستگی‌ها را تشخیص داده و به ترتیب بارگذاری می‌کند. این دستور <strong>انتخاب اول</strong> برای بارگذاری ماژول‌هاست.</p>
+
+<h4>مقایسه سریع:</h4>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>دستور</th><th>مدیریت وابستگی</th><th>نیاز به مسیر کامل</th></tr></thead>
+<tbody>
+<tr><td><code>insmod</code></td><td>خیر (دستی)</td><td>بله (فایل <code>.ko</code>)</td></tr>
+<tr><td><code>modprobe</code></td><td>بله (خودکار)</td><td>خیر (فقط نام ماژول)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3><code>rmmod</code> – باربرداری ماژول</h3>
+
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">sudo rmmod &lt;نام ماژول&gt;</div></div>
+
+<p>ماژول را از کرنل خارج می‌کند، به شرطی که در حال استفاده نباشد.</p>
+
+<h2>مثال عملی: بارگذاری یک ماژول فرضی</h2>
+
+<p>فرض کنید ماژولی به نام <code>my_driver.ko</code> داریم که به ماژول <code>usb_core</code> وابسته است.</p>
+
+<p><strong>روش با <code>insmod</code> (دستی):</strong></p>
+<div class="code-container"><span class="code-label">insmod</span><div class="code-block">sudo insmod /lib/modules/.../usb_core.ko
+sudo insmod /path/to/my_driver.ko</div></div>
+
+<p><strong>روش با <code>modprobe</code> (خودکار):</strong></p>
+<div class="code-container"><span class="code-label">modprobe</span><div class="code-block">sudo modprobe my_driver   # وابستگی‌ها را خودکار بار می‌کند</div></div>
+
+<h2>امنیت و Kernel Module: خطر Rootkit</h2>
+
+<p>از آنجا که ماژول‌ها در <strong>فضای کرنل</strong> اجرا می‌شوند، به تمام حافظه و سخت‌افزار دسترسی کامل دارند. این قدرت، هم نعمت است و هم تهدید.</p>
+
+<ul>
+    <li>یک ماژول مخرب (بدافزار) می‌تواند:
+        <ul>
+            <li>اطلاعات حساس را بدزدد.</li>
+            <li>فرایندها را پنهان کند.</li>
+            <li>دسترسی سطح بالا (root) را برای مهاجم حفظ کند.</li>
+            <li>خود را در کرنل پنهان کرده و تشخیص آن را دشوار سازد.</li>
+        </ul>
+    </li>
+</ul>
+
+<p>به چنین بدافزارهایی <strong>Rootkit</strong> گفته می‌شود. به همین دلیل:</p>
+<ul>
+    <li>فقط ماژول‌های معتبر و امضا شده باید بارگذاری شوند.</li>
+    <li>در سیستم‌های امن، بارگذاری ماژول‌های جدید محدود می‌شود (مثلاً با <code>module.sig_enforce=1</code> در کرنل).</li>
+</ul>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>هشدار امنیتی</strong><br>ماژول‌های مخرب می‌توانند به Rootkit تبدیل شوند و کنترل کامل سیستم را در دست بگیرند. همیشه ماژول‌ها را از منابع معتبر دریافت کنید.</div></div>
+
+<div class="summary-box">
+    <h3>🧠 جمع‌بندی نهایی (برای مرور سریع)</h3>
+
+    <p><strong>کرنل چیست؟</strong><br>واسط بین نرم‌افزار و سخت‌افزار، مدیر منابع.</p>
+
+    <p><strong>چگونه قابلیت جدید اضافه کنیم؟</strong></p>
+    <ul>
+        <li>روش سنتی: کامپایل کل کرنل (سخت و زمان‌بر)</li>
+        <li>روش مدرن: ماژول (سریع و انعطاف‌پذیر)</li>
+    </ul>
+
+    <p><strong>ماژول چیست؟</strong><br>یک فایل <code>.ko</code> که قابلیت جدیدی به کرنل می‌دهد؛ قابل بارگذاری و باربرداری پویا.</p>
+
+    <p><strong>دستورات اصلی:</strong></p>
+    <ul>
+        <li><code>lsmod</code> → لیست ماژول‌های فعال</li>
+        <li><code>modinfo</code> → اطلاعات یک ماژول</li>
+        <li><code>insmod</code> → بارگذاری (بدون وابستگی‌ها)</li>
+        <li><code>modprobe</code> → بارگذاری هوشمند (با وابستگی‌ها)</li>
+        <li><code>rmmod</code> → باربرداری</li>
+    </ul>
+
+    <p><strong>نکته امنیتی:</strong><br>ماژول‌ها با بالاترین سطح دسترسی اجرا می‌شوند؛ ممکن است مسیر را برای Rootkit باز کنند.</p>
+</div>
+
+<h2>خودآزمایی</h2>
+
+<div class="quiz-card"><p>❓ سوال ۱: کدام دستور برای نمایش ماژول‌های بارگذاری‌شده در کرنل استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>modinfo</code></button>
+    <button onclick="selectOption(this)">ب) <code>lsmod</code></button>
+    <button onclick="selectOption(this)">ج) <code>insmod</code></button>
+    <button onclick="selectOption(this)">د) <code>modprobe</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب — <code>lsmod</code></strong><br><code>lsmod</code> لیست ماژول‌های بارگذاری‌شده در کرنل را نمایش می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سوال ۲: تفاوت اصلی <code>insmod</code> و <code>modprobe</code> چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>insmod</code> فقط برای ماژول‌های USB است.</button>
+    <button onclick="selectOption(this)">ب) <code>modprobe</code> وابستگی‌ها را خودکار مدیریت می‌کند.</button>
+    <button onclick="selectOption(this)">ج) <code>insmod</code> سریع‌تر است.</button>
+    <button onclick="selectOption(this)">د) هیچ تفاوتی ندارند.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br><code>modprobe</code> وابستگی‌های ماژول را به‌طور خودکار مدیریت می‌کند، در حالی که <code>insmod</code> این کار را نمی‌کند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سوال ۳: یک Kernel Module مخرب چه تهدیدی می‌تواند ایجاد کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) فقط پیام خطا چاپ کند.</button>
+    <button onclick="selectOption(this)">ب) یک Rootkit ایجاد کرده و کنترل سیستم را در دست بگیرد.</button>
+    <button onclick="selectOption(this)">ج) فقط سرعت سیستم را کم کند.</button>
+    <button onclick="selectOption(this)">د) هیچ خطری ندارد.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br>یک ماژول مخرب می‌تواند به Rootkit تبدیل شود و کنترل کامل سیستم را در دست بگیرد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سوال ۴: کدام دستور اطلاعات یک ماژول خاص را نمایش می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>lsmod</code></button>
+    <button onclick="selectOption(this)">ب) <code>modinfo</code></button>
+    <button onclick="selectOption(this)">ج) <code>insmod</code></button>
+    <button onclick="selectOption(this)">د) <code>rmmod</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب — <code>modinfo</code></strong><br><code>modinfo</code> اطلاعاتی مانند مسیر، وابستگی‌ها و مجوز یک ماژول را نمایش می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سوال ۵: پسوند استاندارد فایل‌های Kernel Module چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>.txt</code></button>
+    <button onclick="selectOption(this)">ب) <code>.conf</code></button>
+    <button onclick="selectOption(this)">ج) <code>.ko</code></button>
+    <button onclick="selectOption(this)">د) <code>.mod</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج — <code>.ko</code></strong><br>فایل‌های Kernel Module معمولاً با پسوند <code>.ko</code> (Kernel Object) شناخته می‌شوند.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>✅ جلسه ۳ به پایان رسید.</strong><br>
+<p>در جلسه بعدی به سراغ <strong>مفاهیم دیسک، پارتیشن‌بندی، سیستم‌فایل و Mount</strong> می‌رویم – پایه‌ای برای مباحث پیشرفته‌تر مانند LVM و RAID.</p>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/hardware-storage/lshw/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

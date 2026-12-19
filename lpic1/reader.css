@@ -1,0 +1,1064 @@
+/* ============================================================
+   بخش ۱ – متغیرهای CSS (تم روشن و تاریک)
+   ============================================================ */
+:root {
+    --primary: #E95420;            /* رنگ اصلی (نارنجی اوبونتو) */
+    --primary-hover: #c7461a;
+    --primary-soft: #fde8e0;
+    --primary-glow: rgba(233, 84, 32, 0.18);
+
+    --bg-body: #f7f7f7;
+    --bg-card: #ffffff;
+    --bg-navbar: rgba(255, 255, 255, 0.92);
+
+    --text-main: #333333;
+    --text-heading: #1a1a1a;
+    --text-muted: #666666;
+
+    --border: #e0e0e0;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --radius: 12px;
+
+    --note-bg: #e8f5e9;
+    --note-border: #4caf50;
+    --important-bg: #e3f2fd;
+    --important-border: #2196f3;
+    --warning-bg: #fff8e1;
+    --warning-border: #ff9800;
+
+    --code-bg: #2c001e;
+    --code-text: #eeeeee;
+    --terminal-green: #8ae234;
+
+    --sidebar-width: 300px;
+}
+
+/* تم تاریک – با استفاده از attribute selector */
+[data-theme="dark"] {
+    --primary: #E95420;
+    --primary-hover: #ff6b3d;
+    --primary-soft: rgba(233, 84, 32, 0.15);
+    --primary-glow: rgba(233, 84, 32, 0.2);
+
+    --bg-body: #1e1e1e;
+    --bg-card: #2a2a2a;
+    --bg-navbar: rgba(42, 42, 42, 0.95);
+
+    --text-main: #e0e0e0;
+    --text-heading: #ffffff;
+    --text-muted: #aaaaaa;
+
+    --border: #404040;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+
+    --note-bg: rgba(76, 175, 80, 0.12);
+    --note-border: #81c784;
+    --important-bg: rgba(33, 150, 243, 0.12);
+    --important-border: #64b5f6;
+    --warning-bg: rgba(255, 152, 0, 0.12);
+    --warning-border: #ffb74d;
+
+    --code-bg: #1a1a1a;
+    --code-text: #e0e0e0;
+}
+
+/* ============================================================
+   بخش ۲ – ریست و استایل‌های عمومی
+   ============================================================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.85;
+    font-size: 16.5px;
+    padding-top: 64px;          /* ارتفاع نوار بالا */
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+/* ============================================================
+   بخش ۳ – نوار ناوبری (Navbar) ثابت در بالا
+   ============================================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--bg-navbar);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 16px;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1rem;
+}
+
+.nav-spacer {
+    flex: 1;          /* فضای خالی بین برند و دکمه تم */
+}
+
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    flex-shrink: 0;
+}
+.theme-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ============================================================
+   بخش ۴ – نوار پیشرفت (Progress Bar)
+   ============================================================ */
+.progress-track {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: transparent;
+    z-index: 999;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #ff7a45);
+    width: 0%;
+    transition: width 0.12s;
+}
+
+/* ============================================================
+   بخش ۵ – نوار کناری (Sidebar) شامل فهرست مطالب
+   ============================================================ */
+.sidebar {
+    position: fixed;
+    top: 60px;
+    right: 0;
+    width: var(--sidebar-width);
+    height: calc(100vh - 60px);
+    background: var(--bg-card);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 900;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.06);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg-card);
+    z-index: 2;
+}
+
+.sidebar-header h3 {
+    font-size: 1rem;
+    color: var(--text-heading);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.sidebar-header h3 i {
+    color: var(--primary);
+}
+
+.sidebar-close {
+    display: none;        /* در موبایل نمایش داده می‌شود */
+    background: none;
+    border: none;
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+.sidebar-close:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+/* ============================================================
+   بخش ۶ – استایل فهرست مطالب (TOC)
+   ============================================================ */
+.toc {
+    padding: 8px 0 30px;
+}
+
+.toc-chapter {
+    border-bottom: 1px solid var(--border);
+}
+.toc-chapter:last-child {
+    border-bottom: none;
+}
+
+.toc-chapter summary {
+    padding: 12px 14px;
+    font-weight: 600;
+    color: var(--text-heading);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: background 0.2s;
+    user-select: none;
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+.toc-chapter summary::-webkit-details-marker {
+    display: none;
+}
+
+/* فلش باز/بسته شدن */
+.toc-chapter summary::after {
+    content: '\f107';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-right: auto;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+}
+.toc-chapter[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.toc-chapter summary:hover {
+    background: var(--primary-soft);
+}
+.toc-chapter[open] > summary {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.chapter-num {
+    width: 24px;
+    height: 24px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.toc-sections {
+    list-style: none;
+    padding: 0 0 8px 0;
+    margin: 0;
+    background: var(--bg-body);
+}
+
+.toc-sections li a {
+    display: block;
+    padding: 8px 14px 8px 48px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: 0.18s;
+    border-right: 3px solid transparent;
+    line-height: 1.45;
+}
+.toc-sections li a:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+.toc-sections li a.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+    border-right-color: var(--primary);
+    font-weight: 600;
+}
+
+/* ============================================================
+   بخش ۷ – دکمه باز کردن سایدبار (در موبایل) و اوورلی
+   ============================================================ */
+.sidebar-toggle {
+    display: none;          /* فقط در موبایل نشان داده می‌شود */
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-size: 1.25rem;
+    box-shadow: 0 6px 20px var(--primary-glow);
+    z-index: 950;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+}
+.sidebar-toggle:hover {
+    background: var(--primary-hover);
+    transform: scale(1.05);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 850;
+    backdrop-filter: blur(2px);
+}
+.sidebar-overlay.open {
+    display: block;
+}
+
+/* ============================================================
+   بخش ۸ – محتوای اصلی (Main)
+   ============================================================ */
+.main {
+    max-width: 820px;
+    margin: 0 auto;
+    margin-right: calc(var(--sidebar-width) + 24px);
+    padding: 32px 24px 80px;
+    transition: margin 0.3s;
+    min-width: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* هر بخش (section) به صورت پیش‌فرض مخفی است */
+.section {
+    display: none;
+    animation: fadeIn 0.35s ease;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   بخش ۹ – هدر هر بخش (عنوان، شماره، متا)
+   ============================================================ */
+.section-header {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+}
+.section-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--primary);
+}
+
+.section-badge {
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.section-header h1 {
+    font-size: 1.3rem;
+    color: var(--text-heading);
+    margin-bottom: 3px;
+}
+.section-header .meta {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+/* ============================================================
+   بخش ۱۰ – تایپوگرافی محتوا (عنوان‌ها، پاراگراف‌ها، لیست‌ها و ...)
+   ============================================================ */
+h2 {
+    color: var(--text-heading);
+    font-size: 1.2rem;
+    margin: 28px 0 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+h2::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+h3 {
+    color: var(--text-heading);
+    font-size: 1.05rem;
+    margin: 18px 0 8px;
+}
+
+p {
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+strong {
+    color: var(--text-heading);
+}
+
+ul,
+ol {
+    margin: 10px 0 18px;
+    padding-right: 22px;
+}
+li {
+    margin-bottom: 6px;
+}
+
+blockquote {
+    background: var(--primary-soft);
+    border-right: 4px solid var(--primary);
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 0 10px 10px 0;
+    color: var(--text-heading);
+    font-style: italic;
+}
+
+/* ============================================================
+   بخش ۱۱ – جعبه‌های اطلاعاتی (نکته، مهم، هشدار)
+   ============================================================ */
+.box {
+    display: flex;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    margin: 22px 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+}
+
+.box > div {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: break-word;
+}
+.box i {
+    font-size: 1.3rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+.box strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.box.note {
+    background: var(--note-bg);
+    border-color: var(--note-border);
+}
+.box.note i,
+.box.note strong {
+    color: var(--note-border);
+}
+
+.box.important {
+    background: var(--important-bg);
+    border-color: var(--important-border);
+}
+.box.important i,
+.box.important strong {
+    color: var(--important-border);
+}
+
+.box.warning {
+    background: var(--warning-bg);
+    border-color: var(--warning-border);
+}
+.box.warning i,
+.box.warning strong {
+    color: var(--warning-border);
+}
+
+/* ============================================================
+   بخش ۱۲ – نمایش کدها (Code Blocks)
+   ============================================================ */
+.code-container {
+    position: relative;
+    margin: 24px 0;
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+}
+
+.code-label {
+    position: absolute;
+    top: -11px;
+    left: 14px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 2px 12px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    z-index: 1;
+}
+
+.code-block {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 28px 18px 18px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+    white-space: pre;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* جمع‌بندی‌ها و خطوط دو زبانه روی موبایل داخل کادر بمانند */
+.summary-box,
+.summary-box .code-container,
+.summary-box .code-block,
+.box .code-container,
+.box .code-block {
+    max-width: 100%;
+    min-width: 0;
+}
+
+code, .section code {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* پرامپت $ برای خطوط فرمان */
+.code-block::before {
+    content: '$ ';
+    color: var(--terminal-green);
+}
+.code-block.no-prompt::before {
+    content: none;
+}
+
+/* ============================================================
+   بخش ۱۳ – جدول‌ها
+   ============================================================ */
+.table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 22px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.table-wrap table {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0;
+    font-size: 0.93rem;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    min-width: 0;
+}
+
+th,
+td {
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    text-align: right;
+    vertical-align: top;
+}
+
+th {
+    background: var(--primary-soft);
+    color: var(--text-heading);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tr:hover td {
+    background: var(--bg-body);
+}
+
+td code {
+    white-space: nowrap;
+}
+
+/* ============================================================
+   بخش ۱۴ – جزئیات قابل باز و بسته شدن (details)
+   ============================================================ */
+details.content-details {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 18px 0;
+}
+details.content-details summary {
+    font-weight: 600;
+    color: var(--text-heading);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+details.content-details summary::-webkit-details-marker {
+    display: none;
+}
+details.content-details[open] summary {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+}
+
+/* ============================================================
+   بخش ۱۵ – کارت‌های آزمون (Quiz)
+   ============================================================ */
+.quiz-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin: 28px 0 16px;
+    box-shadow: var(--shadow);
+}
+
+.quiz-card>p {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-heading);
+    margin-bottom: 16px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quiz-options button {
+    background: var(--bg-body);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-align: right;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: 0.2s;
+}
+.quiz-options button:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+.quiz-options button.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.quiz-answer {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--note-bg);
+    border-radius: 10px;
+    border-right: 4px solid var(--note-border);
+    color: var(--text-heading);
+    font-size: 0.95rem;
+}
+.quiz-answer.show {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+/* ============================================================
+   بخش ۱۶ – حالت placeholder برای بخش‌های خالی
+   ============================================================ */
+.placeholder {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 48px 20px;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+}
+.placeholder i {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 14px;
+    opacity: 0.7;
+    display: block;
+}
+
+/* ============================================================
+   بخش ۱۷ – دکمه‌های ناوبری بین بخش‌ها
+   ============================================================ */
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    gap: 12px;
+}
+
+.nav-btn {
+    padding: 11px 22px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+    box-shadow: 0 4px 14px var(--primary-glow);
+}
+.nav-btn:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+.nav-btn:disabled {
+    background: var(--border);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* ============================================================
+   بخش ۱۸ – جعبه جمع‌بندی (Summary Box)
+   ============================================================ */
+.summary-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 24px 0;
+    box-shadow: var(--shadow);
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+}
+.summary-box h3 {
+    margin-top: 0;
+    color: var(--primary);
+}
+
+/* ============================================================
+   بخش ۱۹ – رسپانسیو (ریسپانسیو) برای موبایل و تبلت
+   ============================================================ */
+@media (max-width: 1000px) {
+    /* سایدبار به صورت اسلاید از راست ظاهر می‌شود */
+    .sidebar {
+        transform: translateX(100%);
+        top: 0;
+        height: 100vh;
+        width: 310px;
+        max-width: 88vw;
+        border-left: none;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+        -webkit-overflow-scrolling: touch;
+    }
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sidebar-toggle {
+        display: flex;
+    }
+
+    .sidebar-overlay.open {
+        display: block;
+    }
+
+    .main {
+        margin-right: 0 !important;
+        padding: 20px 14px 100px;
+        max-width: 100%;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        padding-top: 56px;
+        font-size: 15.5px;
+        line-height: 1.8;
+    }
+    .navbar {
+        height: 56px;
+        padding: 0 12px;
+        gap: 10px;
+    }
+    .progress-track {
+        top: 56px;
+    }
+
+    .brand span {
+        display: none;   /* مخفی کردن نوشته برند در موبایل */
+    }
+
+    .section-header {
+        padding: 14px 14px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .section-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+    }
+    .section-header h1 {
+        font-size: 1.1rem;
+        line-height: 1.45;
+        word-break: break-word;
+    }
+    .section-header .meta {
+        font-size: 0.8rem;
+    }
+
+    h2 {
+        font-size: 1.08rem;
+    }
+    h3 {
+        font-size: 0.98rem;
+    }
+
+    .code-block {
+    font-size: 0.78rem;
+    padding: 24px 12px 14px;
+    white-space: pre;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+}
+    .code-label {
+        font-size: 0.68rem;
+        left: 10px;
+    }
+
+    .table-wrap {
+        margin: 16px -4px;
+        border-radius: 8px;
+    }
+    table {
+        font-size: 0.82rem;
+        min-width: 420px;
+    }
+    th, td {
+        padding: 8px 10px;
+    }
+
+    .box {
+        padding: 12px 12px;
+        gap: 10px;
+    }
+    .box i {
+        font-size: 1.15rem;
+    }
+
+    .quiz-card {
+        padding: 16px;
+    }
+    .quiz-options button {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .nav-buttons {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .nav-btn {
+        padding: 10px 16px;
+        font-size: 0.88rem;
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .summary-box {
+        padding: 14px 14px;
+    }
+
+    blockquote {
+        padding: 12px 14px;
+    }
+
+    .code-container {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar-toggle {
+        bottom: 18px;
+        left: 18px;
+        width: 48px;
+        height: 48px;
+    }
+    .main {
+        padding: 14px 10px 100px;
+    }
+    body {
+        font-size: 15px;
+    }
+    .section-header h1 {
+        font-size: 1.02rem;
+    }
+    .code-block {
+    font-size: 0.72rem;
+    padding: 22px 10px 12px;
+    white-space: pre;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+}
+    table {
+        font-size: 0.78rem;
+        min-width: 360px;
+    }
+    th, td {
+        padding: 7px 8px;
+    }
+    .nav-btn {
+        font-size: 0.84rem;
+        padding: 9px 12px;
+    }
+}
+a.nav-btn { text-decoration: none; }
+.course-index-link { display: block; padding: 10px 14px; color: var(--text-main); }
+.lesson-index { list-style: none; padding: 0; display: grid; gap: .55rem; }
+.lesson-index a {
+    display: block;
+    padding: .65rem .85rem;
+    color: var(--text-main);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.lesson-index a:is(:hover, :focus-visible) { text-decoration: underline; }

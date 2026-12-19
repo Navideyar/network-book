@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mail &amp; Log Management — Mail Server و مدیریت Logها | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Mail &amp; Log Management — Mail Server و مدیریت Logها» از فصل «مدیریت کاربران، لاگ و سرور زمان» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/">
+    <meta property="og:title" content="Mail &amp; Log Management — Mail Server و مدیریت Logها | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Mail &amp; Log Management — Mail Server و مدیریت Logها» از فصل «مدیریت کاربران، لاگ و سرور زمان» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/#page","url":"https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/","name":"Mail & Log Management — Mail Server و مدیریت Logها | لینوکس LPIC-1 نویدیار","description":"درس «Mail & Log Management — Mail Server و مدیریت Logها» از فصل «مدیریت کاربران، لاگ و سرور زمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/users-logs-time/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"مدیریت کاربران، لاگ و سرور زمان","item":"https://navidyar.ir/lpic1/users-logs-time/"},{"@type":"ListItem","position":4,"name":"Mail & Log Management — Mail Server و مدیریت Logها","item":"https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/#lesson","name":"Mail & Log Management — Mail Server و مدیریت Logها","url":"https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/","description":"درس «Mail & Log Management — Mail Server و مدیریت Logها» از فصل «مدیریت کاربران، لاگ و سرور زمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch7-3"><div class="section active" id="ch7-3">
+<div class="section-header">
+    <div class="section-badge">۷</div>
+    <div>
+        <h1>Mail Server &amp; Log Management</h1>
+        <div class="meta">مدیریت کاربران، لاگ و سرور زمان · بخش ۳ از ۴</div>
+    </div>
+</div>
+
+<h2>اهداف یادگیری</h2>
+<p>در پایان این جلسه باید بتوانی:</p>
+<ol>
+    <li>مفهوم <strong>Mail Server</strong> و جایگاه آن در Linux را توضیح بدهی.</li>
+    <li>تفاوت <strong>MTA</strong>، <strong>MDA</strong> و <strong>MUA</strong> را در حد LPIC-1 تشخیص بدهی.</li>
+    <li>مفهوم <strong>Log</strong> و اهمیت آن برای مدیریت و Troubleshooting سیستم را درک کنی.</li>
+    <li>محل و روش‌های اصلی بررسی Logها، به‌خصوص <code>journalctl</code> و فایل‌های <code>/var/log</code> را بشناسی.</li>
+    <li>یک Mail Server ساده را نصب و وضعیت سرویس و Logهای آن را بررسی کنی.</li>
+</ol>
+
+<h2>معرفی جلسه</h2>
+<p>در جلسه قبل یاد گرفتیم چگونه دسترسی Userها را مدیریت کنیم.</p>
+<p>اما Administrator فقط User و Permission را مدیریت نمی‌کند؛ باید بتواند بفهمد:</p>
+<blockquote>«در سیستم چه اتفاقی افتاده؟»</blockquote>
+<p>اینجاست که <strong>Log Management</strong> اهمیت پیدا می‌کند.</p>
+<p>از طرف دیگر، Linux می‌تواند نقش یک <strong>Mail Server</strong> را نیز ایفا کند؛ مثلاً برای ارسال Mailهای سیستمی، Notificationها یا سرویس‌های داخلی.</p>
+<p>پس جلسه امروز دو موضوع دارد که در عمل به هم مرتبط‌اند:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">Linux Server
+    │
+    ├──────────────┐
+    ↓              ↓
+Mail Service      Logging
+    │              │
+    ↓              ↓
+Mail Flow       Events
+                   │
+                   ↓
+             Troubleshooting</div></div>
+<p>در بخش Mail، هدف ما یادگیری معماری و نصب یک MTA ساده در حد LPIC-1 است؛ نه ساخت یک Mail Server عمومی و پیچیده روی اینترنت.</p>
+
+<h2>Mail Server چیست؟ ⭐⭐⭐</h2>
+<p>Mail Server سیستمی است که وظیفه دریافت، ارسال یا انتقال Email را بر عهده دارد.</p>
+<p>اما یک اشتباه رایج این است که تصور کنیم «Mail Server» فقط یک برنامه است.</p>
+<p>در واقع Mail System از چند نقش تشکیل می‌شود.</p>
+<div class="code-container"><span class="code-label">جریان Mail</span><div class="code-block no-prompt">Sender
+  │
+  ↓
+MUA
+  │
+  ↓
+MTA
+  │
+  ↓
+MTA
+  │
+  ↓
+MDA
+  │
+  ↓
+Mailbox</div></div>
+<p>سه اصطلاح مهم:</p>
+<ul>
+    <li><strong>MUA</strong> → Mail User Agent</li>
+    <li><strong>MTA</strong> → Mail Transfer Agent</li>
+    <li><strong>MDA</strong> → Mail Delivery Agent</li>
+</ul>
+
+<h2>MUA چیست؟</h2>
+<p><strong>MUA</strong> برنامه‌ای است که User با آن Email را می‌خواند یا ایجاد می‌کند.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">User
+ │
+ ↓
+MUA
+ │
+ └── Compose / Read Mail</div></div>
+<p>در محیط Desktop، یک Mail Client می‌تواند نقش MUA را داشته باشد.</p>
+<p>در Linux حتی ابزارهای Command-Line نیز می‌توانند برای کار با Mail استفاده شوند.</p>
+<p>در سطح LPIC-1 لازم نیست وارد جزئیات Clientهای مختلف شویم؛ مهم است بدانی:</p>
+<blockquote>MUA رابط User با سیستم Email است.</blockquote>
+
+<h2>MTA چیست؟ ⭐⭐⭐</h2>
+<p><strong>MTA — Mail Transfer Agent</strong></p>
+<p>وظیفه اصلی MTA انتقال Mail بین سیستم‌های Mail است.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Server A
+   │
+   │ SMTP
+   ↓
+Server B</div></div>
+<p>MTA در این مسیر نقش انتقال‌دهنده را دارد.</p>
+<p>نمونه‌های شناخته‌شده:</p>
+<ul>
+    <li>Postfix</li>
+    <li>Sendmail</li>
+    <li>Exim</li>
+</ul>
+<p>در Linux، <strong>Postfix</strong> یکی از انتخاب‌های رایج برای آموزش و پیاده‌سازی MTA است.</p>
+
+<h2>MDA چیست؟</h2>
+<p><strong>MDA — Mail Delivery Agent</strong></p>
+<p>وظیفه MDA تحویل Mail به Mailbox مقصد است.</p>
+<p>مدل ساده:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">MTA
+ │
+ ↓
+MDA
+ │
+ ↓
+Mailbox</div></div>
+<p>پس تفاوت را این‌طور به خاطر بسپار:</p>
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">MUA → User با Mail کار می‌کند
+MTA → Mail را انتقال می‌دهد
+MDA → Mail را تحویل Mailbox می‌دهد</div></div>
+<div class="box important"><i class="fas fa-star"></i><div><strong>⭐ نکته امتحانی</strong><br>اگر سؤال بپرسد:<br>کدام Component وظیفه انتقال Mail بین Mail Serverها را دارد؟<br>پاسخ:<br><strong>MTA</strong></div></div>
+
+<h2>SMTP چیست؟ ⭐⭐⭐</h2>
+<p>برای انتقال Mail، پروتکل بسیار مهمی وجود دارد:</p>
+<blockquote><strong>SMTP — Simple Mail Transfer Protocol</strong></blockquote>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Mail Client / Server
+       │
+       │ SMTP
+       ↓
+Mail Server</div></div>
+<p>SMTP عمدتاً برای <strong>ارسال و انتقال Mail</strong> استفاده می‌شود.</p>
+<p>در LPIC-1 باید SMTP را با پروتکل‌های دریافت Mail اشتباه نگیری.</p>
+
+<h2>نصب Postfix</h2>
+<p>برای مثال عملی، فرض کنیم روی یک سیستم مبتنی بر Debian هستیم.</p>
+<p>نصب:</p>
+<div class="code-container"><span class="code-label">نصب</span><div class="code-block">sudo apt update
+sudo apt install postfix</div></div>
+<p>در زمان نصب ممکن است Configuration اولیه از تو پرسیده شود.</p>
+<p>برای یک Lab ساده، معمولاً می‌توان Mail Server را برای محیط محلی تنظیم کرد.</p>
+<p>بعد وضعیت سرویس را بررسی کن:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">systemctl status postfix</div></div>
+<p>یا:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">systemctl is-active postfix</div></div>
+
+<h2>در AlmaLinux چه کنیم؟</h2>
+<p>روی خانواده RHEL/AlmaLinux، نصب Package با <code>dnf</code> انجام می‌شود:</p>
+<div class="code-container"><span class="code-label">نصب</span><div class="code-block">sudo dnf install postfix</div></div>
+<p>سپس:</p>
+<div class="code-container"><span class="code-label">فعال‌سازی</span><div class="code-block">sudo systemctl enable --now postfix</div></div>
+<p>و بررسی:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">systemctl status postfix</div></div>
+<p>پس تفاوت اصلی Package Managerها:</p>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">Debian/Ubuntu
+    ↓
+apt
+
+AlmaLinux/RHEL
+    ↓
+dnf</div></div>
+<p>اما مفهوم Service Management همان است:</p>
+<div class="code-container"><span class="code-label">یکسان</span><div class="code-block no-prompt">systemctl</div></div>
+
+<h2>آیا Mail Server باید حتماً روی Internet باشد؟</h2>
+<p>❌ خیر.</p>
+<p>برای Lab، می‌توانیم یک Mail Server محلی داشته باشیم.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">محلی</span><div class="code-block no-prompt">Linux Server
+   │
+   ├── Postfix
+   │
+   └── Local Mail</div></div>
+<p>این برای یادگیری:</p>
+<ul>
+    <li>نصب</li>
+    <li>Service</li>
+    <li>Configuration</li>
+    <li>Mail Queue</li>
+    <li>Logs</li>
+</ul>
+<p>کاملاً مناسب است.</p>
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته مهم</strong><br>راه‌اندازی یک Mail Server عمومی روی Internet موضوع بسیار بزرگ‌تری است و نیازمند DNS، SPF، DKIM، DMARC، TLS، Anti-Spam و موارد دیگر است.<br>این‌ها هدف این جلسه LPIC-1 نیستند.</div></div>
+
+<h2>Mail Queue چیست؟ ⭐⭐</h2>
+<p>گاهی Mail بلافاصله تحویل داده نمی‌شود.</p>
+<p>MTA می‌تواند Mail را در یک <strong>Queue</strong> قرار دهد تا بعداً آن را پردازش یا ارسال کند.</p>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Application
+    │
+    ↓
+   MTA
+    │
+    ↓
+  Queue
+    │
+    ↓
+ Delivery</div></div>
+<p>در Postfix، دستور:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">mailq</div></div>
+<p>برای مشاهده Mail Queue استفاده می‌شود.</p>
+<p>ممکن است خروجی چیزی شبیه این باشد:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Mail queue is empty</div></div>
+<p>این یعنی در حال حاضر Mail منتظر پردازش نیست.</p>
+
+<h2>چرا Logها مهم‌اند؟ ⭐⭐⭐</h2>
+<p>حالا از Mail Server فاصله بگیریم و به بخش مهم‌تر جلسه برسیم.</p>
+<p>فرض کن سرویس اجرا نمی‌شود:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">systemctl status postfix</div></div>
+<p>Status اطلاعاتی می‌دهد، اما همیشه تمام جزئیات مشکل را نشان نمی‌دهد.</p>
+<p>اینجاست که Log وارد می‌شود.</p>
+<p>Log می‌تواند اطلاعاتی مثل این ثبت کند:</p>
+<div class="code-container"><span class="code-label">اطلاعات</span><div class="code-block no-prompt">Time
+User / Process
+Event
+Error
+Service</div></div>
+<p>مدل ذهنی:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">System Event
+     │
+     ↓
+   Log
+     │
+     ├── What?
+     ├── When?
+     ├── Which service?
+     └── What error?
+          │
+          ↓
+    Troubleshooting</div></div>
+
+<h2>Log فقط برای خطا نیست</h2>
+<p>این نکته مهم است.</p>
+<p>Logها فقط Error نیستند.</p>
+<p>ممکن است شامل موارد زیر باشند:</p>
+<div class="code-container"><span class="code-label">انواع</span><div class="code-block no-prompt">INFO
+WARNING
+ERROR
+Authentication event
+Service event
+Kernel event</div></div>
+<p>پس:</p>
+<blockquote>Log = تاریخچه‌ای از رویدادهای مهم سیستم</blockquote>
+<p>نه فقط «لیست خطاها».</p>
+
+<h2>Log در Linux کجا قرار دارد؟ ⭐⭐⭐</h2>
+<p>یک محل بسیار مهم:</p>
+<div class="code-container"><span class="code-label">مسیر</span><div class="code-block no-prompt">/var/log/</div></div>
+<p>است.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">ls /var/log/</div></div>
+<p>ممکن است فایل‌ها و Directoryهایی مثل این ببینی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">/var/log/
+├── messages
+├── secure
+├── cron
+├── maillog
+└── ...</div></div>
+<p>نام دقیق فایل‌ها بسته به Distribution و Configuration متفاوت است.</p>
+
+<h2><code>/var/log/messages</code> و <code>/var/log/secure</code> ⭐⭐</h2>
+<p>در خانواده RHEL/AlmaLinux، فایل‌هایی مثل:</p>
+<div class="code-container"><span class="code-label">messages</span><div class="code-block no-prompt">/var/log/messages</div></div>
+<p>برای بسیاری از پیام‌های عمومی سیستم استفاده می‌شوند.</p>
+<p>و:</p>
+<div class="code-container"><span class="code-label">secure</span><div class="code-block no-prompt">/var/log/secure</div></div>
+<p>برای رویدادهای مرتبط با Authentication و Security بسیار مهم است.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo tail /var/log/secure</div></div>
+<p>می‌تواند آخرین خطوط مربوط به رویدادهای امنیتی را نشان دهد.</p>
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته</strong><br>در Debian/Ubuntu نام فایل‌ها متفاوت است و بسیاری از رویدادها در:<br><code>/var/log/auth.log</code><br>و فایل‌های دیگر قرار می‌گیرند.<br>پس <strong>نام فایل Log را کورکورانه بین Distributionها یکی فرض نکن.</strong></div></div>
+
+<h2>Mail Log ⭐⭐⭐</h2>
+<p>Mail Server نیز رویدادهای خود را Log می‌کند.</p>
+<p>در سیستم‌های خانواده RHEL ممکن است:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">/var/log/maillog</div></div>
+<p>را ببینی.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">دنبال کردن</span><div class="code-block">sudo tail -f /var/log/maillog</div></div>
+<p>گزینه <code>-f</code> باعث می‌شود فایل را به‌صورت زنده دنبال کنی.</p>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Postfix
+   │
+   ├── Mail event
+   ├── Delivery
+   ├── Error
+   └── Connection
+          │
+          ↓
+      Mail Log</div></div>
+
+<h2><code>tail</code> برای Troubleshooting ⭐⭐⭐</h2>
+<p>یکی از ساده‌ترین ابزارهای بررسی Log:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">tail</div></div>
+<p>است.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">tail /var/log/messages</div></div>
+<p>آخرین خطوط فایل را نشان می‌دهد.</p>
+<p>برای تعداد مشخص:</p>
+<div class="code-container"><span class="code-label">تعداد</span><div class="code-block">tail -n 20 /var/log/messages</div></div>
+<p>یعنی ۲۰ خط آخر.</p>
+<p>برای دنبال کردن زنده:</p>
+<div class="code-container"><span class="code-label">دنبال کردن</span><div class="code-block">tail -f /var/log/messages</div></div>
+<p>این دستور برای Troubleshooting بسیار کاربردی است.</p>
+
+<h2>Log و <code>grep</code></h2>
+<p>معمولاً نمی‌خواهی صدها یا هزاران خط Log را بخوانی.</p>
+<p>می‌توانی با <code>grep</code> جست‌وجو کنی.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep -i error /var/log/messages</div></div>
+<p>یا:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep -i postfix /var/log/maillog</div></div>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Large Log
+   │
+   ↓
+ grep keyword
+   │
+   ↓
+Relevant Events</div></div>
+<p>این ترکیب در کار واقعی بسیار مهم است:</p>
+<div class="code-container"><span class="code-label">ترکیب</span><div class="code-block no-prompt">tail
+grep</div></div>
+
+<h2><code>journalctl</code> — Log سیستم‌عامل مدرن ⭐⭐⭐</h2>
+<p>در سیستم‌هایی که از <strong>systemd</strong> استفاده می‌کنند، یک ابزار بسیار مهم داریم:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">journalctl</div></div>
+<p>این ابزار برای مشاهده <strong>systemd journal</strong> است.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مشاهده</span><div class="code-block">journalctl</div></div>
+<p>لاگ Journal را نمایش می‌دهد.</p>
+<p>اما خروجی می‌تواند بسیار زیاد باشد.</p>
+<p>پس معمولاً با گزینه‌های مختلف آن را محدود می‌کنیم.</p>
+
+<h2>Log یک Service با <code>journalctl</code> ⭐⭐⭐</h2>
+<p>اگر می‌خواهی Log مربوط به Postfix را ببینی:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">journalctl -u postfix</div></div>
+<p><code>-u</code> یعنی:</p>
+<blockquote>فقط Unit مربوطه را بررسی کن.</blockquote>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">journalctl
+    │
+    └── -u postfix
+           ↓
+      Postfix Logs</div></div>
+<p>این روش بسیار بهتر از جست‌وجوی کور در کل Journal است.</p>
+
+<h2>Logهای Boot</h2>
+<p>برای مشاهده Logهای Boot:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">journalctl -b</div></div>
+<p>می‌توانی Journal مربوط به Boot فعلی را ببینی.</p>
+<p>این دستور در Troubleshooting سیستم بسیار کاربردی است.</p>
+
+<h2>Logهای جدیدتر</h2>
+<p>برای مشاهده جدیدترین Eventها:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">journalctl -n</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">تعداد</span><div class="code-block">journalctl -n 20</div></div>
+<p>آخرین ۲۰ Event را نشان می‌دهد.</p>
+<p>مشابه مفهوم:</p>
+<div class="code-container"><span class="code-label">مشابه</span><div class="code-block no-prompt">tail -n 20</div></div>
+<p>اما برای systemd Journal.</p>
+
+<h2>دنبال کردن Log به صورت زنده</h2>
+<p>در Journal نیز می‌توان Log را دنبال کرد:</p>
+<div class="code-container"><span class="code-label">دنبال کردن</span><div class="code-block">journalctl -f</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">sudo journalctl -u postfix -f</div></div>
+<p>یعنی:</p>
+<blockquote>Logهای Postfix را به‌صورت زنده دنبال کن.</blockquote>
+<p>این برای Debug کردن سرویس بسیار مفید است.</p>
+
+<h2>سطح اهمیت Logها — Log Level ⭐⭐</h2>
+<p>رویدادها می‌توانند Severityهای مختلفی داشته باشند.</p>
+<p>به‌صورت ساده:</p>
+<div class="code-container"><span class="code-label">سطوح</span><div class="code-block no-prompt">emerg
+alert
+crit
+err
+warning
+notice
+info
+debug</div></div>
+<p>از شدیدترین وضعیت‌ها به سمت اطلاعات Debug حرکت می‌کنیم.</p>
+<p>در LPIC-1 مهم است مفهوم را بفهمی:</p>
+<div class="code-container"><span class="code-label">مفهوم</span><div class="code-block no-prompt">Severity
+   ↓
+How serious is this event?</div></div>
+<p>لازم نیست تمام جزئیات داخلی Logging Framework را حفظ کنی.</p>
+
+<h2>Syslog چیست؟ ⭐⭐⭐</h2>
+<p>یکی از مفاهیم مهم Linux Logging:</p>
+<blockquote><strong>Syslog</strong></blockquote>
+<p>است.</p>
+<p>Syslog یک استاندارد/مکانیزم برای ثبت و انتقال پیام‌های Log است و در Linux سنتی، سرویس‌هایی مانند:</p>
+<ul>
+    <li><code>rsyslog</code></li>
+    <li><code>syslog-ng</code></li>
+</ul>
+<p>می‌توانند در این حوزه نقش داشته باشند.</p>
+<p>در سیستم‌های مدرن systemd نیز:</p>
+<div class="code-container"><span class="code-label">سرویس</span><div class="code-block no-prompt">systemd-journald</div></div>
+<p>نقش مهمی در جمع‌آوری Journal دارد.</p>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Applications / Kernel / Services
+          │
+          ↓
+     Logging System
+       ┌───────┐
+       │       │
+       ↓       ↓
+   journald   rsyslog
+       │       │
+       ↓       ↓
+    Journal  Log Files</div></div>
+<p>این دو را یکی فرض نکن:</p>
+<blockquote><code>journald</code> و <code>rsyslog</code> دو جزء متفاوت‌اند، هرچند می‌توانند در یک سیستم کنار هم کار کنند.</blockquote>
+
+<h2><code>logger</code> — ایجاد Log از Command Line ⭐⭐</h2>
+<p>Linux ابزاری به نام:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">logger</div></div>
+<p>دارد که می‌توان با آن یک پیام را وارد سیستم Logging کرد.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">logger "LPIC test message"</div></div>
+<p>بعد می‌توانی بسته به Configuration سیستم آن را در Journal یا مقصد Log مناسب پیدا کنی.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">journalctl -n 20</div></div>
+<p>این ابزار برای تست Logging مفید است.</p>
+
+<h2>Mail Server + Log</h2>
+<p>حالا دو بخش جلسه را به هم وصل کنیم.</p>
+<p>فرض کن Postfix نصب شده اما Mail ارسال نمی‌شود.</p>
+<p>نباید فقط حدس بزنیم.</p>
+
+<h3>مرحله اول</h3>
+<p>وضعیت Service:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">systemctl status postfix</div></div>
+
+<h3>مرحله دوم</h3>
+<p>Log مربوط به Service:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">journalctl -u postfix</div></div>
+
+<h3>مرحله سوم</h3>
+<p>اگر سیستم از Mail Log فایل‌محور استفاده کند:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo tail -n 50 /var/log/maillog</div></div>
+
+<h3>مرحله چهارم</h3>
+<p>فیلتر کردن Error:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo grep -i error /var/log/maillog</div></div>
+<p>مدل کامل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Problem
+  │
+  ↓
+systemctl status
+  │
+  ↓
+journalctl -u postfix
+  │
+  ↓
+/var/log/maillog
+  │
+  ↓
+grep / tail
+  │
+  ↓
+Root Cause</div></div>
+<p>این دقیقاً همان رویکردی است که یک Linux Administrator باید داشته باشد.</p>
+
+<h2><code>logger</code> و Troubleshooting</h2>
+<p>فرض کن می‌خواهی مطمئن شوی Logging سیستم درست کار می‌کند.</p>
+<p>یک پیام تست ایجاد کن:</p>
+<div class="code-container"><span class="code-label">تست</span><div class="code-block">logger "LPIC logging test"</div></div>
+<p>سپس:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">journalctl -n 20</div></div>
+<p>اگر پیام را مشاهده کردی، یک تست ساده از مسیر Logging انجام داده‌ای.</p>
+
+<h2>تفاوت <code>tail -f</code> و <code>journalctl -f</code></h2>
+<p>هر دو برای مشاهده زنده مفیدند:</p>
+<div class="code-container"><span class="code-label">tail -f</span><div class="code-block">tail -f /var/log/maillog</div></div>
+<p>روی یک <strong>فایل</strong> کار می‌کند.</p>
+<p>در مقابل:</p>
+<div class="code-container"><span class="code-label">journalctl -f</span><div class="code-block">journalctl -f</div></div>
+<p>Journal را دنبال می‌کند.</p>
+<p>و:</p>
+<div class="code-container"><span class="code-label">ترکیب</span><div class="code-block">journalctl -u postfix -f</div></div>
+<p>فقط Eventهای Postfix را دنبال می‌کند.</p>
+
+<h2>سناریوی ترکیبی</h2>
+
+<h3>سناریو: Postfix اجرا نمی‌شود</h3>
+<p>فرض کن روی AlmaLinux Postfix نصب کرده‌ای:</p>
+<div class="code-container"><span class="code-label">نصب</span><div class="code-block">sudo dnf install postfix</div></div>
+<p>اما وقتی بررسی می‌کنی:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">systemctl status postfix</div></div>
+<p>سرویس مشکل دارد.</p>
+
+<h4>مرحله ۱ — وضعیت</h4>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">systemctl status postfix</div></div>
+<p>از اینجا یک دید اولیه می‌گیری.</p>
+
+<h4>مرحله ۲ — Journal</h4>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo journalctl -u postfix -n 50</div></div>
+<p>آخرین ۵۰ Event مربوط به Postfix را بررسی می‌کنی.</p>
+
+<h4>مرحله ۳ — Mail Log</h4>
+<p>اگر Mail Log فایل‌محور فعال باشد:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo tail -n 50 /var/log/maillog</div></div>
+
+<h4>مرحله ۴ — جستجوی Error</h4>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo grep -i error /var/log/maillog</div></div>
+<p>یا:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo journalctl -u postfix | grep -i error</div></div>
+
+<h4>مرحله ۵ — اصلاح و Verify</h4>
+<p>بعد از اصلاح Configuration:</p>
+<div class="code-container"><span class="code-label">راه‌اندازی مجدد</span><div class="code-block">sudo systemctl restart postfix</div></div>
+<p>سپس:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">systemctl is-active postfix</div></div>
+<p>و دوباره Log را بررسی می‌کنیم:</p>
+<div class="code-container"><span class="code-label">بررسی</span><div class="code-block">sudo journalctl -u postfix -n 30</div></div>
+
+<h2>چرا <code>status</code> به‌تنهایی کافی نیست؟</h2>
+<p>یک Administrator خوب این اشتباه را نمی‌کند:</p>
+<div class="code-container"><span class="code-label">روش غلط</span><div class="code-block no-prompt">Service failed
+   ↓
+restart
+   ↓
+failed
+   ↓
+restart
+   ↓
+failed</div></div>
+<p>این فقط تکرار مشکل است.</p>
+<p>رویکرد درست:</p>
+<div class="code-container"><span class="code-label">روش درست</span><div class="code-block no-prompt">Status
+  ↓
+Logs
+  ↓
+Error
+  ↓
+Cause
+  ↓
+Fix
+  ↓
+Verify</div></div>
+<p>این الگو را در کل Linux Administration به خاطر بسپار.</p>
+
+<h2>نکته مهم درباره Distributionها ⭐⭐⭐</h2>
+<p>Logging در همه Linuxها دقیقاً یکسان نیست.</p>
+<p>مثلاً ممکن است در AlmaLinux با:</p>
+<div class="code-container"><span class="code-label">AlmaLinux</span><div class="code-block no-prompt">/var/log/maillog
+/var/log/secure
+/var/log/messages</div></div>
+<p>زیاد مواجه شوی.</p>
+<p>در Debian ممکن است:</p>
+<div class="code-container"><span class="code-label">Debian</span><div class="code-block no-prompt">/var/log/auth.log</div></div>
+<p>را ببینی.</p>
+<p>از طرف دیگر systemd Journal می‌تواند از طریق:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">journalctl</div></div>
+<p>در دسترس باشد.</p>
+<p>بنابراین:</p>
+<blockquote><strong>مفهوم Logging ثابت است، اما محل و روش ذخیره‌سازی می‌تواند بسته به Distribution و Configuration متفاوت باشد.</strong></blockquote>
+
+<h2>نکات مهم جلسه</h2>
+<ol>
+    <li>Mail System معمولاً از نقش‌های <strong>MUA، MTA و MDA</strong> تشکیل می‌شود.</li>
+    <li><strong>MTA</strong> مسئول انتقال Mail است.</li>
+    <li><strong>SMTP</strong> پروتکل مهم انتقال Mail است.</li>
+    <li>Postfix یک MTA رایج در Linux است.</li>
+    <li><code>mailq</code> برای مشاهده Mail Queue در Postfix کاربرد دارد.</li>
+    <li>Log تاریخچه رویدادهای مهم سیستم است و برای Troubleshooting حیاتی است.</li>
+    <li><code>/var/log</code> محل مهم فایل‌های Log است.</li>
+    <li><code>journalctl</code> ابزار اصلی مشاهده systemd Journal است.</li>
+    <li><code>journalctl -u SERVICE</code> Log یک Service را نمایش می‌دهد.</li>
+    <li><code>journalctl -f</code> و <code>tail -f</code> برای مشاهده زنده Log کاربرد دارند.</li>
+    <li><code>grep</code> برای فیلتر کردن Log بسیار مفید است.</li>
+    <li>Syslog و <code>rsyslog</code> را با <code>systemd-journald</code> یکی ندان.</li>
+    <li>در Troubleshooting:</li>
+</ol>
+<div class="code-container"><span class="code-label">الگو</span><div class="code-block no-prompt">status → logs → cause → fix → verify</div></div>
+
+<h2>جمع‌بندی مفهومی — به سبک فاینمن</h2>
+<p>Mail Server را یک اداره پست تصور کن:</p>
+<div class="code-container"><span class="code-label">تشبیه</span><div class="code-block no-prompt">MUA
+↓
+مشتری Mail را آماده می‌کند
+
+MTA
+↓
+Mail را بین مراکز انتقال می‌دهد
+
+MDA
+↓
+Mail را داخل Mailbox مقصد تحویل می‌دهد</div></div>
+<p>اما حالا یک سؤال مهم‌تر:</p>
+<blockquote>اگر این اداره پست درست کار نکند، از کجا بفهمیم مشکل کجاست؟</blockquote>
+<p>از <strong>Log</strong>.</p>
+<p>Linux اتفاقات مهم را ثبت می‌کند:</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">Event
+  ↓
+Logging
+  ↓
+Journal / Log File
+  ↓
+Administrator
+  ↓
+Troubleshooting</div></div>
+<p>به همین دلیل <code>journalctl</code>، <code>/var/log</code>، <code>tail</code> و <code>grep</code> فقط چند دستور پراکنده نیستند؛ ابزارهای مختلف برای پاسخ به یک سؤال مشترک‌اند:</p>
+<blockquote><strong>«چه اتفاقی افتاده و چرا؟»</strong></blockquote>
+
+<h2>Cheat Sheet</h2>
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">sudo apt install postfix              # Debian/Ubuntu
+sudo dnf install postfix              # Alma/RHEL
+systemctl status postfix              # وضعیت سرویس
+mailq                                 # Mail Queue
+ls /var/log/                          # فایل‌های Log
+tail -f /var/log/maillog              # دنبال کردن Mail Log
+journalctl                            # مشاهده Journal
+journalctl -u postfix                 # Log یک Service
+journalctl -u postfix -f              # دنبال کردن زنده
+logger "test message"                 # ایجاد Log تست</div></div>
+
+<h2>تست پایانی — ۷ سؤال LPIC-1</h2>
+
+<div class="quiz-card"><p>❓ سؤال ۱</p>
+<p>کدام Component وظیفه اصلی انتقال Mail بین Mail Serverها را بر عهده دارد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) MUA</button>
+    <button onclick="selectOption(this)">B) MTA</button>
+    <button onclick="selectOption(this)">C) MDA</button>
+    <button onclick="selectOption(this)">D) Shell</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B ✅</strong><br>MTA یا Mail Transfer Agent مسئول انتقال Mail است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۲</p>
+<p>کدام پروتکل برای انتقال Mail استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) SSH</button>
+    <button onclick="selectOption(this)">B) DNS</button>
+    <button onclick="selectOption(this)">C) SMTP</button>
+    <button onclick="selectOption(this)">D) NTP</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C ✅</strong><br>SMTP پروتکل مهم انتقال Mail است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۳</p>
+<p>کدام دستور برای مشاهده Queue مربوط به Postfix مناسب است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>mailq</code></button>
+    <button onclick="selectOption(this)">B) <code>mail-log</code></button>
+    <button onclick="selectOption(this)">C) <code>postfix-log</code></button>
+    <button onclick="selectOption(this)">D) <code>queuectl</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: A ✅</strong><br><code>mailq</code> Queue مربوط به Mail را نمایش می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۴</p>
+<p>کدام دستور Log مربوط به Unit به نام <code>postfix</code> را در systemd Journal نمایش می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>journalctl -u postfix</code></button>
+    <button onclick="selectOption(this)">B) <code>journalctl -p postfix</code></button>
+    <button onclick="selectOption(this)">C) <code>tail -u postfix</code></button>
+    <button onclick="selectOption(this)">D) <code>systemctl log postfix</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: A ✅</strong><br>گزینه <code>-u</code> برای محدود کردن Journal به یک Unit استفاده می‌شود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۵ — سناریویی</p>
+<p>Postfix اجرا می‌شود اما ارسال Mail با خطا مواجه شده است. Administrator می‌خواهد Eventهای مربوط به Postfix را به‌صورت زنده مشاهده کند. کدام دستور مناسب‌تر است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>journalctl -u postfix -f</code></button>
+    <button onclick="selectOption(this)">B) <code>passwd postfix</code></button>
+    <button onclick="selectOption(this)">C) <code>useradd postfix</code></button>
+    <button onclick="selectOption(this)">D) <code>df postfix</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: A ✅</strong><br><code>-u postfix</code> لاگ را به سرویس محدود می‌کند و <code>-f</code> آن را به‌صورت زنده دنبال می‌کند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۶ — Troubleshooting</p>
+<p>روی AlmaLinux دستور زیر نشان می‌دهد Postfix Failed شده است:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">systemctl status postfix</div></div>
+<p>بهترین قدم بعدی برای پیدا کردن علت چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) چند بار <code>systemctl restart postfix</code> اجرا کنیم.</button>
+    <button onclick="selectOption(this)">B) UID کاربر root را تغییر دهیم.</button>
+    <button onclick="selectOption(this)">C) Logهای Postfix را با <code>journalctl -u postfix</code> بررسی کنیم.</button>
+    <button onclick="selectOption(this)">D) <code>/etc/passwd</code> را حذف کنیم.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C ✅</strong><br><code>status</code> وضعیت کلی را نشان می‌دهد؛ برای فهمیدن علت Failure باید Log را بررسی کنیم.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۷ — Troubleshooting</p>
+<p>Administrator می‌خواهد آخرین خطوط یک Mail Log فایل‌محور را ببیند و سپس آن را به‌صورت زنده دنبال کند. کدام گزینه درست است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) <code>tail -n 50 /var/log/maillog</code><br><code>tail -f /var/log/maillog</code></button>
+    <button onclick="selectOption(this)">B) <code>journalctl -m /var/log/maillog</code></button>
+    <button onclick="selectOption(this)">C) <code>passwd -f /var/log/maillog</code></button>
+    <button onclick="selectOption(this)">D) <code>cat -r /var/log/maillog</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: A ✅</strong><br><code>tail -n 50</code> آخرین ۵۰ خط را نشان می‌دهد و <code>tail -f</code> فایل را به‌صورت زنده دنبال می‌کند.</div>
+</div>
+
+<div class="summary-box">
+    <h3>🎯 Recall نهایی</h3>
+    <div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">MUA → User / Mail Client
+MTA → Transfer Mail
+MDA → Deliver to Mailbox
+SMTP → Mail Transfer
+
+/var/log → Log files
+journalctl → systemd Journal
+journalctl -u SERVICE → Service logs
+journalctl -f → Follow Journal
+tail -f FILE → Follow log file
+grep → Search/filter logs
+mailq → Postfix Mail Queue</div></div>
+    <p><strong>الگوی طلایی Troubleshooting:</strong></p>
+    <div class="code-container"><span class="code-label">الگو</span><div class="code-block no-prompt">Service Problem
+      ↓
+systemctl status
+      ↓
+journalctl / /var/log
+      ↓
+grep / tail
+      ↓
+Find Cause
+      ↓
+Fix
+      ↓
+Verify</div></div>
+    <p><strong>جلسه بعد:</strong> Time Management؛ یعنی وقتی Logها زمان اشتباه ثبت می‌شوند، چگونه Timezone و Synchronization را مدیریت کنیم.</p>
+</div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/users-logs-time/privilege-management-sudo/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/users-logs-time/time-management-time-server/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

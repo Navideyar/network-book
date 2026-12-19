@@ -1,0 +1,466 @@
+[
+  {
+    "id": "intro",
+    "title": "مقدمه",
+    "en": "Intro",
+    "badge": "م",
+    "sections": [
+      {
+        "id": "intro-1",
+        "title": "Linux و ساختار سیستم‌عامل",
+        "slug": "linux"
+      },
+      {
+        "id": "intro-2",
+        "title": "ساخت Lab و نصب AlmaLinux + Debian",
+        "slug": "lab-almalinux-debian"
+      },
+      {
+        "id": "intro-3",
+        "title": "Repository، Mirror، شبکه VM و SSH",
+        "slug": "repository-mirror-vm-ssh"
+      }
+    ],
+    "slug": "introduction"
+  },
+  {
+    "id": "ch1",
+    "title": "کار با خط فرمان",
+    "en": "Command Line",
+    "badge": "۱",
+    "sections": [
+      {
+        "id": "ch1-1",
+        "title": "Terminal, Shell, Command",
+        "slug": "terminal-shell-command"
+      },
+      {
+        "id": "ch1-2",
+        "title": "Addressing in Linux + cd + ls",
+        "slug": "addressing-in-linux-cd-ls"
+      },
+      {
+        "id": "ch1-3",
+        "title": "Show File + Make File",
+        "slug": "show-file-make-file"
+      },
+      {
+        "id": "ch1-4",
+        "title": "Variable + History",
+        "slug": "variable-history"
+      },
+      {
+        "id": "ch1-5",
+        "title": "man + آشنایی با ویرایش فایل",
+        "slug": "man"
+      },
+      {
+        "id": "ch1-6",
+        "title": "vi",
+        "slug": "vi"
+      },
+      {
+        "id": "ch1-7",
+        "title": "nano + مقایسه با vi",
+        "slug": "nano-vi"
+      },
+      {
+        "id": "ch1-8",
+        "title": "File Process + File Sum",
+        "slug": "file-process-file-sum"
+      },
+      {
+        "id": "ch1-9",
+        "title": "grep",
+        "slug": "grep"
+      },
+      {
+        "id": "ch1-10",
+        "title": "Redirect",
+        "slug": "redirect"
+      },
+      {
+        "id": "ch1-11",
+        "title": "Pipe + tr",
+        "slug": "pipe-tr"
+      },
+      {
+        "id": "ch1-12",
+        "title": "sed",
+        "slug": "sed"
+      },
+      {
+        "id": "ch1-13",
+        "title": "xargs",
+        "slug": "xargs"
+      },
+      {
+        "id": "ch1-14",
+        "title": "مرور و جمع‌بندی فصل ۱",
+        "slug": "ch1-14"
+      }
+    ],
+    "slug": "command-line"
+  },
+  {
+    "id": "ch2",
+    "title": "مدیریت نرم‌افزار و فرآیندها",
+    "en": "Software & Processes",
+    "badge": "۲",
+    "sections": [
+      {
+        "id": "ch2-1",
+        "title": "Basic Installations",
+        "slug": "basic-installations"
+      },
+      {
+        "id": "ch2-2",
+        "title": "Install Tmux From Source + RPM and DEB",
+        "slug": "install-tmux-from-source-rpm-and-deb"
+      },
+      {
+        "id": "ch2-3",
+        "title": "Install in Debian + Install in RedHat",
+        "slug": "install-in-debian-install-in-redhat"
+      },
+      {
+        "id": "ch2-4",
+        "title": "Snap and AppImage + Install Zabbix",
+        "slug": "snap-and-appimage-install-zabbix"
+      },
+      {
+        "id": "ch2-5",
+        "title": "ldd + top and ps",
+        "slug": "ldd-top-and-ps"
+      },
+      {
+        "id": "ch2-6",
+        "title": "tmux",
+        "slug": "tmux"
+      },
+      {
+        "id": "ch2-7",
+        "title": "kill + تکمیلی مدیریت Process",
+        "slug": "kill-process"
+      },
+      {
+        "id": "ch2-8",
+        "title": "مرور و جمع‌بندی مدیریت نرم‌افزار و Processها",
+        "slug": "process"
+      }
+    ],
+    "slug": "software-processes"
+  },
+  {
+    "id": "ch3",
+    "title": "سخت‌افزار، دیسک و سیستم فایل",
+    "en": "Hardware, Disk & Filesystem",
+    "badge": "۳",
+    "sections": [
+      {
+        "id": "ch3-intro",
+        "title": "Intro — Hardware & Storage Concepts",
+        "slug": "intro-hardware-storage-concepts"
+      },
+      {
+        "id": "ch3-lshw",
+        "title": "lshw — شناسایی سخت‌افزار",
+        "slug": "lshw"
+      },
+      {
+        "id": "ch3-kernel-modules",
+        "title": "Linux Kernel & Kernel Modules",
+        "slug": "linux-kernel-kernel-modules"
+      },
+      {
+        "id": "ch3-disk-concepts",
+        "title": "Disk Concepts — دیسک، Partition، Filesystem، Mount",
+        "slug": "disk-concepts-partition-filesystem-mount"
+      },
+      {
+        "id": "ch3-fdisk",
+        "title": "fdisk — پارتیشن‌بندی دیسک",
+        "slug": "fdisk"
+      },
+      {
+        "id": "ch3-lvm-concepts",
+        "title": "LVM — مفاهیم و ساختار",
+        "slug": "lvm"
+      },
+      {
+        "id": "ch3-lvm-practice",
+        "title": "LVM — پیاده‌سازی عملی و مدیریت",
+        "slug": "ch3-lvm-practice"
+      },
+      {
+        "id": "ch3-raid-concepts",
+        "title": "RAID — مفاهیم و Levelها",
+        "slug": "raid-level"
+      },
+      {
+        "id": "ch3-raid-practice",
+        "title": "RAID — پیاده‌سازی و مدیریت",
+        "slug": "raid"
+      },
+      {
+        "id": "ch3-df-du",
+        "title": "df و du — مدیریت و بررسی فضای دیسک",
+        "slug": "df-du"
+      }
+    ],
+    "slug": "hardware-storage"
+  },
+  {
+    "id": "ch4",
+    "title": "فایل‌ها، مجوزها و آرشیو",
+    "en": "Files, Permissions & Archives",
+    "badge": "۴",
+    "sections": [
+      {
+        "id": "ch4-1",
+        "title": "Intro + File & Directory Management",
+        "slug": "intro-file-directory-management"
+      },
+      {
+        "id": "ch4-2",
+        "title": "Compression & Archive",
+        "slug": "compression-archive"
+      },
+      {
+        "id": "ch4-3",
+        "title": "Backup & dd",
+        "slug": "backup-dd"
+      },
+      {
+        "id": "ch4-4",
+        "title": "Hard Link & Symbolic Link",
+        "slug": "hard-link-symbolic-link"
+      },
+      {
+        "id": "ch4-5",
+        "title": "File Permissions & Ownership",
+        "slug": "file-permissions-ownership"
+      },
+      {
+        "id": "ch4-6",
+        "title": "ACL — Access Control Lists",
+        "slug": "acl-access-control-lists"
+      },
+      {
+        "id": "ch4-7",
+        "title": "File Search",
+        "slug": "file-search"
+      }
+    ],
+    "slug": "files-permissions"
+  },
+  {
+    "id": "ch5",
+    "title": "بوت، سیستم‌عامل و مجازی‌سازی",
+    "en": "Boot, OS & Virtualization",
+    "badge": "۵",
+    "sections": [
+      {
+        "id": "ch5-1",
+        "title": "Intro + Boot Linux",
+        "slug": "intro-boot-linux"
+      },
+      {
+        "id": "ch5-2",
+        "title": "Boot Loader",
+        "slug": "boot-loader"
+      },
+      {
+        "id": "ch5-3",
+        "title": "Manual Boot Linux",
+        "slug": "manual-boot-linux"
+      },
+      {
+        "id": "ch5-4",
+        "title": "Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10",
+        "slug": "single-user-mode-almalinux-9-reset-root-password-almalinux-10"
+      },
+      {
+        "id": "ch5-5",
+        "title": "Systemd + Send Message",
+        "slug": "systemd-send-message"
+      },
+      {
+        "id": "ch5-6",
+        "title": "Virtualisation",
+        "slug": "virtualisation"
+      },
+      {
+        "id": "ch5-7",
+        "title": "Docker + KVM",
+        "slug": "docker-kvm"
+      },
+      {
+        "id": "ch5-8",
+        "title": "Proxmox",
+        "slug": "proxmox"
+      }
+    ],
+    "slug": "boot-virtualization"
+  },
+  {
+    "id": "ch6",
+    "title": "محیط گرافیکی و دسترسی از راه دور",
+    "en": "GUI & Remote Access",
+    "badge": "۶",
+    "sections": [
+      {
+        "id": "ch6-1",
+        "title": "Intro + GUI Concepts + Install GUI",
+        "slug": "intro-gui-concepts-install-gui"
+      },
+      {
+        "id": "ch6-2",
+        "title": "GUI + Accessibility",
+        "slug": "gui-accessibility"
+      },
+      {
+        "id": "ch6-3",
+        "title": "Remote Desktop + Local Access",
+        "slug": "remote-desktop-local-access"
+      },
+      {
+        "id": "ch6-4",
+        "title": "Time Management + Printer Management",
+        "slug": "time-management-printer-management"
+      },
+      {
+        "id": "ch6-5",
+        "title": "مرور و جمع‌بندی فصل ۶",
+        "slug": "ch6-5"
+      }
+    ],
+    "slug": "desktop-remote-access"
+  },
+  {
+    "id": "ch7",
+    "title": "مدیریت کاربران، لاگ و سرور زمان",
+    "en": "Users, Logs & Time",
+    "badge": "۷",
+    "sections": [
+      {
+        "id": "ch7-1",
+        "title": "Linux Users & User Management — کاربران و ایجاد User",
+        "slug": "linux-users-user-management-user"
+      },
+      {
+        "id": "ch7-2",
+        "title": "Privilege Management — مدیریت دسترسی با sudo",
+        "slug": "privilege-management-sudo"
+      },
+      {
+        "id": "ch7-3",
+        "title": "Mail & Log Management — Mail Server و مدیریت Logها",
+        "slug": "mail-log-management-mail-server-log"
+      },
+      {
+        "id": "ch7-4",
+        "title": "Time Management — مدیریت زمان و Time Server",
+        "slug": "time-management-time-server"
+      }
+    ],
+    "slug": "users-logs-time"
+  },
+  {
+    "id": "ch8",
+    "title": "شبکه در لینوکس",
+    "en": "Networking in Linux",
+    "badge": "۸",
+    "sections": [
+      {
+        "id": "ch8-1",
+        "title": "Network Fundamentals — مفاهیم پایه شبکه",
+        "slug": "network-fundamentals"
+      },
+      {
+        "id": "ch8-2",
+        "title": "Network Configuration — پیکربندی شبکه",
+        "slug": "network-configuration"
+      },
+      {
+        "id": "ch8-3",
+        "title": "Network Tools & DNS — ابزارهای شبکه و DNS",
+        "slug": "network-tools-dns-dns"
+      }
+    ],
+    "slug": "linux-networking"
+  },
+  {
+    "id": "ch9",
+    "title": "اسکریپت‌نویسی (Shell Scripting)",
+    "en": "Shell Scripting",
+    "badge": "۹",
+    "sections": [
+      {
+        "id": "ch9-1",
+        "title": "Shell Fundamentals — Shellها و مبانی Shell Scripting",
+        "slug": "shell-fundamentals-shell-shell-scripting"
+      },
+      {
+        "id": "ch9-2",
+        "title": "Variables & I/O — متغیرها، echo و read",
+        "slug": "variables-i-o-echo-read"
+      },
+      {
+        "id": "ch9-3",
+        "title": "Operators & Exit Status — عملگرها و Exit Status",
+        "slug": "operators-exit-status-exit-status"
+      },
+      {
+        "id": "ch9-4",
+        "title": "Conditions — test و ساختار if",
+        "slug": "conditions-test-if"
+      },
+      {
+        "id": "ch9-5",
+        "title": "Loops & User Interaction — حلقه for و select",
+        "slug": "loops-user-interaction-for-select"
+      },
+      {
+        "id": "ch9-6",
+        "title": "Shell Utilities & Process Execution — bc و nohup",
+        "slug": "shell-utilities-process-execution-bc-nohup"
+      },
+      {
+        "id": "ch9-7",
+        "title": "Job Scheduling & Login History — at، cron و last",
+        "slug": "job-scheduling-login-history-at-cron-last"
+      }
+    ],
+    "slug": "shell-scripting"
+  },
+  {
+    "id": "ch10",
+    "title": "امنیت و ارتباطات امن",
+    "en": "Security & Secure Communications",
+    "badge": "۱۰",
+    "sections": [
+      {
+        "id": "ch10-1",
+        "title": "Security Fundamentals — مبانی امنیت و Variables",
+        "slug": "security-fundamentals-variables"
+      },
+      {
+        "id": "ch10-2",
+        "title": "Privilege & Host Scanning — su، sudo و Host Scanning",
+        "slug": "privilege-host-scanning-su-sudo-host-scanning"
+      },
+      {
+        "id": "ch10-3",
+        "title": "SSH Security — امن‌سازی SSH",
+        "slug": "ssh-security-ssh"
+      },
+      {
+        "id": "ch10-4",
+        "title": "GPG — رمزنگاری و مدیریت کلیدها",
+        "slug": "gpg"
+      }
+    ],
+    "slug": "security"
+  }
+]

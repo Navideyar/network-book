@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Remote Desktop + Local Access | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Remote Desktop + Local Access» از فصل «محیط گرافیکی و دسترسی از راه دور» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/">
+    <meta property="og:title" content="Remote Desktop + Local Access | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Remote Desktop + Local Access» از فصل «محیط گرافیکی و دسترسی از راه دور» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/#page","url":"https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/","name":"Remote Desktop + Local Access | لینوکس LPIC-1 نویدیار","description":"درس «Remote Desktop + Local Access» از فصل «محیط گرافیکی و دسترسی از راه دور» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/desktop-remote-access/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"محیط گرافیکی و دسترسی از راه دور","item":"https://navidyar.ir/lpic1/desktop-remote-access/"},{"@type":"ListItem","position":4,"name":"Remote Desktop + Local Access","item":"https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/#lesson","name":"Remote Desktop + Local Access","url":"https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/","description":"درس «Remote Desktop + Local Access» از فصل «محیط گرافیکی و دسترسی از راه دور» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch6-3"><div class="section active" id="ch6-3">
+<div class="section-header">
+    <div class="section-badge">۶</div>
+    <div>
+        <h1>Remote Desktop + Local Access</h1>
+        <div class="meta">محیط گرافیکی و دسترسی از راه دور · بخش ۳ از ۵</div>
+    </div>
+</div>
+
+<h2>اهداف یادگیری</h2>
+<p>در پایان این جلسه باید بتوانی:</p>
+<ol>
+    <li>تفاوت Local Access و Remote Access را توضیح بدهی.</li>
+    <li>مفهوم Virtual Terminal و TTY را در سطح پایه بشناسی.</li>
+    <li>کاربرد SSH را بدانی.</li>
+    <li>مفهوم X11 Forwarding را درک کنی.</li>
+    <li>تفاوت X11 Forwarding و Remote Desktop را بدانی.</li>
+    <li>VNC را به‌عنوان یک فناوری Remote Desktop بشناسی.</li>
+    <li>بر اساس نیاز، روش مناسب دسترسی را انتخاب کنی.</li>
+</ol>
+
+<h2>معرفی جلسه</h2>
+<p>در جلسه‌های قبل با محیط گرافیکی Linux و قابلیت‌های Accessibility آشنا شدیم. حالا یک سؤال مهم مطرح می‌شود:</p>
+<blockquote>اگر سیستم Linux جلوی ما نباشد، چگونه به آن دسترسی پیدا کنیم؟</blockquote>
+<p>برای پاسخ به این سؤال ابتدا باید دو مفهوم اصلی را بشناسیم:</p>
+<div class="code-container"><span class="code-label">Access</span><div class="code-block no-prompt">Access
+│
+├── Local Access
+│
+└── Remote Access</div></div>
+<p>سپس بررسی می‌کنیم که برای هر نوع نیاز، چه روشی مناسب است.</p>
+
+<h2>Local Access و Remote Access</h2>
+<p>برای دسترسی به یک سیستم Linux دو حالت کلی داریم:</p>
+<div class="code-container"><span class="code-label">دسترسی</span><div class="code-block no-prompt">Access
+│
+├── Local Access
+│
+└── Remote Access</div></div>
+
+<h3>Local Access</h3>
+<p>یعنی کاربر مستقیماً با همان سیستم Linux کار می‌کند. مثلاً:</p>
+<div class="code-container"><span class="code-label">Local</span><div class="code-block no-prompt">Keyboard + Monitor
+        ↓
+    Linux System</div></div>
+<p>یا در یک ماشین مجازی:</p>
+<div class="code-container"><span class="code-label">VM</span><div class="code-block no-prompt">Linux VM
+    ↓
+VM Console
+    ↓
+Login</div></div>
+<p>در Local Access، برای دسترسی به خود سیستم نیازی به Network نداریم.</p>
+
+<h3>Remote Access</h3>
+<p>یعنی کاربر از طریق Network به سیستم دیگری متصل می‌شود.</p>
+<div class="code-container"><span class="code-label">Remote</span><div class="code-block no-prompt">Administrator PC
+       │
+       │ Network
+       ↓
+ Linux Server</div></div>
+<p>این روش در مدیریت Linux بسیار مهم است، زیرا Administrator معمولاً لازم نیست کنار Server حضور فیزیکی داشته باشد.</p>
+
+<h2>Local Access در Linux</h2>
+<p>وقتی مستقیماً کنار سیستم هستیم، می‌توانیم از دو محیط استفاده کنیم:</p>
+<div class="code-container"><span class="code-label">Local Access</span><div class="code-block no-prompt">Local Access
+│
+├── Text Console
+│
+└── GUI</div></div>
+
+<h2>Virtual Terminal و TTY ⭐⭐⭐</h2>
+<p>Linux می‌تواند چند محیط متنی یا Console داشته باشد. به این محیط‌های متنی معمولاً <strong>Virtual Terminal</strong> گفته می‌شود. ممکن است با ترکیب‌هایی مانند:</p>
+<div class="code-container"><span class="code-label">ترکیب</span><div class="code-block no-prompt">Ctrl + Alt + F1
+Ctrl + Alt + F2</div></div>
+<p>بین Virtual Terminalها جابه‌جا شویم.</p>
+<p>نکته مهم:</p>
+<blockquote>شماره و رفتار دقیق Function Keyها ممکن است بسته به Distribution و Desktop متفاوت باشد.</blockquote>
+
+<h3>TTY چیست؟</h3>
+<p>در Linux اصطلاح <strong>TTY</strong> را زیاد می‌بینیم. در سطح پایه:</p>
+<blockquote>TTY یک Terminal یا Console متنی برای تعامل با سیستم است.</blockquote>
+<p>برای دیدن Terminal فعلی:</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">tty</div></div>
+<p>ممکن است خروجی مانند زیر باشد:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">/dev/tty2</div></div>
+<p>یعنی Shell فعلی به یک Terminal مشخص متصل است.</p>
+
+<h2>Local GUI Access</h2>
+<p>اگر محیط گرافیکی نصب و فعال باشد، Local Access می‌تواند به این شکل باشد:</p>
+<div class="code-container"><span class="code-label">GUI</span><div class="code-block no-prompt">Monitor
+   ↓
+Display Manager
+   ↓
+Login
+   ↓
+Desktop Environment
+   ↓
+Applications</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">Monitor
+   ↓
+GDM
+   ↓
+GNOME
+   ↓
+Terminal</div></div>
+<p>این همان ساختاری است که در جلسه اول با آن آشنا شدیم.</p>
+
+<h2>Remote Access چیست؟</h2>
+<p>حالا فرض کن Server در یک مکان دیگر قرار دارد:</p>
+<div class="code-container"><span class="code-label">Remote</span><div class="code-block no-prompt">Your PC
+   │
+   │ Network
+   ↓
+Linux Server</div></div>
+<p>ما از طریق Network به Server متصل می‌شویم. روش‌های اصلی Remote Access را می‌توان این‌گونه دسته‌بندی کرد:</p>
+<div class="code-container"><span class="code-label">روش‌ها</span><div class="code-block no-prompt">Remote Access
+│
+├── Command Line
+│     └── SSH
+│
+├── GUI Application
+│     └── SSH + X11 Forwarding
+│
+└── Full Desktop
+      └── Remote Desktop / VNC</div></div>
+<p>این مهم‌ترین نقشه ذهنی جلسه است.</p>
+
+<h2>SSH — مهم‌ترین روش Remote Access ⭐⭐⭐</h2>
+<p>SSH مخفف <strong>Secure Shell</strong> است. SSH مهم‌ترین روش برای دسترسی متنی و مدیریت Linux از راه دور است. با SSH می‌توانیم:</p>
+<ul>
+    <li>Login کنیم.</li>
+    <li>Command اجرا کنیم.</li>
+    <li>سیستم را مدیریت کنیم.</li>
+    <li>فایل منتقل کنیم.</li>
+</ul>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Client
+   │
+   │ SSH
+   ↓
+Server
+   ↓
+Shell</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ssh user@192.168.1.100</div></div>
+<p>یعنی: با کاربر <code>user</code> به سیستم دارای IP <code>192.168.1.100</code> متصل شو.</p>
+
+<h2>چرا SSH مهم است؟</h2>
+<p>SSH ارتباط Remote را به‌صورت امن برقرار می‌کند. به همین دلیل برای مدیریت Linux Server بسیار رایج است. مثلاً اگر فقط می‌خواهیم:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">systemctl status sshd</div></div>
+<p>یا:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">df -h</div></div>
+<p>را اجرا کنیم، نیازی به Remote Desktop نداریم.</p>
+<div class="code-container"><span class="code-label">Need</span><div class="code-block no-prompt">Need:
+Run Commands
+     ↓
+    SSH</div></div>
+
+<h2>SSH فقط برای Command Line نیست</h2>
+<p>یک نکته مهم:</p>
+<blockquote>SSH فقط برای اجرای Command نیست.</blockquote>
+<p>در بعضی شرایط می‌توان از SSH برای اجرای برنامه‌های گرافیکی نیز استفاده کرد. این مفهوم را با <strong>X11 Forwarding</strong> می‌شناسیم.</p>
+
+<h2>X11 Forwarding ⭐⭐⭐</h2>
+<p>فرض کن یک برنامه گرافیکی روی Linux Server وجود دارد. می‌خواهیم:</p>
+<ul>
+    <li>برنامه روی Server اجرا شود.</li>
+    <li>Window برنامه روی سیستم Client نمایش داده شود.</li>
+</ul>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Linux Server
+    │
+    │ GUI Application
+    ↓
+X11 Forwarding
+    │
+    │ SSH
+    ↓
+Client
+    ↓
+Window</div></div>
+<p>برای اتصال می‌توان از:</p>
+<div class="code-container"><span class="code-label">اتصال</span><div class="code-block">ssh -X user@server</div></div>
+<p>استفاده کرد. بعد از اتصال، در صورت وجود زیرساخت لازم، می‌توان یک برنامه X11 مانند:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">xclock</div></div>
+<p>را اجرا کرد.</p>
+
+<h2>تفاوت مهم X11 Forwarding و Remote Desktop ⭐⭐⭐</h2>
+<p>این دو مفهوم را با هم اشتباه نگیر.</p>
+<div class="code-container"><span class="code-label">X11 Forwarding</span><div class="code-block no-prompt">SSH + X11 Forwarding
+        ↓
+اجرای یک GUI Application</div></div>
+<p>اما:</p>
+<div class="code-container"><span class="code-label">Remote Desktop</span><div class="code-block no-prompt">Remote Desktop
+        ↓
+دسترسی به Desktop Session</div></div>
+<p>پس:</p>
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">X11 Forwarding → یک برنامه گرافیکی
+Remote Desktop → کل محیط Desktop</div></div>
+
+<h2>Remote Desktop چیست؟ ⭐⭐⭐</h2>
+<p>در Remote Desktop، کاربر می‌تواند محیط گرافیکی سیستم مقصد را از راه دور مشاهده و کنترل کند.</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Local Computer
+      │
+      │ Network
+      ↓
+Remote Linux
+      ↓
+Desktop Session</div></div>
+<p>مثلاً Administrator می‌تواند:</p>
+<ul>
+    <li>Windowها را ببیند.</li>
+    <li>File Manager را باز کند.</li>
+    <li>برنامه‌های GUI را اجرا کند.</li>
+    <li>با Desktop سیستم مقصد کار کند.</li>
+</ul>
+
+<h2>VNC ⭐⭐⭐</h2>
+<p>یکی از فناوری‌های معروف Remote Desktop <strong>VNC</strong> است. VNC مخفف <strong>Virtual Network Computing</strong> است. VNC برای مشاهده و کنترل Desktop از راه دور استفاده می‌شود.</p>
+
+<h3>VNC Client و VNC Server</h3>
+<p>در VNC دو بخش اصلی داریم:</p>
+
+<h4>VNC Server</h4>
+<p>روی سیستم مقصد قرار می‌گیرد:</p>
+<div class="code-container"><span class="code-label">Server</span><div class="code-block no-prompt">Remote Linux
+     ↓
+VNC Server</div></div>
+
+<h4>VNC Client</h4>
+<p>روی سیستم کاربر یا Administrator قرار می‌گیرد:</p>
+<div class="code-container"><span class="code-label">Client</span><div class="code-block no-prompt">Administrator PC
+      ↓
+VNC Client</div></div>
+<p>مدل کامل:</p>
+<div class="code-container"><span class="code-label">مدل کامل</span><div class="code-block no-prompt">VNC Client
+     │
+     │ Network
+     ↓
+VNC Server
+     ↓
+Remote Desktop</div></div>
+<p>پس همیشه این ارتباط را به خاطر بسپار:</p>
+<div class="code-container"><span class="code-label">Client → Server</span><div class="code-block no-prompt">Client
+   ↓ connects to
+Server</div></div>
+
+<h2>SSH و Remote Desktop چه تفاوتی دارند؟ ⭐⭐⭐</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>SSH</th><th>Remote Desktop / VNC</th></tr></thead>
+<tbody>
+<tr><td>معمولاً Command Line</td><td>محیط گرافیکی</td></tr>
+<tr><td>Shell Session</td><td>Desktop Session</td></tr>
+<tr><td>سبک‌تر</td><td>معمولاً منابع بیشتری نیاز دارد</td></tr>
+<tr><td>مناسب مدیریت Server</td><td>مناسب کنترل GUI</td></tr>
+<tr><td>مثال: <code>ssh</code></td><td>مثال: VNC</td></tr>
+</tbody>
+</table>
+</div>
+<p>مدل ساده:</p>
+<div class="code-container"><span class="code-label">Command</span><div class="code-block no-prompt">می‌خواهم Command اجرا کنم
+        ↓
+       SSH</div></div>
+<p>اما:</p>
+<div class="code-container"><span class="code-label">Desktop</span><div class="code-block no-prompt">می‌خواهم کل Desktop را کنترل کنم
+        ↓
+Remote Desktop / VNC</div></div>
+
+<h2>چه زمانی از کدام روش استفاده کنیم؟</h2>
+<p>بهترین روش این است که ابتدا نیاز خود را مشخص کنیم.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>نیاز</th><th>روش مناسب</th></tr></thead>
+<tbody>
+<tr><td>حضور مستقیم کنار سیستم</td><td>Local Access</td></tr>
+<tr><td>اجرای Command روی Server</td><td>SSH</td></tr>
+<tr><td>مدیریت Server</td><td>SSH</td></tr>
+<tr><td>اجرای یک GUI Application</td><td>SSH + X11 Forwarding</td></tr>
+<tr><td>کنترل کامل Desktop</td><td>Remote Desktop / VNC</td></tr>
+</tbody>
+</table>
+</div>
+<p>پس همیشه این سؤال را بپرس:</p>
+<blockquote>می‌خواهم دقیقاً چه چیزی را کنترل کنم؟</blockquote>
+
+<h2>سناریوی عملی</h2>
+<p>فرض کن یک Linux Server داریم:</p>
+<div class="code-container"><span class="code-label">Server</span><div class="code-block no-prompt">Server
+IP: 192.168.1.50</div></div>
+<p>و Administrator می‌خواهد از Laptop خود با آن کار کند.</p>
+
+<h4>حالت اول: اجرای Command</h4>
+<div class="code-container"><span class="code-label">SSH</span><div class="code-block">ssh admin@192.168.1.50</div></div>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Laptop
+   │
+   │ SSH
+   ↓
+Server
+   ↓
+Shell</div></div>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">systemctl status sshd</div></div>
+<p>در این حالت:</p>
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">SSH کافی است.</div></div>
+
+<h4>حالت دوم: اجرای یک برنامه گرافیکی</h4>
+<p>Administrator می‌خواهد یک برنامه GUI روی Server اجرا کند.</p>
+<div class="code-container"><span class="code-label">X11 Forwarding</span><div class="code-block">ssh -X admin@192.168.1.50</div></div>
+<p>سپس:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">xclock</div></div>
+<p>مدل:</p>
+<div class="code-container"><span class="code-label">مدل</span><div class="code-block no-prompt">Laptop
+   ↑
+GUI Window
+   │
+SSH + X11 Forwarding
+   │
+Server
+   ↓
+GUI Application</div></div>
+
+<h4>حالت سوم: کنترل کامل Desktop</h4>
+<p>Administrator می‌خواهد:</p>
+<div class="code-container"><span class="code-label">Desktop</span><div class="code-block no-prompt">Desktop
+├── Window
+├── File Manager
+├── Browser
+└── GUI Applications</div></div>
+<p>را کنترل کند. در این حالت:</p>
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">Remote Desktop
+      ↓
+     VNC</div></div>
+<p>می‌تواند مناسب باشد.</p>
+
+<h2>نکته امنیتی مهم</h2>
+<p>دسترسی از راه دور باید با توجه به Security مدیریت شود. مفاهیم مهم:</p>
+<ul>
+    <li>Authentication</li>
+    <li>Firewall</li>
+    <li>Encryption</li>
+    <li>محدود کردن دسترسی</li>
+</ul>
+<p>نکته اصلی:</p>
+<blockquote>وقتی به GUI نیاز نداریم، برای مدیریت معمول Linux Server، SSH معمولاً انتخاب مناسب‌تر و سبک‌تری است.</blockquote>
+
+<h2>اشتباهات رایج</h2>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۱</strong><br>SSH یعنی Remote Desktop.<br><strong>❌ خیر.</strong>
+<div class="code-container"><span class="code-label">نکته</span><div class="code-block no-prompt">SSH → Remote Shell</div></div>
+</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۲</strong><br><code>ssh -X</code> کل Desktop را منتقل می‌کند.<br><strong>❌ خیر.</strong>
+<div class="code-container"><span class="code-label">نکته</span><div class="code-block no-prompt">ssh -X → X11 Forwarding → اجرای GUI Application</div></div>
+<p>نه لزوماً انتقال کامل Desktop.</p>
+</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۳</strong><br>VNC همان SSH است.<br><strong>❌ خیر.</strong>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">SSH → Secure Shell
+VNC → Remote Desktop</div></div>
+</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>⚠️ اشتباه ۴</strong><br>برای مدیریت هر Linux Server باید GUI داشته باشیم.<br><strong>❌ خیر.</strong><br>بسیاری از Linux Serverها کاملاً از طریق <code>SSH → Command Line</code> مدیریت می‌شوند.</div></div>
+
+<h2>جمع‌بندی مفهومی</h2>
+<p>کل جلسه را با این مسیر به خاطر بسپار:</p>
+<div class="code-container"><span class="code-label">نقشه</span><div class="code-block no-prompt">Access
+│
+├── Local
+│     │
+│     ├── Virtual Terminal / TTY
+│     │
+│     └── Local GUI
+│
+└── Remote
+      │
+      ├── Command
+      │      ↓
+      │     SSH
+      │
+      ├── GUI Application
+      │      ↓
+      │ SSH + X11 Forwarding
+      │
+      └── Full Desktop
+             ↓
+        Remote Desktop / VNC</div></div>
+
+<h2>Cheat Sheet</h2>
+<div class="code-container"><span class="code-label">خلاصه سریع</span><div class="code-block no-prompt">Local Access → دسترسی مستقیم به سیستم
+Remote Access → دسترسی از طریق Network
+
+TTY → Terminal / Console متنی
+SSH → Remote Shell
+ssh user@host → اتصال SSH
+ssh -X user@host → X11 Forwarding
+
+X11 Forwarding → اجرای GUI Application
+Remote Desktop → دسترسی به Desktop کامل
+VNC → فناوری Remote Desktop
+VNC Server → سیستم مقصد
+VNC Client → سیستم کاربر</div></div>
+
+<h2>تست پایانی</h2>
+
+<div class="quiz-card"><p>❓ سؤال ۱</p>
+<p>Administrator می‌خواهد از راه دور روی Server دستور اجرا کند. بهترین انتخاب چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) VNC</button>
+    <button onclick="selectOption(this)">B) SSH</button>
+    <button onclick="selectOption(this)">C) GNOME</button>
+    <button onclick="selectOption(this)">D) Orca</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B — SSH</strong><br>SSH برای اجرای Command و مدیریت Server از راه دور مناسب‌ترین انتخاب است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۲</p>
+<p>دستور زیر چه کاری انجام می‌دهد؟</p>
+<div class="code-container"><span class="code-label">دستور</span><div class="code-block">ssh -X user@server</div></div>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) نصب GUI</button>
+    <button onclick="selectOption(this)">B) اتصال SSH همراه با X11 Forwarding</button>
+    <button onclick="selectOption(this)">C) انتقال کامل Desktop</button>
+    <button onclick="selectOption(this)">D) Reboot کردن Server</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B</strong><br><code>ssh -X</code> امکان X11 Forwarding را فعال می‌کند و اجازه می‌دهد برنامه‌های GUI روی Server اجرا شده و روی Client نمایش داده شوند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۳</p>
+<p>Administrator می‌خواهد کل Desktop یک Linux Server را کنترل کند. کدام گزینه مناسب‌تر است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) SSH</button>
+    <button onclick="selectOption(this)">B) <code>ls</code></button>
+    <button onclick="selectOption(this)">C) VNC / Remote Desktop</button>
+    <button onclick="selectOption(this)">D) <code>systemctl</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: C — VNC / Remote Desktop</strong><br>برای کنترل کامل Desktop از راه دور، Remote Desktop یا VNC انتخاب مناسب‌تری است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۴</p>
+<p>تفاوت X11 Forwarding و Remote Desktop چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) هیچ تفاوتی ندارند.</button>
+    <button onclick="selectOption(this)">B) X11 Forwarding برای اجرای برنامه گرافیکی و Remote Desktop برای دسترسی به Desktop کامل است.</button>
+    <button onclick="selectOption(this)">C) X11 Forwarding فقط برای Local Access است.</button>
+    <button onclick="selectOption(this)">D) Remote Desktop فقط Command اجرا می‌کند.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: B</strong><br>X11 Forwarding فقط یک برنامه GUI خاص را به Client منتقل می‌کند، در حالی که Remote Desktop کل محیط Desktop را در اختیار کاربر قرار می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ سؤال ۵</p>
+<p>VNC Server معمولاً کجا قرار دارد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">A) روی سیستم مقصد</button>
+    <button onclick="selectOption(this)">B) فقط روی Client</button>
+    <button onclick="selectOption(this)">C) روی Keyboard</button>
+    <button onclick="selectOption(this)">D) داخل Shell</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: A — روی سیستم مقصد</strong><br>VNC Server روی سیستمی که قرار است از راه دور کنترل شود (مقصد) اجرا می‌شود و VNC Client روی سیستم کاربر قرار می‌گیرد.</div>
+</div>
+
+<div class="box important"><i class="fas fa-flag-checkered"></i><div><strong>🎯 Recall نهایی</strong><br>
+<p>فقط این سؤال را از خودت بپرس:</p>
+<blockquote><strong>«می‌خواهم چه چیزی را کنترل کنم؟»</strong></blockquote>
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">دسترسی مستقیم → Local Access
+Command → SSH
+یک GUI Application → SSH + X11 Forwarding
+کل Desktop → Remote Desktop / VNC</div></div>
+<p>اگر این چهار ارتباط را به خاطر بسپاری، مهم‌ترین مفاهیم جلسه را یاد گرفته‌ای.</p>
+<p><strong>مسیر جلسه بعد:</strong> در جلسه بعد وارد موضوع <strong>Time Management + Printer Management</strong> می‌شویم و با دو موضوع مهم مدیریت سیستم آشنا خواهیم شد: مدیریت زمان در Linux و مدیریت Printer در Linux.</p>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/desktop-remote-access/gui-accessibility/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/desktop-remote-access/time-management-printer-management/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

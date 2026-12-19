@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>nano + مقایسه با vi | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «nano + مقایسه با vi» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/command-line/nano-vi/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/command-line/nano-vi/">
+    <meta property="og:title" content="nano + مقایسه با vi | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «nano + مقایسه با vi» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/command-line/nano-vi/#page","url":"https://navidyar.ir/lpic1/command-line/nano-vi/","name":"nano + مقایسه با vi | لینوکس LPIC-1 نویدیار","description":"درس «nano + مقایسه با vi» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/command-line/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/command-line/nano-vi/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/command-line/nano-vi/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/command-line/nano-vi/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"کار با خط فرمان","item":"https://navidyar.ir/lpic1/command-line/"},{"@type":"ListItem","position":4,"name":"nano + مقایسه با vi","item":"https://navidyar.ir/lpic1/command-line/nano-vi/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/command-line/nano-vi/#lesson","name":"nano + مقایسه با vi","url":"https://navidyar.ir/lpic1/command-line/nano-vi/","description":"درس «nano + مقایسه با vi» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch1-7"><div class="section active" id="ch1-7">
+<div class="section-header">
+    <div class="section-badge">۱</div>
+    <div>
+        <h1>ویرایشگر nano و مقایسه با vi</h1>
+        <div class="meta">کار با خط فرمان · بخش ۷ از ۱۴</div>
+    </div>
+</div>
+
+<p>در جلسه قبل با ویرایشگر <strong><code>vi</code></strong> آشنا شدیم؛ ویرایشگری قدرتمند که تقریباً روی تمام سیستم‌های لینوکسی وجود دارد. اما بسیاری از کاربران تازه‌کار، کار با <code>vi</code> را در ابتدا کمی دشوار می‌دانند، زیرا دارای حالت‌های مختلف (Mode) است.</p>
+
+<p>در این جلسه با <strong>ویرایشگر <code>nano</code></strong> آشنا می‌شویم؛ ویرایشگری ساده، کاربرپسند و مناسب برای ویرایش سریع فایل‌های متنی. همچنین در پایان، <code>nano</code> را با <code>vi</code> مقایسه می‌کنیم تا بدانید در چه شرایطی از هرکدام استفاده کنید.</p>
+
+<h2>nano چیست؟</h2>
+<p><code>nano</code> یک ویرایشگر متنی مبتنی بر ترمینال (Terminal-Based Text Editor) است که برای ویرایش فایل‌های متنی در محیط خط فرمان استفاده می‌شود.</p>
+<p>مزیت اصلی <code>nano</code> نسبت به <code>vi</code> این است که <strong>حالت‌های مختلف ندارد</strong> و از همان لحظه‌ای که فایل را باز می‌کنید، می‌توانید مستقیماً شروع به تایپ کنید.</p>
+<p>برای باز کردن یک فایل:</p>
+<div class="code-container"><span class="code-label">باز کردن</span><div class="code-block">nano file.txt</div></div>
+<p>اگر فایل وجود نداشته باشد، هنگام ذخیره کردن ایجاد خواهد شد.</p>
+
+<h3>اگر nano نصب نباشد...</h3>
+<p>در بعضی از توزیع‌های مینیمال لینوکس، ممکن است <code>nano</code> به‌صورت پیش‌فرض نصب نباشد.</p>
+<p>در Debian و Ubuntu:</p>
+<div class="code-container"><span class="code-label">نصب</span><div class="code-block">sudo apt install nano</div></div>
+<p>در RHEL و CentOS:</p>
+<div class="code-container"><span class="code-label">نصب</span><div class="code-block">sudo dnf install nano</div></div>
+
+<h2>اجرای nano</h2>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">nano test.txt</div></div>
+<p>بعد از اجرای دستور، محیطی مشابه زیر مشاهده می‌کنید:</p>
+<div class="code-container"><span class="code-label">نمایش</span><div class="code-block no-prompt">+-------------------------------------------+
+|                                           |
+|   اینجا متن خود را بنویسید...              |
+|                                           |
+|                                           |
++-------------------------------------------+
+
+^G Help     ^O Write Out    ^X Exit
+^K Cut      ^U Paste        ^W Search</div></div>
+<p>قسمت پایین صفحه، مهم‌ترین میانبرهای صفحه‌کلید را نمایش می‌دهد.</p>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته مهم</strong>در <code>nano</code> برخلاف <code>vi</code>:
+<ul>
+    <li>Command Mode وجود ندارد.</li>
+    <li>Insert Mode وجود ندارد.</li>
+    <li>Ex Mode وجود ندارد.</li>
+</ul>
+از همان ابتدا می‌توانید تایپ کنید.
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">اجرای nano
+      │
+      ▼
++---------------------+
+| مستقیماً تایپ کنید |
++---------------------+</div></div>
+</div></div>
+
+<h2>ذخیره فایل</h2>
+<p>بعد از ویرایش فایل، برای ذخیره کردن:</p>
+<div class="code-container"><span class="code-label">ذخیره</span><div class="code-block no-prompt">Ctrl + O</div></div>
+<p>در پایین صفحه پیام زیر نمایش داده می‌شود:</p>
+<div class="code-container"><span class="code-label">پیام</span><div class="code-block no-prompt">File Name to Write:</div></div>
+<p>اگر نام فایل درست است:</p>
+<div class="code-container"><span class="code-label">تأیید</span><div class="code-block no-prompt">Enter</div></div>
+<p>را فشار دهید.</p>
+
+<h2>خروج از nano</h2>
+<p>برای خروج:</p>
+<div class="code-container"><span class="code-label">خروج</span><div class="code-block no-prompt">Ctrl + X</div></div>
+<p>اگر فایل ذخیره نشده باشد، پیام زیر نمایش داده می‌شود:</p>
+<div class="code-container"><span class="code-label">پیام</span><div class="code-block no-prompt">Save modified buffer?
+Y Yes
+N No</div></div>
+<p>اگر <code>Y</code> را انتخاب کنید، فایل ذخیره می‌شود. اگر <code>N</code> را انتخاب کنید، تغییرات از بین می‌رود.</p>
+
+<h2>جستجو در فایل</h2>
+<p>برای جستجوی یک عبارت:</p>
+<div class="code-container"><span class="code-label">جستجو</span><div class="code-block no-prompt">Ctrl + W</div></div>
+<p>سپس عبارت موردنظر را وارد کنید.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">Linux</div></div>
+<p>در صورت وجود، مکان‌نما روی اولین نتیجه قرار می‌گیرد.</p>
+
+<h2>بریدن (Cut) متن</h2>
+<p>برای بریدن خط جاری:</p>
+<div class="code-container"><span class="code-label">بریدن</span><div class="code-block no-prompt">Ctrl + K</div></div>
+<p>مثال:</p>
+<p>قبل:</p>
+<div class="code-container"><span class="code-label">قبل</span><div class="code-block no-prompt">Line 1
+Line 2
+Line 3</div></div>
+<p>اگر مکان‌نما روی خط دوم باشد و <code>Ctrl + K</code> را فشار دهید:</p>
+<p>بعد:</p>
+<div class="code-container"><span class="code-label">بعد</span><div class="code-block no-prompt">Line 1
+Line 3</div></div>
+
+<h2>چسباندن (Paste)</h2>
+<p>برای چسباندن متن بریده‌شده:</p>
+<div class="code-container"><span class="code-label">چسباندن</span><div class="code-block no-prompt">Ctrl + U</div></div>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">Ctrl + K
+Ctrl + U</div></div>
+
+<h2>دریافت راهنما (Help)</h2>
+<p>برای مشاهده راهنمای کامل <code>nano</code>:</p>
+<div class="code-container"><span class="code-label">راهنما</span><div class="code-block no-prompt">Ctrl + G</div></div>
+<p>این صفحه تقریباً تمام میانبرهای موجود را نمایش می‌دهد.</p>
+
+<h2>رفتن به شماره خط</h2>
+<p>گاهی فایل بسیار بزرگ است و می‌خواهید مستقیماً به یک خط مشخص بروید.</p>
+<p>میانبر:</p>
+<div class="code-container"><span class="code-label">رفتن به خط</span><div class="code-block no-prompt">Ctrl + _</div></div>
+<p>سپس شماره خط را وارد کنید.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">125</div></div>
+
+<h2>نمایش شماره خطوط</h2>
+<p>برای اجرای nano همراه با شماره خطوط:</p>
+<div class="code-container"><span class="code-label">با شماره خط</span><div class="code-block">nano -l file.txt</div></div>
+<p>نمونه:</p>
+<div class="code-container"><span class="code-label">نمونه</span><div class="code-block no-prompt">1  Linux
+2  Ubuntu
+3  Debian</div></div>
+
+<h2>باز کردن فایل فقط برای خواندن</h2>
+<p>گاهی نمی‌خواهید فایل به‌طور تصادفی تغییر کند.</p>
+<div class="code-container"><span class="code-label">فقط خواندنی</span><div class="code-block">nano -v file.txt</div></div>
+<p>در این حالت فایل فقط قابل مشاهده است.</p>
+
+<h2>جستجو و جایگزینی (Replace)</h2>
+<p>برای جایگزین کردن متن:</p>
+<div class="code-container"><span class="code-label">جایگزینی</span><div class="code-block no-prompt">Ctrl + \</div></div>
+<p>ابتدا عبارت قدیمی را وارد کنید:</p>
+<div class="code-container"><span class="code-label">قدیمی</span><div class="code-block no-prompt">Linux</div></div>
+<p>سپس عبارت جدید:</p>
+<div class="code-container"><span class="code-label">جدید</span><div class="code-block no-prompt">Ubuntu</div></div>
+
+<h2>مقایسه <code>nano</code> و <code>vi</code></h2>
+<p>هر دو ویرایشگر برای ویرایش فایل‌های متنی استفاده می‌شوند، اما تفاوت‌های مهمی دارند.</p>
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">               Text Editor
+                    │
+        ┌───────────┴───────────┐
+        │                       │
+      nano                     vi
+        │                       │
+   ساده و سریع            حرفه‌ای و قدرتمند</div></div>
+
+<h3>مقایسه از نظر یادگیری</h3>
+<h4>nano</h4>
+<ul>
+    <li>بسیار ساده</li>
+    <li>مناسب کاربران تازه‌کار</li>
+    <li>بدون حالت (Mode)</li>
+</ul>
+<h4>vi</h4>
+<ul>
+    <li>نیاز به یادگیری دستورات</li>
+    <li>دارای حالت‌های مختلف</li>
+    <li>مناسب مدیران سیستم</li>
+</ul>
+
+<h3>مقایسه از نظر امکانات</h3>
+<table>
+<thead><tr><th>ویژگی</th><th>nano</th><th>vi</th></tr></thead>
+<tbody>
+<tr><td>یادگیری</td><td>آسان</td><td>نسبتاً سخت</td></tr>
+<tr><td>حالت‌های مختلف</td><td>❌ ندارد</td><td>✅ دارد</td></tr>
+<tr><td>کار با ماوس</td><td>در برخی ترمینال‌ها محدود</td><td>معمولاً خیر</td></tr>
+<tr><td>ویرایش سریع</td><td>✅</td><td>✅</td></tr>
+<tr><td>امکانات پیشرفته</td><td>کمتر</td><td>بسیار زیاد</td></tr>
+<tr><td>روی اکثر سیستم‌ها نصب است</td><td>گاهی خیر</td><td>تقریباً همیشه</td></tr>
+</tbody>
+</table>
+
+<h3>مقایسه از نظر آزمون LPIC-1</h3>
+<p>در آزمون LPIC-1 معمولاً تأکید بیشتری روی <strong><code>vi</code></strong> وجود دارد، زیرا تقریباً روی تمام سیستم‌های لینوکسی موجود است و مدیران سیستم باید بتوانند با آن کار کنند.</p>
+<p>با این حال، آشنایی با <code>nano</code> نیز مهم است؛ زیرا در بسیاری از توزیع‌ها به‌عنوان ویرایشگر پیش‌فرض یا انتخاب محبوب کاربران تازه‌کار استفاده می‌شود.</p>
+
+<div class="summary-box">
+<h3>جدول خلاصه دستورات مهم nano</h3>
+<table>
+<thead><tr><th>دستور</th><th>عملکرد</th></tr></thead>
+<tbody>
+<tr><td><code>nano file</code></td><td>باز کردن فایل</td></tr>
+<tr><td><code>Ctrl + O</code></td><td>ذخیره فایل</td></tr>
+<tr><td><code>Ctrl + X</code></td><td>خروج</td></tr>
+<tr><td><code>Ctrl + W</code></td><td>جستجو</td></tr>
+<tr><td><code>Ctrl + K</code></td><td>بریدن خط</td></tr>
+<tr><td><code>Ctrl + U</code></td><td>چسباندن</td></tr>
+<tr><td><code>Ctrl + G</code></td><td>راهنما</td></tr>
+<tr><td><code>Ctrl + _</code></td><td>رفتن به شماره خط</td></tr>
+<tr><td><code>Ctrl + \</code></td><td>جستجو و جایگزینی</td></tr>
+<tr><td><code>nano -v</code></td><td>فقط خواندنی</td></tr>
+<tr><td><code>nano -l</code></td><td>نمایش شماره خطوط</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکات مهم LPIC-1</strong>
+<ul>
+    <li>⭐ <code>nano</code> <strong>حالت‌های مختلف (Mode)</strong> ندارد و از همان ابتدا آماده تایپ است.</li>
+    <li>⭐ برای ذخیره فایل از <strong><code>Ctrl + O</code></strong> استفاده می‌شود.</li>
+    <li>⭐ برای خروج از برنامه از <strong><code>Ctrl + X</code></strong> استفاده می‌شود.</li>
+    <li>⭐ <code>Ctrl + K</code> خط جاری را <strong>Cut</strong> می‌کند.</li>
+    <li>⭐ <code>Ctrl + U</code> متن بریده‌شده را <strong>Paste</strong> می‌کند.</li>
+    <li>⭐ <code>Ctrl + W</code> برای جستجو و <code>Ctrl + \</code> برای جستجو و جایگزینی استفاده می‌شود.</li>
+    <li>⭐ در آزمون LPIC-1، معمولاً تسلط بر <code>vi</code> اهمیت بیشتری دارد، اما آشنایی با <code>nano</code> نیز لازم است.</li>
+</ul>
+</div></div>
+
+<h2>🧪 تمرین</h2>
+<h3>تمرین ۱</h3>
+<p>یک فایل جدید ایجاد کنید:</p>
+<div class="code-container"><span class="code-label">ایجاد</span><div class="code-block">nano notes.txt</div></div>
+
+<h3>تمرین ۲</h3>
+<p>چند خط متن در فایل بنویسید.</p>
+
+<h3>تمرین ۳</h3>
+<p>فایل را با <code>Ctrl + O</code> ذخیره کنید و سپس <code>Enter</code> را فشار دهید.</p>
+
+<h3>تمرین ۴</h3>
+<p>یکی از خطوط را با <code>Ctrl + K</code> ببرید و سپس با <code>Ctrl + U</code> در محل دیگری قرار دهید.</p>
+
+<h3>تمرین ۵</h3>
+<p>عبارت <code>Linux</code> را با <code>Ubuntu</code> جایگزین کنید. <code>Ctrl + \</code></p>
+
+<h3>تمرین ۶</h3>
+<p>از برنامه خارج شوید. <code>Ctrl + X</code></p>
+
+<h2>خودآزمایی</h2>
+<div class="quiz-card"><p>❓ تست ۱: بعد از اجرای دستور <code>nano file.txt</code>، در چه حالتی قرار دارید؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) Command Mode</button>
+    <button onclick="selectOption(this)">ب) Insert Mode</button>
+    <button onclick="selectOption(this)">ج) Ex Mode</button>
+    <button onclick="selectOption(this)">د) آماده تایپ مستقیم</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: د</strong><br><code>nano</code> مانند <code>vi</code> حالت‌های مختلف ندارد و بلافاصله پس از باز شدن می‌توانید شروع به تایپ کنید. بنابراین گزینه‌های A، B و C که مربوط به حالت‌های <code>vi</code> هستند، نادرست‌اند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: کدام میانبر برای ذخیره فایل در <code>nano</code> استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>Ctrl + X</code></button>
+    <button onclick="selectOption(this)">ب) <code>Ctrl + O</code></button>
+    <button onclick="selectOption(this)">ج) <code>Ctrl + K</code></button>
+    <button onclick="selectOption(this)">د) <code>Ctrl + W</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br><code>Ctrl + O</code> فایل را ذخیره می‌کند. <code>Ctrl + X</code> برای خروج، <code>Ctrl + K</code> برای بریدن خط و <code>Ctrl + W</code> برای جستجو استفاده می‌شوند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: برای جستجو در فایل از کدام میانبر استفاده می‌شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>Ctrl + G</code></button>
+    <button onclick="selectOption(this)">ب) <code>Ctrl + U</code></button>
+    <button onclick="selectOption(this)">ج) <code>Ctrl + W</code></button>
+    <button onclick="selectOption(this)">د) <code>Ctrl + O</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>Ctrl + W</code> پنجره جستجو را باز می‌کند. <code>Ctrl + G</code> راهنما، <code>Ctrl + U</code> چسباندن و <code>Ctrl + O</code> ذخیره فایل است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: کدام ویژگی، <code>nano</code> را از <code>vi</code> متمایز می‌کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) فقط روی لینوکس اجرا می‌شود.</button>
+    <button onclick="selectOption(this)">ب) دارای Command Mode است.</button>
+    <button onclick="selectOption(this)">ج) از همان ابتدا امکان تایپ مستقیم را فراهم می‌کند.</button>
+    <button onclick="selectOption(this)">د) امکان ذخیره فایل ندارد.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br>مهم‌ترین تفاوت <code>nano</code> با <code>vi</code> این است که نیازی به ورود به Insert Mode ندارد و مستقیماً آماده ویرایش است. سایر گزینه‌ها نادرست هستند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: برای بریدن خط جاری و سپس چسباندن آن، کدام ترکیب صحیح است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>Ctrl + W</code> سپس <code>Ctrl + G</code></button>
+    <button onclick="selectOption(this)">ب) <code>Ctrl + K</code> سپس <code>Ctrl + U</code></button>
+    <button onclick="selectOption(this)">ج) <code>Ctrl + O</code> سپس <code>Ctrl + X</code></button>
+    <button onclick="selectOption(this)">د) <code>Ctrl + X</code> سپس <code>Ctrl + O</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br><code>Ctrl + K</code> خط جاری را Cut می‌کند و <code>Ctrl + U</code> همان متن را Paste می‌کند. گزینه‌های دیگر مربوط به جستجو، راهنما، ذخیره یا خروج هستند.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>جمع‌بندی جلسه ۷</strong><br>
+<code>nano</code> یک ویرایشگر ساده و کاربرپسند است که برای ویرایش سریع فایل‌های متنی بسیار مناسب است. مهم‌ترین نکات:
+<ul>
+    <li><code>nano</code> برخلاف <code>vi</code> حالت‌های مختلف ندارد.</li>
+    <li>ذخیره فایل: <code>Ctrl + O</code></li>
+    <li>خروج: <code>Ctrl + X</code></li>
+    <li>جستجو: <code>Ctrl + W</code></li>
+    <li>بریدن خط: <code>Ctrl + K</code></li>
+    <li>چسباندن: <code>Ctrl + U</code></li>
+    <li>جستجو و جایگزینی: <code>Ctrl + \</code></li>
+    <li>در آزمون LPIC-1، <code>vi</code> اهمیت بیشتری دارد اما آشنایی با <code>nano</code> نیز مفید است.</li>
+</ul>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/command-line/vi/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/command-line/file-process-file-sum/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

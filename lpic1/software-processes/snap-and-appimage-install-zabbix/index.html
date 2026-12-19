@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Snap and AppImage + Install Zabbix | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Snap and AppImage + Install Zabbix» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/">
+    <meta property="og:title" content="Snap and AppImage + Install Zabbix | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Snap and AppImage + Install Zabbix» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/#page","url":"https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/","name":"Snap and AppImage + Install Zabbix | لینوکس LPIC-1 نویدیار","description":"درس «Snap and AppImage + Install Zabbix» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/software-processes/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"مدیریت نرم‌افزار و فرآیندها","item":"https://navidyar.ir/lpic1/software-processes/"},{"@type":"ListItem","position":4,"name":"Snap and AppImage + Install Zabbix","item":"https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/#lesson","name":"Snap and AppImage + Install Zabbix","url":"https://navidyar.ir/lpic1/software-processes/snap-and-appimage-install-zabbix/","description":"درس «Snap and AppImage + Install Zabbix» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch2-4"><div class="section active" id="ch2-4">
+<div class="section-header">
+    <div class="section-badge">۲</div>
+    <div>
+        <h1>Snap and AppImage + Install Zabbix</h1>
+        <div class="meta">مدیریت نرم‌افزار و فرآیندها · بخش ۴ از ۸</div>
+    </div>
+</div>
+
+<p>در جلسات قبل با روش‌های سنتی نصب نرم‌افزار در لینوکس آشنا شدیم: <code>apt</code>/<code>dpkg</code> در Debian و <code>dnf</code>/<code>rpm</code> در Red Hat. در این جلسه با <strong>روش‌های جدیدتر و جایگزین</strong> نصب نرم‌افزار آشنا می‌شویم و سپس یک <strong>نصب عملی Zabbix</strong> (سیستم مانیتورینگ شبکه) را انجام می‌دهیم.</p>
+
+<h2>روش‌های دیگر نصب نرم‌افزار در لینوکس</h2>
+
+<p>روش‌های جایگزین برای نصب نرم‌افزار در لینوکس (غیر از <code>apt</code>/<code>dpkg</code> و <code>dnf</code>/<code>rpm</code>):</p>
+
+<ul>
+    <li><strong>استفاده از مخازن هر پروژه</strong> — خود پروژه مخزن مخصوص خود را ارائه می‌دهد (مثلاً مخزن رسمی Zabbix)</li>
+    <li><strong>نصب از طریق کد برنامه (Source)</strong> — کامپایل و نصب دستی از کد منبع (جلسه ۲)</li>
+    <li><strong>استفاده از برنامه‌های دیگر مثل Snap</strong> — بسته‌های containerized و مستقل</li>
+    <li><strong>استفاده از AppImage</strong> — فایل اجرایی قابل حمل که نیازی به نصب ندارد</li>
+</ul>
+
+<h2>Snap — نصب‌های containerized</h2>
+
+<p><strong>Snap</strong> یک سیستم بسته‌بندی و انتشار نرم‌افزار است که توسط Canonical (سازندهٔ اوبونتو) توسعه یافته. بسته‌های Snap <strong>خودکفا (self-contained)</strong> هستند و تمام وابستگی‌های خود را همراه دارند.</p>
+
+<h3>ویژگی‌های Snap</h3>
+<ul>
+    <li><strong>ایزوله (Sandbox)</strong> — هر Snap در محیطی جدا از سیستم اصلی اجرا می‌شود.</li>
+    <li><strong>بروزرسانی خودکار</strong> — Snapها به‌طور خودکار در پس‌زمینه بروزرسانی می‌شوند.</li>
+    <li><strong>قابل اجرا روی اکثر توزیع‌ها</strong> — Snap روی اکثر توزیع‌های لینوکس (حتی برخی توزیع‌های غیر Debian/Ubuntu) قابل اجراست.</li>
+    <li><strong>نیاز به <code>snapd</code></strong> — برای اجرای Snapها، سرویس <code>snapd</code> باید روی سیستم نصب و فعال باشد.</li>
+</ul>
+
+<h3>نصب snapd</h3>
+
+<p>در Debian/Ubuntu:</p>
+<div class="code-container"><span class="code-label">نصب snapd</span><div class="code-block">sudo apt update
+sudo apt install snapd</div></div>
+
+<p>در AlmaLinux/RHEL:</p>
+<div class="code-container"><span class="code-label">نصب snapd</span><div class="code-block">sudo dnf install epel-release
+sudo dnf install snapd
+sudo systemctl enable --now snapd.socket</div></div>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته</strong>بعد از نصب <code>snapd</code>، ممکن است نیاز به خروج و ورود مجدد به سیستم یا ری‌استارت Shell داشته باشید تا متغیرهای محیطی <code>snap</code> به‌درستی بارگذاری شوند.</div></div>
+
+<h3>دستورات پایه Snap</h3>
+
+<div class="code-container"><span class="code-label">جستجوی یک بسته</span><div class="code-block">snap find package-name</div></div>
+
+<div class="code-container"><span class="code-label">نصب یک بسته</span><div class="code-block">sudo snap install package-name</div></div>
+
+<div class="code-container"><span class="code-label">نصب با کانال خاص (stable/candidate/beta/edge)</span><div class="code-block">sudo snap install package-name --channel=stable</div></div>
+
+<div class="code-container"><span class="code-label">لیست بسته‌های نصب‌شده</span><div class="code-block">snap list</div></div>
+
+<div class="code-container"><span class="code-label">بروزرسانی یک بسته</span><div class="code-block">sudo snap refresh package-name</div></div>
+
+<div class="code-container"><span class="code-label">بروزرسانی همه بسته‌ها</span><div class="code-block">sudo snap refresh</div></div>
+
+<div class="code-container"><span class="code-label">نمایش اطلاعات یک بسته</span><div class="code-block">snap info package-name</div></div>
+
+<div class="code-container"><span class="code-label">حذف یک بسته</span><div class="code-block">sudo snap remove package-name</div></div>
+
+<h3>مثال عملی: نصب Firefox با Snap</h3>
+
+<div class="code-container"><span class="code-label">نصب Firefox</span><div class="code-block">sudo snap install firefox</div></div>
+
+<p>بعد از نصب، Firefox به‌عنوان یک برنامه مستقل در دسترس خواهد بود و به‌طور خودکار بروزرسانی می‌شود.</p>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته LPIC-1</strong>در برخی توزیع‌ها (مخصوصاً اوبونتو)، Snap به‌عنوان روش پیش‌فرض نصب برخی برنامه‌ها (مثل Firefox) استفاده می‌شود. آشنایی با دستورات پایه Snap می‌تواند در آزمون مفید باشد.</div></div>
+
+<h2>AppImage — فایل‌های اجرایی قابل حمل</h2>
+
+<p><strong>AppImage</strong> یک فرمت قابل‌اجرای مستقل است که <strong>نیازی به نصب ندارد</strong>. فقط کافی است فایل را دانلود کرده، مجوز اجرا بدهید و اجرا کنید.</p>
+
+<h3>ویژگی‌های AppImage</h3>
+<ul>
+    <li><strong>قابل حمل (Portable)</strong> — یک فایل واحد که در هر سیستم لینوکسی قابل اجراست.</li>
+    <li><strong>بدون نیاز به نصب</strong> — نیازی به <code>sudo</code> یا نصب ندارد.</li>
+    <li><strong>بدون نیاز به دامون (Daemon)</strong> — برخلاف Snap، نیازی به سرویس پس‌زمینه ندارد.</li>
+    <li><strong>خودکفا</strong> — تمام وابستگی‌ها را همراه دارد.</li>
+</ul>
+
+<h3>مثال کار با AppImage</h3>
+
+<p>فرض کنید می‌خواهید برنامه <code>Obsidian</code> را با AppImage اجرا کنید:</p>
+
+<div class="code-container"><span class="code-label">دانلود AppImage</span><div class="code-block">wget https://github.com/obsidianmd/obsidian-releases/releases/download/v1.5.3/Obsidian-1.5.3.AppImage</div></div>
+
+<div class="code-container"><span class="code-label">دادن مجوز اجرا</span><div class="code-block">chmod +x Obsidian-1.5.3.AppImage</div></div>
+
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">./Obsidian-1.5.3.AppImage</div></div>
+
+<p>و برنامه اجرا می‌شود! بدون نیاز به نصب یا دسترسی root.</p>
+
+<h3>مقایسه Snap و AppImage</h3>
+
+<table>
+<thead><tr><th>ویژگی</th><th>Snap</th><th>AppImage</th></tr></thead>
+<tbody>
+<tr><td>نیاز به نصب</td><td>✅ نیاز به نصب با <code>snap install</code></td><td>❌ فقط دانلود و اجرا</td></tr>
+<tr><td>نیاز به دامون (Daemon)</td><td>✅ نیاز به <code>snapd</code></td><td>❌ بدون نیاز به دامون</td></tr>
+<tr><td>بروزرسانی خودکار</td><td>✅ به‌طور خودکار</td><td>❌ دستی</td></tr>
+<tr><td>اجرا در محیط ایزوله</td><td>✅ Sandbox</td><td>❌ معمولاً بدون ایزوله</td></tr>
+<tr><td>قابل اجرا روی اکثر توزیع‌ها</td><td>✅ (با نصب snapd)</td><td>✅ (مستقیم)</td></tr>
+</tbody>
+</table>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته</strong>هر دو روش برای سناریوهایی مناسب هستند که نرم‌افزار موردنظر در مخازن اصلی موجود نیست یا به نسخهٔ جدیدتری نیاز دارید. Snap مدیریت ساده‌تری دارد، اما AppImage سبک‌تر و قابل‌حمل‌تر است.</div></div>
+
+<h2>Zabbix — یک سیستم مانیتورینگ شبکه</h2>
+
+<p><strong>Zabbix</strong> یک نرم‌افزار <strong>مانیتورینگ شبکه</strong> است که به صورت <strong>رایگان</strong> و <strong>متن‌باز</strong> در دسترس است و بر روی <strong>سرورهای لینوکسی</strong> نصب می‌شود.</p>
+
+<p>در این بخش، Zabbix را به‌صورت عملی روی یک سرور Debian/Ubuntu نصب می‌کنیم.</p>
+
+<h3>مراحل نصب Zabbix (Debian/Ubuntu)</h3>
+
+<h4>مرحله ۱: اضافه کردن مخزن رسمی Zabbix</h4>
+
+<p>ابتدا مخزن رسمی Zabbix را به سیستم اضافه می‌کنیم:</p>
+
+<div class="code-container"><span class="code-label">اضافه کردن مخزن</span><div class="code-block">wget https://repo.zabbix.com/zabbix/6.4/ubuntu/pool/main/z/zabbix-release/zabbix-release_6.4-1+ubuntu22.04_all.deb
+sudo dpkg -i zabbix-release_6.4-1+ubuntu22.04_all.deb
+sudo apt update</div></div>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته</strong>نسخهٔ Zabbix و معماری سیستم ممکن است متفاوت باشد. همیشه از وب‌سایت رسمی Zabbix آخرین نسخه را بررسی کنید.</div></div>
+
+<h4>مرحله ۲: نصب Zabbix Server و Frontend</h4>
+
+<div class="code-container"><span class="code-label">نصب سرویس‌ها</span><div class="code-block">sudo apt install -y zabbix-server-mysql zabbix-frontend-php zabbix-apache-conf zabbix-sql-scripts</div></div>
+
+<h4>مرحله ۳: نصب و راه‌اندازی MariaDB (پایگاه داده)</h4>
+
+<div class="code-container"><span class="code-label">نصب MariaDB</span><div class="code-block">sudo apt install -y mariadb-server
+sudo systemctl start mariadb
+sudo systemctl enable mariadb</div></div>
+
+<p>سپس امنیت MariaDB را تنظیم کنید:</p>
+<div class="code-container"><span class="code-label">امنیت</span><div class="code-block">sudo mysql_secure_installation</div></div>
+
+<h4>مرحله ۴: ایجاد پایگاه داده Zabbix</h4>
+
+<p>وارد MySQL شوید و پایگاه داده و کاربر Zabbix را ایجاد کنید:</p>
+
+<div class="code-container"><span class="code-label">ایجاد پایگاه داده</span><div class="code-block no-prompt">sudo mysql -u root -p</div></div>
+
+<p>سپس دستورات SQL زیر را اجرا کنید:</p>
+
+<div class="code-container"><span class="code-label">دستورات SQL</span><div class="code-block no-prompt">CREATE DATABASE zabbix CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+CREATE USER 'zabbix'@'localhost' IDENTIFIED BY 'your_strong_password';
+GRANT ALL PRIVILEGES ON zabbix.* TO 'zabbix'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>هشدار</strong>حتماً <code>your_strong_password</code> را با یک رمز عبور قوی و واقعی جایگزین کنید. این رمز را در مرحله بعد در فایل پیکربندی Zabbix وارد خواهید کرد.</div></div>
+
+<h4>مرحله ۵: ایمپورت کردن اسکیما (Schema) Zabbix</h4>
+
+<div class="code-container"><span class="code-label">ایمپورت اسکیما</span><div class="code-block">zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql -u zabbix -p zabbix</div></div>
+
+<p>رمز عبور کاربر <code>zabbix</code> را که در مرحله قبل تعیین کردید وارد کنید.</p>
+
+<h4>مرحله ۶: تنظیم فایل پیکربندی Zabbix Server</h4>
+
+<div class="code-container"><span class="code-label">ویرایش پیکربندی</span><div class="code-block">sudo nano /etc/zabbix/zabbix_server.conf</div></div>
+
+<p>خط زیر را پیدا کرده و رمز عبور را تنظیم کنید:</p>
+
+<div class="code-container"><span class="code-label">تنظیم رمز</span><div class="code-block no-prompt">DBPassword=your_strong_password</div></div>
+
+<p>فایل را ذخیره کرده و خارج شوید (<code>Ctrl+O</code>، <code>Enter</code>، <code>Ctrl+X</code>).</p>
+
+<h4>مرحله ۷: راه‌اندازی سرویس‌ها</h4>
+
+<div class="code-container"><span class="code-label">راه‌اندازی سرویس‌ها</span><div class="code-block">sudo systemctl restart zabbix-server zabbix-agent apache2
+sudo systemctl enable zabbix-server zabbix-agent apache2</div></div>
+
+<h4>مرحله ۸: بررسی وضعیت سرویس‌ها</h4>
+
+<div class="code-container"><span class="code-label">بررسی وضعیت</span><div class="code-block">sudo systemctl status zabbix-server
+sudo systemctl status zabbix-agent
+sudo systemctl status apache2</div></div>
+
+<h4>مرحله ۹: دسترسی به رابط وب Zabbix</h4>
+
+<p>پس از نصب، می‌توانید از طریق مرورگر به آدرس زیر به رابط وب Zabbix دسترسی داشته باشید:</p>
+
+<div class="code-container"><span class="code-label">آدرس</span><div class="code-block no-prompt">http://your-server-ip/zabbix</div></div>
+
+<p>مراحل Setup Wizard را طی کنید و اطلاعات پایگاه داده را وارد کنید تا نصب کامل شود.</p>
+
+<h3>نصب Zabbix روی AlmaLinux/RHEL</h3>
+
+<p>نصب Zabbix روی AlmaLinux مشابه است، با این تفاوت که دستورات <code>apt</code> با <code>dnf</code> جایگزین می‌شوند:</p>
+
+<h4>مراحل سریع</h4>
+
+<div class="code-container"><span class="code-label">نصب مخزن</span><div class="code-block">sudo rpm -Uvh https://repo.zabbix.com/zabbix/6.4/rhel/9/x86_64/zabbix-release-6.4-1.el9.noarch.rpm
+sudo dnf clean all</div></div>
+
+<div class="code-container"><span class="code-label">نصب سرویس‌ها</span><div class="code-block">sudo dnf install -y zabbix-server-mysql zabbix-web-mysql zabbix-apache-conf zabbix-sql-scripts</div></div>
+
+<p>سپس مراحل ایجاد پایگاه داده (با MariaDB) و ایمپورت اسکیما مشابه Debian است. فقط مسیر فایل اسکیما در <code>/usr/share/zabbix-sql-scripts/mysql/server.sql.gz</code> قرار دارد.</p>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته LPIC-1</strong>Zabbix یک مثال عملی از نصب نرم‌افزار از <strong>مخزن اختصاصی پروژه</strong> است. این روش در آزمون LPIC-1 اهمیت دارد زیرا بسیاری از نرم‌افزارهای تخصصی مخزن مخصوص خود را دارند و از مخازن اصلی توزیع استفاده نمی‌کنند.</div></div>
+
+<h2>مقایسه روش‌های نصب نرم‌افزار</h2>
+
+<table>
+<thead><tr><th>روش</th><th>ابزارها</th><th>مزایا</th><th>معایب</th></tr></thead>
+<tbody>
+<tr><td>Package Manager (مخزن اصلی)</td><td><code>apt</code>, <code>dnf</code></td><td>خودکار، مدیریت وابستگی‌ها، بروزرسانی آسان</td><td>نیاز به اینترنت، ممکن است نسخه قدیمی باشد</td></tr>
+<tr><td>نصب دستی بسته (.deb/.rpm)</td><td><code>dpkg</code>, <code>rpm</code></td><td>کنترل کامل، بدون نیاز به مخزن</td><td>مدیریت وابستگی‌ها دستی است</td></tr>
+<tr><td>نصب از سورس</td><td><code>./configure</code>, <code>make</code></td><td>بهینه‌سازی برای سیستم، آخرین نسخه</td><td>زمان‌بر، نیاز به کامپایلر</td></tr>
+<tr><td>مخزن اختصاصی پروژه</td><td><code>apt</code>/<code>dnf</code> با مخزن اضافی</td><td>نسخه‌های به‌روز، مدیریت وابستگی‌ها</td><td>نیاز به تنظیم مخزن</td></tr>
+<tr><td>Snap</td><td><code>snap</code></td><td>خودکفا، ایزوله، بروزرسانی خودکار</td><td>حجم بالا، نیاز به <code>snapd</code></td></tr>
+<tr><td>AppImage</td><td>فایل AppImage</td><td>قابل حمل، بدون نصب، بدون نیاز به دامون</td><td>بروزرسانی دستی، حجم بالا</td></tr>
+</tbody>
+</table>
+
+<div class="summary-box">
+    <h3>🧠 جمع‌بندی جلسه ۴</h3>
+    <p>در این جلسه با روش‌های مدرن و جایگزین نصب نرم‌افزار آشنا شدیم:</p>
+    <ul>
+        <li><strong>Snap</strong> — بسته‌های خودکفا با بروزرسانی خودکار و اجرای ایزوله</li>
+        <li><strong>AppImage</strong> — فایل‌های اجرایی قابل حمل بدون نیاز به نصب</li>
+        <li><strong>مخزن اختصاصی پروژه</strong> — مانند مخزن Zabbix برای نصب نسخه‌های به‌روز</li>
+    </ul>
+    <p>همچنین <strong>Zabbix</strong> را به‌عنوان یک مثال عملی از مانیتورینگ شبکه نصب کردیم و مراحل آن را گام‌به‌گام طی کردیم.</p>
+
+    <div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>نکته مهم</strong>در LPIC-1، آشنایی با روش‌های مختلف نصب نرم‌افزار اهمیت دارد. هر روش مزایا و معایب خاص خود را دارد و انتخاب روش مناسب به نیاز شما بستگی دارد.</div></div>
+</div>
+
+<h2>خودآزمایی</h2>
+
+<div class="quiz-card"><p>❓ تست ۱: کدام یک از گزینه‌ها یک ویژگی <strong>Snap</strong> است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) نیاز به <code>snapd</code> دارد.</button>
+    <button onclick="selectOption(this)">ب) نیازی به نصب ندارد و فقط با دانلود اجرا می‌شود.</button>
+    <button onclick="selectOption(this)">ج) فقط روی Debian/Ubuntu قابل اجراست.</button>
+    <button onclick="selectOption(this)">د) بروزرسانی دستی دارد.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: الف</strong><br>Snap نیاز به سرویس <code>snapd</code> دارد. AppImage نیازی به نصب ندارد، Snap روی اکثر توزیع‌ها قابل اجراست و بروزرسانی خودکار دارد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: برای اجرای یک فایل AppImage، پس از دانلود، کدام مرحله <strong>ضروری</strong> است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) نصب با <code>snap install</code></button>
+    <button onclick="selectOption(this)">ب) نصب با <code>dpkg -i</code></button>
+    <button onclick="selectOption(this)">ج) دادن مجوز اجرا با <code>chmod +x</code></button>
+    <button onclick="selectOption(this)">د) استخراج با <code>tar -xvf</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج</strong><br>فایل AppImage باید مجوز اجرا داشته باشد: <code>chmod +x file.AppImage</code>. سپس با <code>./file.AppImage</code> اجرا می‌شود. نیازی به نصب یا استخراج ندارد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: در نصب Zabbix روی Debian/Ubuntu، کدام یک از مراحل <strong>قبل از ایمپورت اسکیما</strong> باید انجام شود؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) ویرایش فایل <code>zabbix_server.conf</code></button>
+    <button onclick="selectOption(this)">ب) راه‌اندازی سرویس Zabbix</button>
+    <button onclick="selectOption(this)">ج) ایجاد پایگاه داده و کاربر Zabbix در MySQL</button>
+    <button onclick="selectOption(this)">د) دسترسی به رابط وب Zabbix</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج</strong><br>قبل از ایمپورت اسکیما، باید پایگاه داده و کاربر Zabbix را در MySQL ایجاد کنید. سپس اسکیما ایمپورت می‌شود و بعد از آن فایل پیکربندی تنظیم و سرویس‌ها راه‌اندازی می‌شوند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: کدام یک از روش‌های زیر <strong>بدون نیاز به دسترسی root (sudo)</strong> قابل استفاده است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>snap install</code></button>
+    <button onclick="selectOption(this)">ب) <code>dpkg -i</code></button>
+    <button onclick="selectOption(this)">ج) اجرای فایل AppImage</button>
+    <button onclick="selectOption(this)">د) <code>apt install</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج</strong><br>فایل AppImage فقط نیاز به مجوز اجرا دارد و می‌توان آن را بدون <code>sudo</code> اجرا کرد. <code>snap install</code>، <code>dpkg -i</code> و <code>apt install</code> همگی به دسترسی root نیاز دارند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: یکی از مزایای اصلی استفاده از <strong>مخزن اختصاصی پروژه</strong> (مثل Zabbix) نسبت به مخزن اصلی توزیع چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) حجم Package کمتر است.</button>
+    <button onclick="selectOption(this)">ب) نسخهٔ نرم‌افزار معمولاً به‌روزتر است.</button>
+    <button onclick="selectOption(this)">ج) نیازی به اینترنت ندارد.</button>
+    <button onclick="selectOption(this)">د) نیازی به مدیریت وابستگی‌ها نیست.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br>مخزن اختصاصی پروژه معمولاً نسخه‌های جدیدتر و به‌روزتری نسبت به مخازن اصلی توزیع ارائه می‌دهد. با این حال، همچنان به اینترنت و مدیریت وابستگی‌ها نیاز دارد.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>🧠 مرور ۳۰ ثانیه‌ای جلسه ۴</strong><br>
+اگر فقط بخواهی مهم‌ترین مطالب جلسه را حفظ کنی:
+
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">Snap:
+- نیاز به snapd
+- بروزرسانی خودکار
+- ایزوله (Sandbox)
+
+AppImage:
+- بدون نصب
+- قابل حمل
+- chmod +x → اجرا
+
+Zabbix:
+- سیستم مانیتورینگ شبکه
+- نصب از مخزن اختصاصی
+- نیاز به MySQL/MariaDB</div></div>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/software-processes/ldd-top-and-ps/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

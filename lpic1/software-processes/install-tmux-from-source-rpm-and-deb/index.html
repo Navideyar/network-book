@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Install Tmux From Source + RPM and DEB | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Install Tmux From Source + RPM and DEB» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">
+    <meta property="og:title" content="Install Tmux From Source + RPM and DEB | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Install Tmux From Source + RPM and DEB» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/#page","url":"https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/","name":"Install Tmux From Source + RPM and DEB | لینوکس LPIC-1 نویدیار","description":"درس «Install Tmux From Source + RPM and DEB» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/software-processes/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"مدیریت نرم‌افزار و فرآیندها","item":"https://navidyar.ir/lpic1/software-processes/"},{"@type":"ListItem","position":4,"name":"Install Tmux From Source + RPM and DEB","item":"https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/#lesson","name":"Install Tmux From Source + RPM and DEB","url":"https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/","description":"درس «Install Tmux From Source + RPM and DEB» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch2-2"><div class="section active" id="ch2-2">
+<div class="section-header">
+    <div class="section-badge">۲</div>
+    <div>
+        <h1>Install Tmux From Source + RPM and DEB</h1>
+        <div class="meta">مدیریت نرم‌افزار و فرآیندها · بخش ۲ از ۸</div>
+    </div>
+</div>
+
+<p>در جلسه قبل یاد گرفتیم که در لینوکس نرم‌افزارها معمولاً به شکل <strong>Package</strong> نصب می‌شوند و با دو خانواده مهم آشنا شدیم:</p>
+
+<div class="code-container"><span class="code-label">مرور</span><div class="code-block no-prompt">Debian → .deb → apt / dpkg
+Red Hat → .rpm → dnf / rpm</div></div>
+
+<p>در این جلسه یک قدم جلوتر می‌رویم و دو موضوع مهم را یاد می‌گیریم:</p>
+<ol>
+    <li><strong>نصب نرم‌افزار از Source Code</strong></li>
+    <li><strong>ساختار و تفاوت Packageهای RPM و DEB</strong></li>
+</ol>
+
+<h2>بخش اول — نصب نرم‌افزار از Source</h2>
+
+<h3>Source Code چیست؟</h3>
+
+<p>وقتی یک برنامه را از اینترنت دانلود می‌کنی، ممکن است به جای یک Package آماده، <strong>کد منبع (Source Code)</strong> آن را دریافت کنی.</p>
+
+<p>مثلاً فرض کن Source Code برنامه <code>tmux</code> را دانلود کرده‌ای:</p>
+<div class="code-container"><span class="code-label">ساختار Source</span><div class="code-block no-prompt">tmux-source/
+├── configure
+├── Makefile.in
+├── src/
+├── README
+└── ...</div></div>
+
+<p>این فایل‌ها هنوز الزاماً یک برنامه نصب‌شده و آماده برای اجرا نیستند.</p>
+
+<p>باید Source Code را روی سیستم <strong>Build</strong> کنیم.</p>
+
+<p>یعنی:</p>
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">Source Code
+     ↓
+Configure
+     ↓
+Make
+     ↓
+Executable
+     ↓
+Install</div></div>
+
+<h3>چرا اصلاً از Source نصب کنیم؟</h3>
+
+<p>سؤال مهمی است.</p>
+
+<p>اگر <code>apt</code> یا <code>dnf</code> وجود دارد، چرا باید خودمان برنامه را از Source بسازیم؟</p>
+
+<p>چند دلیل ممکن است وجود داشته باشد:</p>
+
+<h4>دلیل اول — نسخه جدیدتر</h4>
+
+<p>ممکن است Repository تو نسخه قدیمی‌تری داشته باشد.</p>
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">Repository: tmux 3.2
+Source:     tmux 3.4</div></div>
+<p>ممکن است بخواهی نسخه جدیدتر را خودت Build کنی.</p>
+
+<h4>دلیل دوم — کنترل بیشتر</h4>
+
+<p>در بعضی پروژه‌ها می‌توان هنگام Build بعضی قابلیت‌ها را فعال یا غیرفعال کرد.</p>
+
+<h4>دلیل سوم — Package آماده وجود ندارد</h4>
+
+<p>ممکن است نرم‌افزاری Package مناسب توزیع Linux تو نداشته باشد، ولی Source Code آن در اختیار باشد.</p>
+
+<h3>مراحل کلی نصب از Source</h3>
+
+<p>مراحل کلاسیک نصب نرم‌افزار از Source را به صورت زیر می‌توانیم خلاصه کنیم:</p>
+<div class="code-container"><span class="code-label">مراحل</span><div class="code-block no-prompt">1. دریافت Source Code
+        ↓
+2. ./configure
+        ↓
+3. make
+        ↓
+4. make install</div></div>
+
+<p>این چهار مرحله را باید خیلی خوب بلد باشی.</p>
+
+<h4>مرحله اول — دریافت Source Code</h4>
+
+<p>ابتدا Source Code برنامه را دریافت می‌کنیم.</p>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">دانلود</span><div class="code-block">wget https://example.com/tmux.tar.gz</div></div>
+
+<p>بعد فایل را Extract می‌کنیم:</p>
+<div class="code-container"><span class="code-label">استخراج</span><div class="code-block">tar -xvf tmux.tar.gz</div></div>
+
+<p>و وارد پوشه برنامه می‌شویم:</p>
+<div class="code-container"><span class="code-label">ورود</span><div class="code-block">cd tmux-3.x</div></div>
+
+<p>حالا Source Code برنامه در اختیار ماست.</p>
+
+<h4>مرحله دوم — <code>./configure</code></h4>
+
+<p>حالا یکی از دستورات مهم را اجرا می‌کنیم:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">./configure</div></div>
+
+<p>اما این دستور دقیقاً چه کاری انجام می‌دهد؟</p>
+
+<p><code>configure</code> معمولاً سیستم را بررسی می‌کند تا ببیند:</p>
+<ul>
+    <li>چه امکاناتی دارد؟</li>
+    <li>چه Compilerهایی موجود هستند؟</li>
+    <li>Dependencyهای لازم وجود دارند یا نه؟</li>
+    <li>مسیرهای نصب چگونه باشند؟</li>
+    <li>چه تنظیماتی برای Build استفاده شود؟</li>
+</ul>
+
+<p>در نهایت معمولاً فایل‌هایی مانند <code>Makefile</code> ایجاد یا آماده می‌شوند.</p>
+
+<blockquote><code>configure</code> سیستم را برای Build کردن برنامه آماده می‌کند.</blockquote>
+
+<h4>یک مثال ذهنی</h4>
+
+<p>فرض کن می‌خواهی یک ماشین بسازی.</p>
+
+<p>قبل از ساخت باید بررسی کنی:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">موتور داریم؟
+چرخ داریم؟
+ابزار داریم؟
+قطعات لازم وجود دارند؟</div></div>
+
+<p><code>configure</code> تقریباً چنین نقشی دارد.</p>
+
+<div class="code-container"><span class="code-label">نقش configure</span><div class="code-block no-prompt">Source Code
+     ↓
+./configure
+     ↓
+بررسی محیط + آماده‌سازی Build</div></div>
+
+<h4>مرحله سوم — <code>make</code></h4>
+
+<p>بعد از <code>configure</code> معمولاً اجرا می‌کنیم:</p>
+<div class="code-container"><span class="code-label">اجرا</span><div class="code-block">make</div></div>
+
+<p><code>make</code> فرآیند Build را انجام می‌دهد.</p>
+
+<p>یعنی Source Code را با استفاده از Compilerها و تنظیمات آماده‌شده به فایل‌های قابل اجرا تبدیل می‌کند.</p>
+
+<div class="code-container"><span class="code-label">نقش make</span><div class="code-block no-prompt">Source Code
+     ↓
+make
+     ↓
+Compiled Program</div></div>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>تفاوت کلیدی</strong>
+<ul>
+    <li><code>configure</code> → آماده‌سازی</li>
+    <li><code>make</code> → Build کردن</li>
+</ul>
+این دو را با هم اشتباه نکن.
+</div></div>
+
+<h4>مرحله چهارم — <code>make install</code></h4>
+
+<p>بعد از اینکه برنامه با موفقیت Build شد:</p>
+<div class="code-container"><span class="code-label">نصب</span><div class="code-block">make install</div></div>
+
+<p>برنامه و فایل‌های مربوط به آن را در محل‌های مناسب سیستم نصب می‌کند.</p>
+
+<p>معمولاً برای این مرحله به دسترسی Administrator نیاز داریم:</p>
+<div class="code-container"><span class="code-label">با دسترسی root</span><div class="code-block">sudo make install</div></div>
+
+<p>پس روند کامل:</p>
+<div class="code-container"><span class="code-label">روند کامل</span><div class="code-block">./configure
+make
+sudo make install</div></div>
+
+<h3>خلاصه چهار مرحله Source Installation</h3>
+
+<p>این قسمت را برای LPIC-1 خوب حفظ کن:</p>
+
+<table>
+<thead><tr><th>مرحله</th><th>دستور</th><th>وظیفه</th></tr></thead>
+<tbody>
+<tr><td>۱</td><td>دریافت Source</td><td>گرفتن کد برنامه</td></tr>
+<tr><td>۲</td><td><code>./configure</code></td><td>بررسی سیستم و آماده‌سازی Build</td></tr>
+<tr><td>۳</td><td><code>make</code></td><td>Build/Compile کردن برنامه</td></tr>
+<tr><td>۴</td><td><code>make install</code></td><td>نصب برنامه</td></tr>
+</tbody>
+</table>
+
+<h3>آیا همیشه این چهار دستور کافی هستند؟</h3>
+
+<p><strong>نه.</strong></p>
+
+<p>این روش یک الگوی رایج و کلاسیک است، اما همه پروژه‌ها دقیقاً از این روش استفاده نمی‌کنند.</p>
+
+<p>ممکن است پروژه‌ای از سیستم‌های Build دیگری استفاده کند، مثلاً:</p>
+<div class="code-container"><span class="code-label">سیستم‌های دیگر</span><div class="code-block no-prompt">CMake
+Meson
+Autotools
+Cargo
+Python build tools</div></div>
+
+<p>بنابراین نباید تصور کنی هر Source Code لینوکس حتماً این دستورات را دارد.</p>
+
+<p>اما:</p>
+<div class="code-container"><span class="code-label">الگوی کلاسیک</span><div class="code-block">./configure
+make
+make install</div></div>
+
+<p>یک الگوی بسیار مهم و کلاسیک است که برای LPIC-1 باید بشناسی.</p>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>معایب نصب از Source</strong>
+
+<p>نصب از Source همیشه بهترین روش نیست.</p>
+
+<p>یکی از مشکلات اصلی این است که Package Manager سیستم به شکل معمول نمی‌تواند به خوبی از برنامه‌ای که دستی نصب کرده‌ای اطلاع داشته باشد.</p>
+
+<div class="code-container"><span class="code-label">مشکل</span><div class="code-block no-prompt">apt
+  ↓
+Packageهای نصب‌شده را مدیریت می‌کند
+
+اما
+
+make install
+  ↓
+ممکن است خارج از مدیریت معمول Package Manager باشد</div></div>
+
+<h4>مشکل Update چیست؟</h4>
+
+<p>فرض کن امروز <code>tmux 3.4</code> را از Source نصب کردی.</p>
+
+<p>یک ماه بعد <code>tmux 3.5</code> منتشر می‌شود.</p>
+
+<p>اگر Package Manager آن را مدیریت می‌کرد، احتمالاً می‌توانستی با یک دستور ساده آن را Update کنی.</p>
+
+<p>ولی وقتی خودت از Source نصب کرده‌ای، باید فرآیند Build و نصب نسخه جدید را دوباره انجام دهی.</p>
+
+<div class="code-container"><span class="code-label">فرآیند مجدد</span><div class="code-block no-prompt">Download Source جدید
+        ↓
+./configure
+        ↓
+make
+        ↓
+make install</div></div>
+
+<blockquote><strong>مدیریت بروزرسانی نرم‌افزارهای نصب‌شده از Source می‌تواند سخت‌تر باشد.</strong></blockquote>
+
+<h4>توصیه مهم: روی Production تست نکن</h4>
+
+<p>نصب از Source را بهتر است ابتدا در محیط آزمایشی انجام دهی.</p>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">محیط‌های مناسب</span><div class="code-block no-prompt">VMware
+Virtual Machine
+Test Server
+Lab Environment</div></div>
+
+<p>نه اینکه مستقیماً روی سرور اصلی شرکت اجرا کنی.</p>
+
+<p>چرا؟</p>
+
+<ul>
+    <li>ممکن است Dependency ناقص باشد.</li>
+    <li>تنظیمات اشتباه شود.</li>
+    <li>نسخه قبلی برنامه تحت تأثیر قرار بگیرد.</li>
+    <li>فایل‌هایی در مسیرهای سیستم قرار بگیرند.</li>
+    <li>حذف برنامه بعداً دشوار شود.</li>
+</ul>
+
+<blockquote><strong>قبل از نصب از Source روی سیستم‌های حساس، ابتدا در محیط آزمایشگاهی تست کن.</strong></blockquote>
+</div></div>
+
+<h2>بخش دوم — RPM و DEB</h2>
+
+<p>حالا می‌رسیم به قسمت دوم جلسه.</p>
+
+<p>در جلسه قبل با دو خانواده آشنا شدیم.</p>
+
+<p>امروز ساختار خود Packageها را دقیق‌تر بررسی می‌کنیم.</p>
+
+<h3>RPM چیست؟</h3>
+
+<p>RPM مخفف <strong>RPM Package Manager</strong> است.</p>
+
+<p>فرمت Package در این سیستم:</p>
+<div class="code-container"><span class="code-label">فرمت</span><div class="code-block no-prompt">.rpm</div></div>
+
+<p>RPM به طور سنتی با خانواده Red Hat ارتباط دارد.</p>
+
+<p>مثلاً:</p>
+<ul>
+    <li>Red Hat</li>
+    <li>CentOS</li>
+    <li>Fedora</li>
+</ul>
+
+<p>از خانواده RPM هستند.</p>
+
+<p>توزیع‌های دیگری مثل:</p>
+<ul>
+    <li>Rocky Linux</li>
+    <li>AlmaLinux</li>
+</ul>
+
+<p>نیز در همین خانواده قرار می‌گیرند.</p>
+
+<h3>DEB چیست؟</h3>
+
+<p>در خانواده Debian، Packageها معمولاً با فرمت:</p>
+<div class="code-container"><span class="code-label">فرمت</span><div class="code-block no-prompt">.deb</div></div>
+
+<p>هستند.</p>
+
+<p>توزیع‌های معروف این خانواده:</p>
+<ul>
+    <li>Debian</li>
+    <li>Ubuntu</li>
+    <li>Linux Mint</li>
+</ul>
+
+<p>هستند.</p>
+
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">Red Hat Family → .rpm
+Debian Family → .deb</div></div>
+
+<h3>ساختار نام یک RPM</h3>
+
+<p>یکی از نکات مهم این جلسه ساختار نام Package است.</p>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">tmux-3.4-1.x86_64.rpm</div></div>
+
+<p>ساختار کلی:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">NAME-VERSION-RELEASE.ARCHITECTURE.rpm</div></div>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">تجزیه</span><div class="code-block no-prompt">tmux-3.4-1.x86_64.rpm
+│    │   │    │
+│    │   │    └── Architecture
+│    │   └─────── Release
+│    └─────────── Version
+└──────────────── Name</div></div>
+
+<h4>NAME</h4>
+
+<p>قسمت اول نام Package:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">tmux</div></div>
+
+<p>نام نرم‌افزار است.</p>
+
+<h4>VERSION</h4>
+
+<p>بعد از Name، نسخه نرم‌افزار می‌آید.</p>
+
+<p>مثلاً <code>tmux-3.4</code>، در اینجا <code>3.4</code> نسخه نرم‌افزار است.</p>
+
+<h4>RELEASE</h4>
+
+<p>بعد از Version معمولاً Release قرار می‌گیرد.</p>
+
+<p>مثلاً <code>tmux-3.4-1</code>، اینجا <code>1</code> Release است.</p>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>توجه</strong>Version و Release یکی نیستند.
+<br>
+ممکن است <code>Version = 3.4</code> و <code>Release = 1</code> باشد، یا <code>Version = 3.4</code> و <code>Release = 2</code>.
+<br>
+یعنی Package می‌تواند همان نسخه نرم‌افزار را داشته باشد ولی Release متفاوتی داشته باشد.</div></div>
+
+<h4>ARCHITECTURE</h4>
+
+<p>مثلاً <code>x86_64</code> معماری Package را مشخص می‌کند.</p>
+
+<p>نمونه‌های رایج:</p>
+<div class="code-container"><span class="code-label">معماری‌ها</span><div class="code-block no-prompt">x86_64
+aarch64
+i686</div></div>
+
+<div class="code-container"><span class="code-label">ساختار کامل RPM</span><div class="code-block no-prompt">tmux-3.4-1.x86_64.rpm
+
+NAME          = tmux
+VERSION       = 3.4
+RELEASE       = 1
+ARCHITECTURE  = x86_64
+FORMAT        = rpm</div></div>
+
+<h3>ساختار نام DEB</h3>
+
+<p>ساختار کلی DEB به صورت:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">NAME-VERSION-RELEASE.ARCHITECTURE.deb</div></div>
+
+<p>مثلاً برای درک ساختار:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block no-prompt">tmux-3.4-1.amd64.deb
+
+tmux       → NAME
+3.4        → VERSION
+1          → RELEASE
+amd64      → ARCHITECTURE
+.deb       → FORMAT</div></div>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته مهم</strong>در دنیای واقعی، نام‌گذاری Debian Packageها می‌تواند با این الگوی ساده کمی متفاوت باشد. برای سطح این جلسه و فهم تفاوت خانواده‌ها، مهم‌ترین چیزی که باید بلد باشی:
+<ul>
+    <li><code>.deb</code> → Debian Family</li>
+    <li><code>.rpm</code> → Red Hat Family</li>
+</ul>
+و مفهوم بخش‌های <code>Name</code>، <code>Version</code>، <code>Release</code> و <code>Architecture</code> است.</div></div>
+
+<h3>مقایسه RPM و DEB</h3>
+
+<table>
+<thead><tr><th>ویژگی</th><th>RPM</th><th>DEB</th></tr></thead>
+<tbody>
+<tr><td>خانواده اصلی</td><td>Red Hat</td><td>Debian</td></tr>
+<tr><td>فرمت</td><td><code>.rpm</code></td><td><code>.deb</code></td></tr>
+<tr><td>نمونه توزیع</td><td>RHEL, Fedora, CentOS</td><td>Debian, Ubuntu, Mint</td></tr>
+<tr><td>ابزار سطح پایین</td><td><code>rpm</code></td><td><code>dpkg</code></td></tr>
+<tr><td>ابزار سطح بالاتر</td><td><code>dnf</code></td><td><code>apt</code></td></tr>
+</tbody>
+</table>
+
+<div class="code-container"><span class="code-label">نمودار نهایی</span><div class="code-block no-prompt">                 Linux Distributions
+                        │
+             ┌──────────┴──────────┐
+             ↓                     ↓
+       Debian Family          Red Hat Family
+             │                     │
+           .deb                   .rpm
+             │                     │
+           dpkg                    rpm
+             │                     │
+           apt                     dnf</div></div>
+
+<h3>تفاوت Source و Package</h3>
+
+<p>این تفاوت را حتماً یاد بگیر.</p>
+
+<h4>Source</h4>
+<div class="code-container"><span class="code-label">Source</span><div class="code-block no-prompt">Source Code
+     ↓
+./configure
+     ↓
+make
+     ↓
+make install</div></div>
+<p>در این روش خودمان برنامه را Build می‌کنیم.</p>
+
+<h4>Package</h4>
+<div class="code-container"><span class="code-label">Package</span><div class="code-block no-prompt">Package
+     ↓
+Package Manager
+     ↓
+Install</div></div>
+<p>در این روش معمولاً برنامه از قبل Build شده و آماده نصب است.</p>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">tmux-source.tar.gz      → Source Code
+tmux-3.4-1.x86_64.rpm   → Package آماده نصب</div></div>
+
+<p>اولی Source Code است. دومی Package آماده نصب است.</p>
+
+<div class="summary-box">
+    <h3>🧠 جمع‌بندی جلسه ۲</h3>
+    <p>اگر بخواهیم کل جلسه را در یک نقشه خلاصه کنیم:</p>
+    <div class="code-container"><span class="code-label">نقشه ذهنی</span><div class="code-block no-prompt">                 نصب نرم‌افزار
+                       │
+             ┌─────────┴─────────┐
+             ↓                   ↓
+          Source              Package
+             │                   │
+      ./configure          ┌─────┴─────┐
+             ↓              ↓           ↓
+           make            RPM         DEB
+             ↓              │           │
+       make install       .rpm        .deb
+                            │           │
+                           rpm         dpkg
+                            │           │
+                           dnf         apt</div></div>
+
+    <h3>نکات خیلی مهم برای آزمون</h3>
+    <div class="code-container"><span class="code-label">نکات</span><div class="code-block no-prompt">./configure  → بررسی سیستم و آماده‌سازی Build
+make         → Build / Compile
+make install → Install
+
+.rpm → Red Hat Family
+.deb → Debian Family</div></div>
+
+    <p>و ساختار نام Packageها را بشناس:</p>
+    <div class="code-container"><span class="code-label">ساختار</span><div class="code-block no-prompt">NAME-VERSION-RELEASE.ARCHITECTURE.rpm
+NAME-VERSION-RELEASE.ARCHITECTURE.deb</div></div>
+
+    <div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته مهم</strong>نصب از Source ممکن است برای نسخه‌های خاص یا نرم‌افزارهایی که Package آماده ندارند مفید باشد، اما مدیریت Update و حذف آن می‌تواند دشوارتر باشد؛ بنابراین بهتر است ابتدا در محیط آزمایشی انجام شود.</div></div>
+</div>
+
+<h2>خودآزمایی</h2>
+
+<div class="quiz-card"><p>❓ تست ۱: ترتیب معمول نصب یک نرم‌افزار از Source Code کدام است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>make</code> → <code>./configure</code> → <code>make install</code></button>
+    <button onclick="selectOption(this)">ب) <code>./configure</code> → <code>make</code> → <code>make install</code></button>
+    <button onclick="selectOption(this)">ج) <code>make install</code> → <code>make</code> → <code>./configure</code></button>
+    <button onclick="selectOption(this)">د) <code>./configure</code> → <code>make install</code> → <code>make</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br>ترتیب معمول: <code>./configure</code> → <code>make</code> → <code>sudo make install</code>. ابتدا <code>configure</code> محیط را بررسی و فرآیند Build را آماده می‌کند. بعد <code>make</code> برنامه را Build می‌کند. در نهایت <code>make install</code> فایل‌های ساخته‌شده را نصب می‌کند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: وظیفه اصلی <code>make</code> در فرآیند نصب از Source چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) دانلود Source Code</button>
+    <button onclick="selectOption(this)">ب) بررسی Repository</button>
+    <button onclick="selectOption(this)">ج) Build/Compile کردن برنامه</button>
+    <button onclick="selectOption(this)">د) حذف برنامه</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج</strong><br><code>make</code> فرآیند Build را اجرا می‌کند. به صورت ساده: <code>Source Code → make → Built Program</code>. دانلود Source، بررسی Repository و حذف برنامه وظایف <code>make</code> نیستند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: کدام مورد ساختار صحیح یک RPM Package را نشان می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>NAME-VERSION-RELEASE.ARCHITECTURE.rpm</code></button>
+    <button onclick="selectOption(this)">ب) <code>NAME.rpm-VERSION-RELEASE</code></button>
+    <button onclick="selectOption(this)">ج) <code>VERSION-NAME.rpm-ARCHITECTURE</code></button>
+    <button onclick="selectOption(this)">د) <code>ARCHITECTURE-NAME.rpm-VERSION</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: الف</strong><br>ساختار موردنظر: <code>NAME-VERSION-RELEASE.ARCHITECTURE.rpm</code>. مثال: <code>tmux-3.4-1.x86_64.rpm</code> که در آن: <code>tmux → Name</code>، <code>3.4 → Version</code>، <code>1 → Release</code>، <code>x86_64 → Architecture</code> و <code>.rpm → Package Format</code>.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: کدام گزینه درباره نصب نرم‌افزار از Source صحیح‌تر است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) همیشه از Package Manager راحت‌تر است.</button>
+    <button onclick="selectOption(this)">ب) مدیریت Update آن می‌تواند دشوارتر باشد.</button>
+    <button onclick="selectOption(this)">ج) فقط روی Windows انجام می‌شود.</button>
+    <button onclick="selectOption(this)">د) هیچ Dependencyای لازم ندارد.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br>وقتی برنامه را با <code>make install</code> نصب می‌کنی، ممکن است Package Manager سیستم آن را مثل یک Package معمولی مدیریت نکند. در نتیجه <code>Update</code>، <code>Remove</code> و <code>Track installed files</code> ممکن است سخت‌تر شود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: کدام گزینه تطابق صحیح بین خانواده Linux و Package Format را نشان می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) Red Hat → <code>.deb</code> / Debian → <code>.rpm</code></button>
+    <button onclick="selectOption(this)">ب) Red Hat → <code>.rpm</code> / Debian → <code>.deb</code></button>
+    <button onclick="selectOption(this)">ج) Red Hat → <code>.deb</code> / Debian → <code>.deb</code></button>
+    <button onclick="selectOption(this)">د) Red Hat → <code>.rpm</code> / Debian → <code>.rpm</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br>تطابق اصلی: <code>Red Hat Family → .rpm</code> و <code>Debian Family → .deb</code>. گزینه‌های A، C و D ترکیب اشتباهی از این دو خانواده هستند.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>🧠 مرور ۳۰ ثانیه‌ای جلسه ۲</strong><br>
+اگر فقط ۳۰ ثانیه برای مرور داشتی:
+
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">Source Installation:
+Source → ./configure → make → make install
+
+RPM: Red Hat → .rpm → rpm → dnf
+
+DEB: Debian → .deb → dpkg → apt</div></div>
+
+و این چهار کلمه را حتماً به ترتیب در ذهنت داشته باش:
+
+<strong>Configure → Build → Install</strong>
+
+یعنی: <strong><code>./configure</code> → <code>make</code> → <code>make install</code></strong>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/software-processes/basic-installations/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

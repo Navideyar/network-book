@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>grep | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «grep» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/command-line/grep/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/command-line/grep/">
+    <meta property="og:title" content="grep | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «grep» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/command-line/grep/#page","url":"https://navidyar.ir/lpic1/command-line/grep/","name":"grep | لینوکس LPIC-1 نویدیار","description":"درس «grep» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/command-line/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/command-line/grep/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/command-line/grep/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/command-line/grep/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"کار با خط فرمان","item":"https://navidyar.ir/lpic1/command-line/"},{"@type":"ListItem","position":4,"name":"grep","item":"https://navidyar.ir/lpic1/command-line/grep/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/command-line/grep/#lesson","name":"grep","url":"https://navidyar.ir/lpic1/command-line/grep/","description":"درس «grep» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch1-9"><div class="section active" id="ch1-9">
+<div class="section-header">
+    <div class="section-badge">۱</div>
+    <div>
+        <h1>دستور grep (جستجو در متن)</h1>
+        <div class="meta">کار با خط فرمان · بخش ۹ از ۱۴</div>
+    </div>
+</div>
+
+<p>در جلسات قبل با ویرایش فایل‌ها، Pipe و ابزارهای مختلف لینوکس آشنا شدیم. اما زمانی که فایل‌ها بزرگ می‌شوند (مثلاً فایل‌های Log یا فایل‌های تنظیمات)، پیدا کردن یک عبارت به‌صورت دستی تقریباً غیرممکن است.</p>
+
+<p>در این جلسه با یکی از مهم‌ترین ابزارهای لینوکس یعنی <strong><code>grep</code></strong> آشنا می‌شویم؛ ابزاری که تقریباً هر مدیر سیستم روزانه از آن استفاده می‌کند.</p>
+
+<h2>grep چیست؟</h2>
+<p><strong>grep</strong> مخفف عبارت <strong>Global Regular Expression Print</strong> است.</p>
+<p>این ابزار خطوطی را که با یک <strong>الگو (Pattern)</strong> مطابقت داشته باشند، از میان فایل‌ها یا ورودی استاندارد (Standard Input) پیدا کرده و نمایش می‌دهد.</p>
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>به بیان ساده</strong>grep = جستجوی متن در فایل‌ها یا خروجی دستورات</div></div>
+
+<h3>کاربردهای grep</h3>
+<p>مدیران سیستم معمولاً از <code>grep</code> برای کارهای زیر استفاده می‌کنند:</p>
+<ul>
+    <li>جستجو در فایل‌های Log</li>
+    <li>جستجو در فایل‌های تنظیمات (Configuration Files)</li>
+    <li>پیدا کردن کاربران</li>
+    <li>بررسی خطاهای سیستم</li>
+    <li>فیلتر کردن خروجی دستورات</li>
+    <li>جستجو در چندین فایل به‌صورت هم‌زمان</li>
+</ul>
+
+<p>مثال:</p>
+<p>فرض کنید فایل <code>/etc/passwd</code> شامل صدها کاربر باشد. برای پیدا کردن کاربر <code>root</code> کافی است:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep root /etc/passwd</div></div>
+<p>خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">root:x:0:0:root:/root:/bin/bash</div></div>
+
+<h2>ساختار کلی دستور grep</h2>
+<p>ساختار کلی:</p>
+<div class="code-container"><span class="code-label">ساختار</span><div class="code-block">grep [options] pattern file(s)</div></div>
+<p>اجزای دستور:</p>
+<div class="code-container"><span class="code-label">اجزا</span><div class="code-block no-prompt">grep
+ │
+ ├── Options (اختیاری)
+ │
+ ├── Pattern (عبارت جستجو)
+ │
+ └── File(s)</div></div>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep root /etc/passwd</div></div>
+<p>یعنی: در فایل <code>/etc/passwd</code> به دنبال عبارت <code>root</code> بگرد.</p>
+
+<h2>Pattern چیست؟</h2>
+<p>Pattern همان عبارتی است که می‌خواهیم آن را جستجو کنیم.</p>
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep Linux file.txt</div></div>
+<p>یعنی هر خطی که کلمه Linux را داشته باشد نمایش بده.</p>
+<p>اگر فایل:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">Linux
+Ubuntu
+CentOS
+Linux Server
+Debian</div></div>
+<p>باشد، خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Linux
+Linux Server</div></div>
+
+<h2>جستجوی ساده</h2>
+<p>نمونه:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep root /etc/passwd</div></div>
+<p>خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">root:x:0:0:root:/root:/bin/bash</div></div>
+<p>مثال دیگر:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep bash /etc/passwd</div></div>
+<p>تمام کاربرانی که Shell آن‌ها <code>bash</code> باشد نمایش داده می‌شوند.</p>
+
+<h2>گزینه‌های مهم grep</h2>
+
+<h3>جستجوی بدون توجه به بزرگی و کوچکی حروف</h3>
+<p>گزینه <code>-i</code></p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep -i error /var/log/messages</div></div>
+<p>عبارات زیر همگی پیدا می‌شوند:</p>
+<div class="code-container"><span class="code-label">نمونه</span><div class="code-block no-prompt">ERROR
+Error
+error
+ErRoR</div></div>
+
+<h3>نمایش خطوطی که <strong>مطابقت ندارند</strong></h3>
+<p>گزینه <code>-v</code></p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep -v bash /etc/passwd</div></div>
+<p>یعنی تمام خطوطی که <code>bash</code> ندارند.</p>
+<p>اگر فایل:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">root:/bin/bash
+user:/bin/sh
+test:/bin/bash</div></div>
+<p>باشد، خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">user:/bin/sh</div></div>
+
+<h3>نمایش شماره خطوط</h3>
+<div class="code-container"><span class="code-label">شماره خط</span><div class="code-block">grep -n root file.txt</div></div>
+<p>نمونه خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">3:root
+18:root user</div></div>
+
+<h3>شمارش تعداد خطوط پیدا شده</h3>
+<div class="code-container"><span class="code-label">شمارش</span><div class="code-block">grep -c root file.txt</div></div>
+<p>خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">5</div></div>
+
+<h3>جستجو در چند فایل</h3>
+<div class="code-container"><span class="code-label">چند فایل</span><div class="code-block">grep root file1 file2 file3</div></div>
+
+<h3>جستجوی بازگشتی در پوشه‌ها</h3>
+<div class="code-container"><span class="code-label">بازگشتی</span><div class="code-block">grep -r root /etc</div></div>
+<p>یا</p>
+<div class="code-container"><span class="code-label">بازگشتی</span><div class="code-block">grep -R root /etc</div></div>
+
+<h2>Regular Expression (عبارات منظم)</h2>
+<p>قدرت واقعی <code>grep</code> زمانی مشخص می‌شود که از <strong>Regular Expression</strong> یا <strong>Regex</strong> استفاده کنیم. Regex به ما اجازه می‌دهد الگوهای پیچیده را جستجو کنیم.</p>
+
+<h3>علامت <code>^</code> (ابتدای خط)</h3>
+<p>کاراکتر <code>^</code> به معنی <strong>ابتدای خط</strong> است.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep "^root" /etc/passwd</div></div>
+<p>یعنی خط‌هایی را پیدا کن که با <code>root</code> شروع می‌شوند.</p>
+<p>نمونه:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">root:x:0:0
+admin:x:1:1
+myroot:x:2:2</div></div>
+<p>خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">root:x:0:0</div></div>
+
+<h3>علامت <code>$</code> (انتهای خط)</h3>
+<p>کاراکتر <code>$</code> به معنی <strong>انتهای خط</strong> است.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep "sh$" /etc/passwd</div></div>
+<p>یعنی خط‌هایی که با <code>sh</code> تمام می‌شوند.</p>
+<p>نمونه:</p>
+<div class="code-container"><span class="code-label">فایل</span><div class="code-block no-prompt">/bin/bash
+/bin/sh
+/bin/zsh</div></div>
+<p>خروجی:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">/bin/bash
+/bin/sh
+/bin/zsh</div></div>
+<p>زیرا هر سه با <code>sh</code> پایان می‌یابند.</p>
+
+<h3>علامت <code>.</code> (هر کاراکتر)</h3>
+<p>نقطه <code>.</code> یعنی <strong>هر یک کاراکتر</strong>.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep "r.ot" file.txt</div></div>
+<p>پیدا می‌کند:</p>
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">root
+riot
+r9ot</div></div>
+
+<h3>علامت <code>*</code></h3>
+<p>یعنی <strong>صفر یا چند بار تکرار</strong>.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep "ab*" file.txt</div></div>
+<p>مطابقت می‌دهد:</p>
+<div class="code-container"><span class="code-label">نتیجه</span><div class="code-block no-prompt">a
+ab
+abb
+abbb</div></div>
+
+<h3>علامت <code>.*</code></h3>
+<p>یکی از پرکاربردترین الگوها: <code>.*</code> یعنی <strong>هر تعداد کاراکتر</strong>.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep "^root.*bash$" /etc/passwd</div></div>
+<p>یعنی خطی که با <code>root</code> شروع شود و با <code>bash</code> تمام شود.</p>
+
+<h2>خط خالی (Empty Line)</h2>
+<p>گاهی لازم است فقط خطوط خالی را پیدا کنیم.</p>
+<p>الگو:</p>
+<div class="code-container"><span class="code-label">خط خالی</span><div class="code-block">grep "^$" file.txt</div></div>
+<p>توضیح:</p>
+<div class="code-container"><span class="code-label">توضیح</span><div class="code-block no-prompt">^   ابتدای خط
+$   انتهای خط
+اگر ابتدای خط بلافاصله به انتهای خط برسد،
+یعنی هیچ کاراکتری وجود ندارد.
+=> خط خالی</div></div>
+<div class="code-container"><span class="code-label">نمودار</span><div class="code-block no-prompt">^$
+││
+└┴── هیچ کاراکتری بین آن‌ها نیست</div></div>
+
+<h2>چند مثال مهم</h2>
+<h3>پیدا کردن کاربر root</h3>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep root /etc/passwd</div></div>
+
+<h3>حذف خطوط دارای bash</h3>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep -v bash /etc/passwd</div></div>
+
+<h3>جستجوی بدون حساسیت به حروف</h3>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep -i error /var/log/messages</div></div>
+
+<h3>پیدا کردن خطوطی که با root شروع می‌شوند</h3>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep "^root" /etc/passwd</div></div>
+
+<h3>پیدا کردن خطوطی که با sh تمام می‌شوند</h3>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep "sh$" /etc/passwd</div></div>
+
+<h3>پیدا کردن خطوط خالی</h3>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">grep "^$" file.txt</div></div>
+
+<h2>استفاده از grep همراه با Pipe</h2>
+<p>یکی از رایج‌ترین کاربردهای <code>grep</code>، استفاده همراه با Pipe است.</p>
+<p>مثال:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ps aux | grep ssh</div></div>
+<p>جریان اجرا:</p>
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">ps aux
+    │
+    ▼
+لیست پردازه‌ها
+    │
+    ▼
+grep ssh
+    │
+    ▼
+فقط پردازه‌های ssh</div></div>
+<p>مثال دیگر:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ls -l | grep ".txt$"</div></div>
+<p>خروجی: فقط فایل‌هایی که پسوند txt دارند.</p>
+
+<h2>تفاوت Pattern معمولی و Regex</h2>
+<table>
+<thead><tr><th>Pattern</th><th>معنی</th></tr></thead>
+<tbody>
+<tr><td><code>root</code></td><td>وجود عبارت root در هر جای خط</td></tr>
+<tr><td><code>^root</code></td><td>شروع خط با root</td></tr>
+<tr><td><code>root$</code></td><td>پایان خط با root</td></tr>
+<tr><td><code>^$</code></td><td>خط خالی</td></tr>
+<tr><td><code>sh$</code></td><td>پایان خط با sh</td></tr>
+<tr><td><code>.*</code></td><td>هر تعداد کاراکتر</td></tr>
+</tbody>
+</table>
+
+<div class="summary-box">
+<h3>جدول خلاصه دستورات مهم</h3>
+<table>
+<thead><tr><th>دستور</th><th>عملکرد</th></tr></thead>
+<tbody>
+<tr><td><code>grep root file</code></td><td>جستجوی عبارت root</td></tr>
+<tr><td><code>grep -i pattern file</code></td><td>بدون حساسیت به حروف</td></tr>
+<tr><td><code>grep -v pattern file</code></td><td>نمایش خطوط غیرمطابق</td></tr>
+<tr><td><code>grep -n pattern file</code></td><td>نمایش شماره خطوط</td></tr>
+<tr><td><code>grep -c pattern file</code></td><td>شمارش خطوط پیدا شده</td></tr>
+<tr><td><code>grep -r pattern dir</code></td><td>جستجو در پوشه</td></tr>
+<tr><td><code>grep "^root"</code></td><td>شروع خط با root</td></tr>
+<tr><td><code>grep "sh$"</code></td><td>پایان خط با sh</td></tr>
+<tr><td><code>grep "^$"</code></td><td>خط‌های خالی</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکات مهم LPIC-1</strong>
+<ul>
+    <li>⭐ <code>grep</code> مخفف <strong>Global Regular Expression Print</strong> است.</li>
+    <li>⭐ ساختار کلی دستور: <code>grep [options] pattern file</code></li>
+    <li>⭐ گزینه <code>-i</code> حساسیت به حروف کوچک و بزرگ را از بین می‌برد.</li>
+    <li>⭐ گزینه <code>-v</code> خطوط <strong>غیرمطابق</strong> را نمایش می‌دهد.</li>
+    <li>⭐ <code>^</code> یعنی <strong>ابتدای خط</strong>.</li>
+    <li>⭐ <code>$</code> یعنی <strong>انتهای خط</strong>.</li>
+    <li>⭐ <code>^$</code> یعنی <strong>خط کاملاً خالی</strong>.</li>
+    <li>⭐ <code>grep</code> معمولاً همراه با <strong>Pipe (<code>|</code>)</strong> استفاده می‌شود.</li>
+</ul>
+</div></div>
+
+<h2>🧪 تمرین</h2>
+<h3>تمرین ۱</h3>
+<p>کاربر <code>root</code> را در فایل <code>/etc/passwd</code> پیدا کنید.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">grep root /etc/passwd</div></div>
+
+<h3>تمرین ۲</h3>
+<p>تمام کاربرانی که Shell آن‌ها <code>bash</code> نیست را نمایش دهید.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">grep -v bash /etc/passwd</div></div>
+
+<h3>تمرین ۳</h3>
+<p>بدون حساسیت به بزرگی و کوچکی حروف، عبارت <code>error</code> را در یک فایل Log جستجو کنید.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">grep -i error /var/log/messages</div></div>
+
+<h3>تمرین ۴</h3>
+<p>خط‌هایی را پیدا کنید که با <code>root</code> شروع می‌شوند.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">grep "^root" /etc/passwd</div></div>
+
+<h3>تمرین ۵</h3>
+<p>خط‌های خالی یک فایل را پیدا کنید.</p>
+<div class="code-container"><span class="code-label">تمرین</span><div class="code-block">grep "^$" file.txt</div></div>
+
+<h2>خودآزمایی</h2>
+<div class="quiz-card"><p>❓ تست ۱: عبارت <code>grep</code> مخفف کدام گزینه است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) General Report Program</button>
+    <button onclick="selectOption(this)">ب) Global Regular Expression Print</button>
+    <button onclick="selectOption(this)">ج) Graphical Report Process</button>
+    <button onclick="selectOption(this)">د) General Regular Print</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br><code>grep</code> از عبارت <strong>Global Regular Expression Print</strong> گرفته شده است. سایر گزینه‌ها نام‌های ساختگی هستند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: کدام دستور تمام خطوطی را که <strong>با <code>root</code> شروع می‌شوند</strong> نمایش می‌دهد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>grep "root$" file</code></button>
+    <button onclick="selectOption(this)">ب) <code>grep "^root" file</code></button>
+    <button onclick="selectOption(this)">ج) <code>grep "^$" file</code></button>
+    <button onclick="selectOption(this)">د) <code>grep "root" file</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br>نماد <code>^</code> به ابتدای خط اشاره می‌کند. <code>root$</code> پایان خط را بررسی می‌کند، <code>^$</code> خطوط خالی را پیدا می‌کند و <code>root</code> بدون نماد، وجود عبارت را در هر جای خط جستجو می‌کند.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: کدام دستور خطوطی را نمایش می‌دهد که <strong>عبارت <code>bash</code> را ندارند؟</strong></p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>grep bash /etc/passwd</code></button>
+    <button onclick="selectOption(this)">ب) <code>grep -v bash /etc/passwd</code></button>
+    <button onclick="selectOption(this)">ج) <code>grep -i bash /etc/passwd</code></button>
+    <button onclick="selectOption(this)">د) <code>grep -c bash /etc/passwd</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br>گزینه <code>-v</code> نتیجه جستجو را معکوس می‌کند و خطوط غیرمطابق را نمایش می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: الگوی <code>^$</code> چه مفهومی دارد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) خطوطی که با <code>$</code> شروع می‌شوند.</button>
+    <button onclick="selectOption(this)">ب) خطوطی که با <code>^</code> پایان می‌یابند.</button>
+    <button onclick="selectOption(this)">ج) خطوط کاملاً خالی.</button>
+    <button onclick="selectOption(this)">د) تمام خطوط فایل.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>^</code> ابتدای خط و <code>$</code> انتهای خط را نشان می‌دهد. اگر هیچ کاراکتری بین آن‌ها نباشد، خط خالی است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: کدام دستور بدون توجه به بزرگی و کوچکی حروف، عبارت <code>error</code> را جستجو می‌کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>grep error file</code></button>
+    <button onclick="selectOption(this)">ب) <code>grep -v error file</code></button>
+    <button onclick="selectOption(this)">ج) <code>grep -i error file</code></button>
+    <button onclick="selectOption(this)">د) <code>grep -n error file</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br>گزینه <code>-i</code> جستجو را نسبت به حروف بزرگ و کوچک غیرحساس می‌کند؛ بنابراین <code>ERROR</code>، <code>Error</code> و <code>error</code> همگی پیدا خواهند شد.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>جمع‌بندی جلسه ۹</strong><br>
+<code>grep</code> یکی از قدرتمندترین ابزارهای جستجو در لینوکس است که با ترکیب Regex و Pipe می‌تواند کارهای بسیار پیچیده‌ای را انجام دهد. مهم‌ترین نکات:
+<ul>
+    <li><code>grep [options] pattern file</code> ساختار اصلی</li>
+    <li><code>-i</code> برای جستجوی غیرحساس به حروف</li>
+    <li><code>-v</code> برای نمایش خطوط غیرمطابق</li>
+    <li><code>^</code> ابتدای خط، <code>$</code> انتهای خط</li>
+    <li><code>^$</code> خطوط خالی</li>
+    <li>ترکیب با Pipe: <code>command | grep pattern</code></li>
+</ul>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/command-line/file-process-file-sum/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/command-line/redirect/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

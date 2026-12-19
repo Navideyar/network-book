@@ -87,6 +87,7 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
     const controls = [...document.querySelectorAll('.reader-chapter-controls')];
     const hasSessions = chapters.some(chapter => chapter.length > 1);
     let activeSection = 0;
+    let overview = false;
     const updatePickers = [];
     for (const control of controls) {
         const picker = control.querySelector('select');
@@ -125,7 +126,7 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
             next.setAttribute('aria-label', 'جلسه بعدی');
         }
         previous.addEventListener('click', () => showSection(activeSection - 1));
-        next.addEventListener('click', () => showSection(activeSection + 1));
+        next.addEventListener('click', () => showSection(activeSection + (overview ? 0 : 1)));
     }
 
     const label = document.querySelector('.reader-chapter-label');
@@ -147,15 +148,16 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
     });
     document.documentElement.classList.add('reader-nav-ready');
 
-    return section => {
+    return (section, { overviewLabel } = {}) => {
+        overview = Boolean(overviewLabel);
         const activeChapter = chapterPositions.get(section.chapterIndex);
         activeSection = sectionPositions.get(section);
         updatePickers.forEach(update => update(activeSection));
         for (const control of controls) {
             control.querySelector('[data-chapter-step="-1"]').disabled = activeSection === 0;
-            control.querySelector('[data-chapter-step="1"]').disabled = activeSection === sections.length - 1;
+            control.querySelector('[data-chapter-step="1"]').disabled = !overview && activeSection === sections.length - 1;
         }
-        label.textContent = unit + ' ' + chapterNumber(activeChapter + 1) + ' از ' + chapterTotal;
+        label.textContent = overviewLabel || unit + ' ' + chapterNumber(activeChapter + 1) + ' از ' + chapterTotal;
         meter.style.setProperty('--chapter-position', ((activeChapter + 1) * 100 / chapters.length) + '%');
     };
 }

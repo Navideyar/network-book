@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Redirect | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «Redirect» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/command-line/redirect/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/command-line/redirect/">
+    <meta property="og:title" content="Redirect | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «Redirect» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/command-line/redirect/#page","url":"https://navidyar.ir/lpic1/command-line/redirect/","name":"Redirect | لینوکس LPIC-1 نویدیار","description":"درس «Redirect» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/command-line/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/command-line/redirect/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/command-line/redirect/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/command-line/redirect/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"کار با خط فرمان","item":"https://navidyar.ir/lpic1/command-line/"},{"@type":"ListItem","position":4,"name":"Redirect","item":"https://navidyar.ir/lpic1/command-line/redirect/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/command-line/redirect/#lesson","name":"Redirect","url":"https://navidyar.ir/lpic1/command-line/redirect/","description":"درس «Redirect» از فصل «کار با خط فرمان» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch1-10"><div class="section active" id="ch1-10">
+<div class="section-header">
+    <div class="section-badge">۱</div>
+    <div>
+        <h1>انتقال ورودی و خروجی (Redirect)</h1>
+        <div class="meta">کار با خط فرمان · بخش ۱۰ از ۱۴</div>
+    </div>
+</div>
+
+<p>در جلسات قبل با نحوه ساخت، نمایش، پردازش و صحت‌سنجی فایل‌ها آشنا شدیم. در این جلسه یکی از مهم‌ترین و پرکاربردترین مفاهیم خط فرمان لینوکس را یاد می‌گیریم: <strong>Redirect</strong> یا <strong>تغییر مسیر ورودی/خروجی</strong>.</p>
+
+<p>این مفهوم پایه و اساس بسیاری از دستورات پیچیده‌تر در آینده (مثل <code>pipe</code>، اسکریپت‌نویسی و مدیریت لاگ) است، پس باید کاملاً آن را درک کنید.</p>
+
+<h2>سه کانال اصلی در لینوکس</h2>
+
+<p>هر دستوری که در ترمینال اجرا می‌کنید، با سه <strong>کانال ورودی/خروجی</strong> استاندارد سروکار دارد:</p>
+
+<table>
+<thead><tr><th>نام</th><th>شماره (File Descriptor)</th><th>توضیح</th></tr></thead>
+<tbody>
+<tr><td><strong>STDIN</strong></td><td><code>0</code></td><td>ورودی استاندارد (معمولاً صفحه‌کلید)</td></tr>
+<tr><td><strong>STDOUT</strong></td><td><code>1</code></td><td>خروجی استاندارد (معمولاً صفحه نمایش)</td></tr>
+<tr><td><strong>STDERR</strong></td><td><code>2</code></td><td>خروجی خطا (معمولاً صفحه نمایش)</td></tr>
+</tbody>
+</table>
+
+<div class="code-container"><span class="code-label">جریان داده</span><div class="code-block no-prompt">                 ┌───────────┐
+  Keyboard ─────▶│           │─────▶ Screen (STDOUT)
+   (STDIN=0)      │  Command  │
+                 │           │─────▶ Screen (STDERR)
+                 └───────────┘</div></div>
+
+<p>به‌طور پیش‌فرض:</p>
+<ul>
+    <li><strong>STDIN</strong> از صفحه‌کلید خوانده می‌شود.</li>
+    <li><strong>STDOUT</strong> و <strong>STDERR</strong> هر دو روی صفحه نمایش (ترمینال) چاپ می‌شوند؛ با این تفاوت که STDOUT خروجی موفق و STDERR پیام خطا را نشان می‌دهد.</li>
+</ul>
+
+<p>مثال ساده:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ls /root</div></div>
+
+<p>اگر دسترسی کافی نداشته باشید، پیام خطا (STDERR) روی صفحه چاپ می‌شود؛ اگر دسترسی داشته باشید، لیست فایل‌ها (STDOUT) نمایش داده می‌شود. هر دو در ظاهر شبیه هم دیده می‌شوند، اما لینوکس آن‌ها را <strong>دو کانال جداگانه</strong> می‌داند و همین موضوع باعث می‌شود بتوانیم آن‌ها را جدا از هم مدیریت کنیم.</p>
+
+<h2>جدول عملگرهای Redirect</h2>
+
+<table>
+<thead><tr><th>عملگر</th><th>عملکرد</th></tr></thead>
+<tbody>
+<tr><td><code>></code></td><td>انتقال STDOUT به فایل مشخص‌شده. اگر فایل وجود داشته باشد، <strong>بازنویسی (Overwrite)</strong> می‌شود؛ اگر نباشد، ساخته می‌شود.</td></tr>
+<tr><td><code>>></code></td><td>انتقال STDOUT به فایل مشخص‌شده. اگر فایل وجود داشته باشد، محتوا به انتهای آن <strong>اضافه (Append)</strong> می‌شود؛ اگر نباشد، ساخته می‌شود.</td></tr>
+<tr><td><code>2></code></td><td>انتقال STDERR به فایل مشخص‌شده. در صورت وجود فایل، بازنویسی می‌شود؛ در غیر این صورت ساخته می‌شود.</td></tr>
+<tr><td><code>2>></code></td><td>انتقال STDERR به فایل مشخص‌شده به‌صورت Append.</td></tr>
+<tr><td><code>&></code></td><td>انتقال <strong>هم‌زمان STDOUT و STDERR</strong> به فایل مشخص‌شده، به‌صورت Overwrite.</td></tr>
+<tr><td><code>&>></code></td><td>انتقال <strong>هم‌زمان STDOUT و STDERR</strong> به فایل مشخص‌شده، به‌صورت Append.</td></tr>
+<tr><td><code><</code></td><td>خواندن STDIN از یک فایل مشخص، به‌جای صفحه‌کلید.</td></tr>
+<tr><td><code>< ... > ...</code></td><td>خواندن STDIN از یک فایل و در همان زمان انتقال STDOUT به فایل مشخص‌شده.</td></tr>
+</tbody>
+</table>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>نکته مهم</strong>در <strong>Bash استاندارد</strong> سینتکس صحیح برای ترکیب STDOUT و STDERR، <code>&></code> (Overwrite) و <code>&>></code> (Append) است. توجه کنید که <code>&&</code> در Bash معنای کاملاً متفاوتی دارد (اجرای دستور دوم فقط در صورت موفقیت دستور اول) و ربطی به Redirect ندارد.</div></div>
+
+<h2><code>></code> — انتقال STDOUT (Overwrite)</h2>
+
+<p>خروجی یک دستور را در فایل ذخیره می‌کند و اگر فایل از قبل وجود داشته باشد، <strong>کاملاً پاک و بازنویسی</strong> می‌شود.</p>
+
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ls -l > filelist.txt</div></div>
+
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">ls -l
+   │
+   ▼  (STDOUT)
+filelist.txt   (محتوای قبلی پاک می‌شود)</div></div>
+
+<div class="box warning"><i class="fas fa-exclamation-triangle"></i><div><strong>هشدار</strong>اگر دوباره همین دستور را اجرا کنید، محتوای قبلی فایل <code>filelist.txt</code> <strong>از بین می‌رود</strong> و با خروجی جدید جایگزین می‌شود.</div></div>
+
+<h2><code>>></code> — انتقال STDOUT (Append)</h2>
+
+<p>خروجی دستور به <strong>انتهای</strong> فایل اضافه می‌شود و محتوای قبلی فایل حفظ می‌شود.</p>
+
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">echo "Line 1" > log.txt
+echo "Line 2" >> log.txt
+echo "Line 3" >> log.txt</div></div>
+
+<p>محتوای نهایی <code>log.txt</code>:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">Line 1
+Line 2
+Line 3</div></div>
+
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">echo "Line 1"  ──▶  >   ──▶  log.txt  (پاک و ساخته می‌شود)
+echo "Line 2"  ──▶  >>  ──▶  log.txt  (اضافه می‌شود)
+echo "Line 3"  ──▶  >>  ──▶  log.txt  (اضافه می‌شود)</div></div>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>کاربرد رایج</strong>نوشتن لاگ‌های پی‌درپی در یک فایل بدون از دست دادن سوابق قبلی.</div></div>
+
+<h2><code>2></code> و <code>2>></code> — انتقال STDERR</h2>
+
+<p>فقط پیام‌های <strong>خطا</strong> را به فایل هدایت می‌کند؛ خروجی موفق (STDOUT) همچنان روی صفحه نمایش داده می‌شود.</p>
+
+<p>مثال: فرض کنید فایل <code>notexist.txt</code> وجود ندارد:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">cat notexist.txt 2> error.log</div></div>
+
+<p>چون دستور با خطا مواجه می‌شود، هیچ‌چیز روی صفحه چاپ نمی‌شود و پیام خطا داخل <code>error.log</code> ذخیره می‌شود.</p>
+
+<p>مثال ترکیبی با یک فایل موجود و یک فایل ناموجود:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">cat file1.txt notexist.txt 2> error.log</div></div>
+
+<p>نتیجه:</p>
+<ul>
+    <li>محتوای <code>file1.txt</code> روی <strong>صفحه نمایش</strong> چاپ می‌شود (چون STDOUT است).</li>
+    <li>پیام خطای مربوط به <code>notexist.txt</code> داخل <code>error.log</code> ذخیره می‌شود (چون STDERR است).</li>
+</ul>
+
+<p>برای append کردن خطاها بدون پاک کردن فایل قبلی:</p>
+<div class="code-container"><span class="code-label">append</span><div class="code-block">cat notexist.txt 2>> error.log</div></div>
+
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">cat file1.txt notexist.txt
+        │              │
+     STDOUT         STDERR
+        │              │
+        ▼              ▼
+     Screen        error.log</div></div>
+
+<h2><code>&></code> و <code>&>></code> — انتقال هم‌زمان STDOUT و STDERR</h2>
+
+<p>گاهی می‌خواهید <strong>هم خروجی موفق و هم پیام خطا</strong>، هر دو در یک فایل واحد ذخیره شوند؛ مثلاً هنگام اجرای یک اسکریپت طولانی که می‌خواهید کل لاگ آن (چه موفق چه خطا) را نگه دارید.</p>
+
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">ls file1.txt notexist.txt &> all_output.log</div></div>
+
+<p>محتوای <code>all_output.log</code> شامل هم نام <code>file1.txt</code> (خروجی موفق) و هم پیام خطای مربوط به <code>notexist.txt</code> خواهد بود.</p>
+
+<p>برای append کردن:</p>
+<div class="code-container"><span class="code-label">append</span><div class="code-block">ls file1.txt notexist.txt &>> all_output.log</div></div>
+
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">STDOUT ──┐
+         ├──▶ &> / &>>  ──▶  all_output.log
+STDERR ──┘</div></div>
+
+<h3>روش جایگزین و سنتی‌تر</h3>
+
+<p>قبل از رایج شدن <code>&></code> در نسخه‌های جدیدتر Bash، از روش زیر برای انجام همین کار استفاده می‌شد و همچنان در اسکریپت‌های قدیمی‌تر دیده می‌شود:</p>
+
+<div class="code-container"><span class="code-label">روش سنتی</span><div class="code-block">ls file1.txt notexist.txt > all_output.log 2>&1</div></div>
+
+<p>در این دستور، ابتدا STDOUT به فایل هدایت می‌شود و سپس <code>2>&1</code> یعنی «STDERR هم به همان‌جایی برود که STDOUT رفته است».</p>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته مهم</strong>در این روش <strong>ترتیب نوشتن</strong> اهمیت دارد. دستور <code>2>&1 > file.txt</code> نتیجه‌ی متفاوتی نسبت به <code>> file.txt 2>&1</code> می‌دهد، چون در حالت اول، STDERR هنوز به ترمینال اشاره می‌کند و فقط بعداً STDOUT تغییر مسیر می‌دهد.</div></div>
+
+<h2><code><</code> — انتقال STDIN از فایل</h2>
+
+<p>به‌جای اینکه ورودی یک دستور را از صفحه‌کلید تایپ کنید، می‌توانید آن را از یک فایل بخوانید.</p>
+
+<p>مثال با دستور <code>wc</code> (شمارش):</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">wc -l < names.txt</div></div>
+
+<p>در اینجا <code>wc</code> محتوای فایل <code>names.txt</code> را به‌جای صفحه‌کلید، به‌عنوان ورودی دریافت می‌کند و تعداد خطوط آن را می‌شمارد.</p>
+
+<p>مثال دیگر با برنامه‌هایی که منتظر ورودی تعاملی هستند:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">mail -s "Subject" user@example.com < message.txt</div></div>
+
+<p>در این حالت، محتوای <code>message.txt</code> به‌جای اینکه شما آن را تایپ کنید، مستقیم به‌عنوان بدنه ایمیل خوانده می‌شود.</p>
+
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">names.txt
+   │
+   ▼ (STDIN)
+  wc -l
+   │
+   ▼ (STDOUT)
+ Screen</div></div>
+
+<h2><code>< ... > ...</code> — ترکیب STDIN و STDOUT</h2>
+
+<p>با نوشتن <code><</code> و <code>></code> در کنار هم در یک خط دستور، می‌توانید هم‌زمان از یک فایل به‌عنوان <strong>STDIN</strong> استفاده کنید و <strong>STDOUT</strong> را هم به فایل دیگری هدایت کنید.</p>
+
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">command <input.txt >output.txt</div></div>
+
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">input.txt
+   │
+   ▼ (STDIN)
+ command
+   │
+   ▼ (STDOUT)
+output.txt</div></div>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>نکته</strong>این حالت با علامت ترکیبی <code><></code> که در برخی جدول‌های آموزشی دیده می‌شود، از نظر مفهومی یکی است — یعنی «هم‌زمان خواندن از یک فایل و نوشتن در فایل دیگر» — و در عمل با نوشتن <code><</code> و <code>></code> پشت‌سرهم در یک خط دستور پیاده‌سازی می‌شود.</div></div>
+
+<h2>فایل مخصوص دور ریختن — <code>/dev/null</code></h2>
+
+<p>گاهی نمی‌خواهید نه خروجی و نه خطا را در هیچ‌کجا ذخیره کنید و فقط می‌خواهید آن‌ها <strong>نادیده گرفته شوند</strong>. برای این کار از فایل مخصوص <code>/dev/null</code> استفاده می‌شود؛ فایلی که هر چیزی به آن نوشته شود، برای همیشه از بین می‌رود.</p>
+
+<p>نادیده گرفتن خطاها:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">find / -name "*.conf" 2> /dev/null</div></div>
+
+<p>نادیده گرفتن کامل خروجی و خطا:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">command &> /dev/null</div></div>
+
+<div class="code-container"><span class="code-label">جریان</span><div class="code-block no-prompt">هر داده‌ای
+    │
+    ▼
+ /dev/null
+    │
+    ▼
+  (نابود می‌شود)</div></div>
+
+<div class="box note"><i class="fas fa-lightbulb"></i><div><strong>کاربرد رایج</strong>در اسکریپت‌ها و کرون‌جاب‌ها (Cron Jobs) برای جلوگیری از شلوغ شدن خروجی با پیام‌های غیرضروری.</div></div>
+
+<div class="summary-box">
+<h3>جدول خلاصه عملگرهای Redirect</h3>
+<table>
+<thead><tr><th>عملگر</th><th>کانال</th><th>عملکرد</th></tr></thead>
+<tbody>
+<tr><td><code>></code></td><td>STDOUT</td><td>بازنویسی فایل</td></tr>
+<tr><td><code>>></code></td><td>STDOUT</td><td>اضافه کردن به انتهای فایل</td></tr>
+<tr><td><code>2></code></td><td>STDERR</td><td>بازنویسی فایل خطا</td></tr>
+<tr><td><code>2>></code></td><td>STDERR</td><td>اضافه کردن به انتهای فایل خطا</td></tr>
+<tr><td><code>&></code></td><td>STDOUT + STDERR</td><td>بازنویسی هر دو در یک فایل</td></tr>
+<tr><td><code>&>></code></td><td>STDOUT + STDERR</td><td>اضافه کردن هر دو به یک فایل</td></tr>
+<tr><td><code>> file 2>&1</code></td><td>STDOUT + STDERR</td><td>روش سنتی برای ترکیب هر دو در یک فایل</td></tr>
+<tr><td><code><</code></td><td>STDIN</td><td>خواندن ورودی از فایل</td></tr>
+<tr><td><code>< ... > ...</code></td><td>STDIN + STDOUT</td><td>خواندن ورودی از فایل و نوشتن خروجی در فایل دیگر</td></tr>
+<tr><td><code>2> /dev/null</code></td><td>STDERR</td><td>نادیده گرفتن کامل پیام‌های خطا</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکات مهم LPIC-1</strong>
+<ul>
+    <li>⭐ سه کانال استاندارد: <strong>STDIN (0)</strong>، <strong>STDOUT (1)</strong>، <strong>STDERR (2)</strong>.</li>
+    <li>⭐ <code>></code> فایل را <strong>پاک و بازنویسی</strong> می‌کند؛ <code>>></code> به فایل <strong>اضافه</strong> می‌کند.</li>
+    <li>⭐ برای هدایت خطا از <code>2></code> و برای هدایت هم‌زمان خروجی و خطا از <code>&></code> استفاده می‌شود.</li>
+    <li>⭐ روش سنتی‌تر برای ترکیب STDOUT و STDERR: <code>command > file 2>&1</code> — و <strong>ترتیب نوشتن</strong> در این روش اهمیت دارد.</li>
+    <li>⭐ <code><</code> ورودی دستور را از یک فایل به‌جای صفحه‌کلید می‌خواند.</li>
+    <li>⭐ <code>/dev/null</code> یک «سیاه‌چاله» است؛ هر چیزی که به آن هدایت شود، برای همیشه حذف می‌شود.</li>
+    <li>⭐ Redirect با <strong>Pipe (<code>|</code>)</strong> که در جلسه بعد می‌بینیم فرق دارد: Redirect خروجی را به <strong>فایل</strong> می‌فرستد، اما Pipe خروجی یک دستور را به <strong>ورودی دستور دیگر</strong> وصل می‌کند.</li>
+</ul>
+</div></div>
+
+<h2>🧪 تمرین</h2>
+
+<h3>تمرین ۱</h3>
+<p>خروجی دستور <code>ls -l</code> را در فایلی به نام <code>list.txt</code> ذخیره کنید، سپس دوباره همان دستور را اجرا کنید و ببینید محتوای فایل چه تغییری می‌کند.</p>
+
+<h3>تمرین ۲</h3>
+<p>با استفاده از <code>echo</code> و عملگر <code>>></code> سه خط متن پشت‌سرهم به یک فایل اضافه کنید بدون آنکه خطوط قبلی پاک شوند.</p>
+
+<h3>تمرین ۳</h3>
+<p>دستوری اجرا کنید که یک فایل ناموجود را بخواند (مثلاً <code>cat notfound.txt</code>) و پیام خطای آن را با <code>2></code> در فایلی جداگانه ذخیره کنید.</p>
+
+<h3>تمرین ۴</h3>
+<p>دستوری بنویسید که هم‌زمان یک فایل موجود و یک فایل ناموجود را بخواند و با <code>&></code> هر دو خروجی (موفق و خطا) را در یک فایل واحد ذخیره کنید.</p>
+
+<h3>تمرین ۵</h3>
+<p>با استفاده از <code><</code> تعداد خطوط یک فایل را از طریق <code>wc -l</code> بدون تایپ مستقیم محاسبه کنید.</p>
+
+<h3>تمرین ۶</h3>
+<p>یک دستور بنویسید که پیام‌های خطای آن به‌طور کامل نادیده گرفته شود (با هدایت به <code>/dev/null</code>).</p>
+
+<h2>خودآزمایی</h2>
+
+<div class="quiz-card"><p>❓ تست ۱: اگر فایل مقصد از قبل وجود داشته باشد، عملگر <code>></code> با آن چه می‌کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) به انتهای آن اضافه می‌کند.</button>
+    <button onclick="selectOption(this)">ب) آن را کاملاً بازنویسی (Overwrite) می‌کند.</button>
+    <button onclick="selectOption(this)">ج) فایل را حذف می‌کند بدون ساخت فایل جدید.</button>
+    <button onclick="selectOption(this)">د) خطا می‌دهد و دستور اجرا نمی‌شود.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br>عملگر <code>></code> محتوای فایل مقصد را در صورت وجود، به‌طور کامل بازنویسی می‌کند. برای اضافه کردن بدون پاک کردن محتوای قبلی باید از <code>>></code> استفاده شود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: کدام عملگر فقط پیام‌های <strong>خطا (STDERR)</strong> را به فایل هدایت می‌کند و آن را به فایل قبلی اضافه می‌کند (بدون پاک کردن)؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>></code></button>
+    <button onclick="selectOption(this)">ب) <code>2></code></button>
+    <button onclick="selectOption(this)">ج) <code>2>></code></button>
+    <button onclick="selectOption(this)">د) <code><</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>2></code> فقط STDERR را هدایت می‌کند اما فایل را بازنویسی می‌کند، در حالی که <code>2>></code> همان کار را انجام می‌دهد ولی به‌صورت Append (اضافه به انتهای فایل). گزینه <code>></code> مربوط به STDOUT است و <code><</code> برای خواندن STDIN استفاده می‌شود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: کدام دستور، هر دو خروجی STDOUT و STDERR را هم‌زمان و به‌صورت بازنویسی در یک فایل ذخیره می‌کند؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>command > file.txt</code></button>
+    <button onclick="selectOption(this)">ب) <code>command 2> file.txt</code></button>
+    <button onclick="selectOption(this)">ج) <code>command &> file.txt</code></button>
+    <button onclick="selectOption(this)">د) <code>command < file.txt</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>&></code> هر دو کانال STDOUT و STDERR را هم‌زمان به فایل مشخص‌شده هدایت می‌کند و فایل را بازنویسی می‌کند. گزینه‌های A و B فقط یکی از دو کانال را هدایت می‌کنند و گزینه D مربوط به خواندن ورودی است، نه نوشتن خروجی.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: در دستور <code>command > file.txt 2>&1</code>، عبارت <code>2>&1</code> به چه معناست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) خروجی خطا به فایل جداگانه‌ای هدایت می‌شود.</button>
+    <button onclick="selectOption(this)">ب) خروجی خطا (STDERR) به همان مقصدی هدایت می‌شود که STDOUT در حال حاضر به آن اشاره دارد.</button>
+    <button onclick="selectOption(this)">ج) STDIN از فایل خوانده می‌شود.</button>
+    <button onclick="selectOption(this)">د) هر دو خروجی نادیده گرفته می‌شوند.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br><code>2>&1</code> یعنی «فایل‌دیسکریپتور شماره ۲ (STDERR) را به همان‌جایی هدایت کن که فایل‌دیسکریپتور شماره ۱ (STDOUT) در حال حاضر به آن اشاره دارد». چون این عبارت بعد از <code>> file.txt</code> نوشته شده، STDOUT از قبل به <code>file.txt</code> هدایت شده و STDERR هم به همان‌جا می‌رود.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: هدف اصلی هدایت خروجی یک دستور به <code>/dev/null</code> چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) ذخیره دائمی خروجی در یک فایل امن.</button>
+    <button onclick="selectOption(this)">ب) افزایش سرعت اجرای دستور.</button>
+    <button onclick="selectOption(this)">ج) نادیده گرفتن و حذف کامل خروجی یا پیام خطا.</button>
+    <button onclick="selectOption(this)">د) تبدیل STDOUT به STDIN.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>/dev/null</code> یک فایل مخصوص در لینوکس است که هر داده‌ای به آن نوشته شود، بلافاصله از بین می‌رود. این روش معمولاً برای نادیده گرفتن پیام‌های غیرضروری خروجی یا خطا، به‌خصوص در اسکریپت‌ها و کرون‌جاب‌ها، استفاده می‌شود.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>جمع‌بندی جلسه ۱۰</strong><br>
+Redirect یکی از مفاهیم پایه‌ای و حیاتی خط فرمان لینوکس است که با درک صحیح آن می‌توانید خروجی دستورات را به‌صورت دلخواه مدیریت کنید. مهم‌ترین نکات:
+<ul>
+    <li>سه کانال اصلی: STDIN (0)، STDOUT (1)، STDERR (2)</li>
+    <li><code>></code> برای بازنویسی، <code>>></code> برای اضافه کردن</li>
+    <li><code>2></code> و <code>2>></code> برای مدیریت خطاها</li>
+    <li><code>&></code> و <code>&>></code> برای ترکیب خروجی و خطا</li>
+    <li><code><</code> برای خواندن ورودی از فایل</li>
+    <li><code>/dev/null</code> برای دور ریختن خروجی‌های غیرضروری</li>
+</ul>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/command-line/grep/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/command-line/pipe-tr/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>

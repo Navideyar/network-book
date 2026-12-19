@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <!-- ============================================================
+         سرصفحه (Head)
+         شامل متا تگ‌ها، عنوان، فونت‌ها، آیکون‌ها و استایل‌های اصلی
+         ============================================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>kill + تکمیلی مدیریت Process | لینوکس LPIC-1 نویدیار</title>
+    <meta name="description" content="درس «kill + تکمیلی مدیریت Process» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.">
+    <link rel="canonical" href="https://navidyar.ir/lpic1/software-processes/kill-process/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/lpic1/software-processes/kill-process/">
+    <meta property="og:title" content="kill + تکمیلی مدیریت Process | لینوکس LPIC-1 نویدیار">
+    <meta property="og:description" content="درس «kill + تکمیلی مدیریت Process» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/lpic1/software-processes/kill-process/#page","url":"https://navidyar.ir/lpic1/software-processes/kill-process/","name":"kill + تکمیلی مدیریت Process | لینوکس LPIC-1 نویدیار","description":"درس «kill + تکمیلی مدیریت Process» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/software-processes/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/lpic1/software-processes/kill-process/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/lpic1/software-processes/kill-process/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/lpic1/software-processes/kill-process/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه فارسی لینوکس و آموزش LPIC-1","item":"https://navidyar.ir/lpic1/"},{"@type":"ListItem","position":3,"name":"مدیریت نرم‌افزار و فرآیندها","item":"https://navidyar.ir/lpic1/software-processes/"},{"@type":"ListItem","position":4,"name":"kill + تکمیلی مدیریت Process","item":"https://navidyar.ir/lpic1/software-processes/kill-process/"}]},{"@type":"Course","@id":"https://navidyar.ir/lpic1/#course","name":"آموزش لینوکس LPIC-1","description":"جزوه دوره لینوکس LPIC-1 برای یادگیری مبانی لینوکس، مدیریت سیستم و کار با خط فرمان.","url":"https://navidyar.ir/lpic1/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/lpic1/software-processes/kill-process/#lesson","name":"kill + تکمیلی مدیریت Process","url":"https://navidyar.ir/lpic1/software-processes/kill-process/","description":"درس «kill + تکمیلی مدیریت Process» از فصل «مدیریت نرم افزار و فرآیندها» در جزوه فارسی لینوکس LPIC-1.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/lpic1/#course"}}]}</script>
+
+    <!-- فونت وزیرمتن برای متن‌های فارسی -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet">
+    <!-- فونت JetBrains Mono برای نمایش کدها -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 برای آیکون‌ها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../../../lpic1/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display: block; overflow-x: auto; } .sidebar-toggle, .reader-chapter-controls { display: none !important; }</style></noscript>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    بخش ۲۰ – نوار ناوبری (HTML)
+    ============================================================ -->
+    <nav class="navbar" aria-label="ناوبری درسنامه LPIC-1">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-ubuntu"></i></div>
+            <span>ZeroDay · LPIC-1 </span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../lpic1-exercises/">تمرین</a>
+            <a href="../../../lpic1-review/">مرور</a>
+            <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- ============================================================
+    بخش ۲۱ – نوار پیشرفت (Progress Bar)
+    ============================================================ -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- ============================================================
+    بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
+    ============================================================ -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- ============================================================
+    بخش ۲۳ – اوورلی سایدبار (برای بستن با کلیک بیرون)
+    ============================================================ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============================================================
+    بخش ۲۴ – نوار کناری (Sidebar) شامل فهرست مطالب
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../lpic1/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">م</span><span>مقدمه</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/introduction/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="intro-1" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/linux/">Linux و ساختار سیستم‌عامل</a></li><li><a data-reader data-lesson="intro-2" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/lab-almalinux-debian/">ساخت Lab و نصب AlmaLinux + Debian</a></li><li><a data-reader data-lesson="intro-3" data-chapter-index="0" data-chapter-title="مقدمه" href="../../../lpic1/introduction/repository-mirror-vm-ssh/">Repository، Mirror، شبکه VM و SSH</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>کار با خط فرمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/command-line/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch1-1" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/terminal-shell-command/">Terminal, Shell, Command</a></li><li><a data-reader data-lesson="ch1-2" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/addressing-in-linux-cd-ls/">Addressing in Linux + cd + ls</a></li><li><a data-reader data-lesson="ch1-3" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/show-file-make-file/">Show File + Make File</a></li><li><a data-reader data-lesson="ch1-4" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/variable-history/">Variable + History</a></li><li><a data-reader data-lesson="ch1-5" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/man/">man + آشنایی با ویرایش فایل</a></li><li><a data-reader data-lesson="ch1-6" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/vi/">vi</a></li><li><a data-reader data-lesson="ch1-7" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/nano-vi/">nano + مقایسه با vi</a></li><li><a data-reader data-lesson="ch1-8" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/file-process-file-sum/">File Process + File Sum</a></li><li><a data-reader data-lesson="ch1-9" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/grep/">grep</a></li><li><a data-reader data-lesson="ch1-10" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/redirect/">Redirect</a></li><li><a data-reader data-lesson="ch1-11" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/pipe-tr/">Pipe + tr</a></li><li><a data-reader data-lesson="ch1-12" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/sed/">sed</a></li><li><a data-reader data-lesson="ch1-13" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/xargs/">xargs</a></li><li><a data-reader data-lesson="ch1-14" data-chapter-index="1" data-chapter-title="کار با خط فرمان" href="../../../lpic1/command-line/ch1-14/">مرور و جمع‌بندی فصل ۱</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>مدیریت نرم‌افزار و فرآیندها</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/software-processes/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch2-1" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/basic-installations/">Basic Installations</a></li><li><a data-reader data-lesson="ch2-2" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-tmux-from-source-rpm-and-deb/">Install Tmux From Source + RPM and DEB</a></li><li><a data-reader data-lesson="ch2-3" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/install-in-debian-install-in-redhat/">Install in Debian + Install in RedHat</a></li><li><a data-reader data-lesson="ch2-4" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/snap-and-appimage-install-zabbix/">Snap and AppImage + Install Zabbix</a></li><li><a data-reader data-lesson="ch2-5" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/ldd-top-and-ps/">ldd + top and ps</a></li><li><a data-reader data-lesson="ch2-6" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/tmux/">tmux</a></li><li><a data-reader data-lesson="ch2-7" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/kill-process/">kill + تکمیلی مدیریت Process</a></li><li><a data-reader data-lesson="ch2-8" data-chapter-index="2" data-chapter-title="مدیریت نرم‌افزار و فرآیندها" href="../../../lpic1/software-processes/process/">مرور و جمع‌بندی مدیریت نرم‌افزار و Processها</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>سخت‌افزار، دیسک و سیستم فایل</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/hardware-storage/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch3-intro" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/intro-hardware-storage-concepts/">Intro — Hardware &amp; Storage Concepts</a></li><li><a data-reader data-lesson="ch3-lshw" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lshw/">lshw — شناسایی سخت‌افزار</a></li><li><a data-reader data-lesson="ch3-kernel-modules" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/linux-kernel-kernel-modules/">Linux Kernel &amp; Kernel Modules</a></li><li><a data-reader data-lesson="ch3-disk-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/">Disk Concepts — دیسک، Partition، Filesystem، Mount</a></li><li><a data-reader data-lesson="ch3-fdisk" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/fdisk/">fdisk — پارتیشن‌بندی دیسک</a></li><li><a data-reader data-lesson="ch3-lvm-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/lvm/">LVM — مفاهیم و ساختار</a></li><li><a data-reader data-lesson="ch3-lvm-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/ch3-lvm-practice/">LVM — پیاده‌سازی عملی و مدیریت</a></li><li><a data-reader data-lesson="ch3-raid-concepts" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid-level/">RAID — مفاهیم و Levelها</a></li><li><a data-reader data-lesson="ch3-raid-practice" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/raid/">RAID — پیاده‌سازی و مدیریت</a></li><li><a data-reader data-lesson="ch3-df-du" data-chapter-index="3" data-chapter-title="سخت‌افزار، دیسک و سیستم فایل" href="../../../lpic1/hardware-storage/df-du/">df و du — مدیریت و بررسی فضای دیسک</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>فایل‌ها، مجوزها و آرشیو</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/files-permissions/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch4-1" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/intro-file-directory-management/">Intro + File &amp; Directory Management</a></li><li><a data-reader data-lesson="ch4-2" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/compression-archive/">Compression &amp; Archive</a></li><li><a data-reader data-lesson="ch4-3" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/backup-dd/">Backup &amp; dd</a></li><li><a data-reader data-lesson="ch4-4" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/hard-link-symbolic-link/">Hard Link &amp; Symbolic Link</a></li><li><a data-reader data-lesson="ch4-5" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-permissions-ownership/">File Permissions &amp; Ownership</a></li><li><a data-reader data-lesson="ch4-6" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/acl-access-control-lists/">ACL — Access Control Lists</a></li><li><a data-reader data-lesson="ch4-7" data-chapter-index="4" data-chapter-title="فایل‌ها، مجوزها و آرشیو" href="../../../lpic1/files-permissions/file-search/">File Search</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>بوت، سیستم‌عامل و مجازی‌سازی</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/boot-virtualization/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch5-1" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/intro-boot-linux/">Intro + Boot Linux</a></li><li><a data-reader data-lesson="ch5-2" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/boot-loader/">Boot Loader</a></li><li><a data-reader data-lesson="ch5-3" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/manual-boot-linux/">Manual Boot Linux</a></li><li><a data-reader data-lesson="ch5-4" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/">Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10</a></li><li><a data-reader data-lesson="ch5-5" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/systemd-send-message/">Systemd + Send Message</a></li><li><a data-reader data-lesson="ch5-6" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/virtualisation/">Virtualisation</a></li><li><a data-reader data-lesson="ch5-7" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/docker-kvm/">Docker + KVM</a></li><li><a data-reader data-lesson="ch5-8" data-chapter-index="5" data-chapter-title="بوت، سیستم‌عامل و مجازی‌سازی" href="../../../lpic1/boot-virtualization/proxmox/">Proxmox</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>محیط گرافیکی و دسترسی از راه دور</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/desktop-remote-access/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch6-1" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/intro-gui-concepts-install-gui/">Intro + GUI Concepts + Install GUI</a></li><li><a data-reader data-lesson="ch6-2" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/gui-accessibility/">GUI + Accessibility</a></li><li><a data-reader data-lesson="ch6-3" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/remote-desktop-local-access/">Remote Desktop + Local Access</a></li><li><a data-reader data-lesson="ch6-4" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/time-management-printer-management/">Time Management + Printer Management</a></li><li><a data-reader data-lesson="ch6-5" data-chapter-index="6" data-chapter-title="محیط گرافیکی و دسترسی از راه دور" href="../../../lpic1/desktop-remote-access/ch6-5/">مرور و جمع‌بندی فصل ۶</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>مدیریت کاربران، لاگ و سرور زمان</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/users-logs-time/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch7-1" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/linux-users-user-management-user/">Linux Users &amp; User Management — کاربران و ایجاد User</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/privilege-management-sudo/">Privilege Management — مدیریت دسترسی با sudo</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/mail-log-management-mail-server-log/">Mail &amp; Log Management — Mail Server و مدیریت Logها</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="7" data-chapter-title="مدیریت کاربران، لاگ و سرور زمان" href="../../../lpic1/users-logs-time/time-management-time-server/">Time Management — مدیریت زمان و Time Server</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>شبکه در لینوکس</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/linux-networking/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch8-1" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-fundamentals/">Network Fundamentals — مفاهیم پایه شبکه</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-configuration/">Network Configuration — پیکربندی شبکه</a></li><li><a data-reader data-lesson="ch8-3" data-chapter-index="8" data-chapter-title="شبکه در لینوکس" href="../../../lpic1/linux-networking/network-tools-dns-dns/">Network Tools &amp; DNS — ابزارهای شبکه و DNS</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>اسکریپت‌نویسی (Shell Scripting)</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/shell-scripting/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch9-1" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/">Shell Fundamentals — Shellها و مبانی Shell Scripting</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/variables-i-o-echo-read/">Variables &amp; I/O — متغیرها، echo و read</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/operators-exit-status-exit-status/">Operators &amp; Exit Status — عملگرها و Exit Status</a></li><li><a data-reader data-lesson="ch9-4" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/conditions-test-if/">Conditions — test و ساختار if</a></li><li><a data-reader data-lesson="ch9-5" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/loops-user-interaction-for-select/">Loops &amp; User Interaction — حلقه for و select</a></li><li><a data-reader data-lesson="ch9-6" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/">Shell Utilities &amp; Process Execution — bc و nohup</a></li><li><a data-reader data-lesson="ch9-7" data-chapter-index="9" data-chapter-title="اسکریپت‌نویسی (Shell Scripting)" href="../../../lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/">Job Scheduling &amp; Login History — at، cron و last</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>امنیت و ارتباطات امن</span></summary><ul class="toc-sections"><li><a data-reader href="../../../lpic1/security/">فهرست جلسه های این فصل</a></li><li><a data-reader data-lesson="ch10-1" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/security-fundamentals-variables/">Security Fundamentals — مبانی امنیت و Variables</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/privilege-host-scanning-su-sudo-host-scanning/">Privilege &amp; Host Scanning — su، sudo و Host Scanning</a></li><li><a data-reader data-lesson="ch10-3" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/ssh-security-ssh/">SSH Security — امن‌سازی SSH</a></li><li><a data-reader data-lesson="ch10-4" data-chapter-index="10" data-chapter-title="امنیت و ارتباطات امن" href="../../../lpic1/security/gpg/">GPG — رمزنگاری و مدیریت کلیدها</a></li></ul></details></nav>
+    </aside>
+
+    <!-- ============================================================
+    بخش ۲۵ – محتوای اصلی (Main) که توسط جاوااسکریپت پر می‌شود
+    ============================================================ -->
+    <main class="main" id="mainContent" data-page="ch2-7"><div class="section active" id="ch2-7">
+<div class="section-header">
+    <div class="section-badge">۲</div>
+    <div>
+        <h1>kill + مدیریت Processهای پس‌زمینه</h1>
+        <div class="meta">مدیریت نرم‌افزار و فرآیندها · بخش ۷ از ۸</div>
+    </div>
+</div>
+
+<p>در جلسه قبل با <code>tmux</code> آشنا شدیم و یاد گرفتیم چطور یک Session را زنده نگه داریم حتی بعد از قطع اتصال SSH. قبل‌تر هم در جلسه ۵ با PID، <code>ps</code> و <code>top</code> آشنا شده بودیم.</p>
+
+<p>حالا وقتش رسیده که یاد بگیریم چطور یک Process را متوقف کنیم، چطور آن را بین پیش‌زمینه و پس‌زمینه جابه‌جا کنیم، و سیگنال‌هایی که پشت <code>kill</code> هستند دقیقاً چه معنایی دارند.</p>
+
+<p>طبق برنامه این جلسه شامل دو بخش است:</p>
+<div class="code-container"><span class="code-label">سرفصل‌ها</span><div class="code-block no-prompt">1. اجرای Process در پس‌زمینه و جابه‌جایی بین پیش‌زمینه/پس‌زمینه
+2. فرمان kill و مفهوم Signal</div></div>
+
+<h2>بخش اول — اجرای Process در پس‌زمینه</h2>
+
+<h3>Foreground در برابر Background</h3>
+
+<p>وقتی یک دستور را در ترمینال اجرا می‌کنیم، به‌طور پیش‌فرض آن دستور <strong>Foreground</strong> (پیش‌زمینه) است.</p>
+
+<p>یعنی:</p>
+<div class="code-container"><span class="code-label">Foreground</span><div class="code-block no-prompt">دستور اجرا می‌شود → ترمینال قفل می‌شود → تا پایان اجرا منتظر می‌مانیم</div></div>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">sleep 100</div></div>
+
+<p>تا وقتی این دستور تمام نشود، نمی‌توانیم دستور بعدی را در همان ترمینال بنویسیم.</p>
+
+<h3>اجرا در پس‌زمینه با <code>&</code></h3>
+
+<p>اگر نخواهیم منتظر پایان یک دستور بمانیم، می‌توانیم آن را در <strong>Background</strong> (پس‌زمینه) اجرا کنیم.</p>
+
+<p>برای این کار کافی است <code>&</code> را بعد از دستور اضافه کنیم:</p>
+<div class="code-container"><span class="code-label">اجرا در پس‌زمینه</span><div class="code-block">sleep 100 &</div></div>
+
+<p>به محض اجرای این دستور، شماره‌ای شبیه این نمایش داده می‌شود:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">[1] 4821</div></div>
+
+<p>که:</p>
+<div class="code-container"><span class="code-label">تفسیر</span><div class="code-block no-prompt">[1]  → شماره Job
+4821 → PID</div></div>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">command & → اجرا در Background → Terminal بلافاصله آزاد می‌شود</div></div>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته آزمونی</strong>
+<p><code>&</code> باعث می‌شود Process در پس‌زمینه اجرا شود، اما این با Detach کردن یک Session در <code>tmux</code> فرق دارد؛ اگر همان Terminal (بدون <code>tmux</code>) به‌طور کامل بسته شود، Processهای Background معمولی معمولاً همراه آن از بین می‌روند، مگر با ابزارهایی مثل <code>nohup</code> یا <code>tmux</code> محافظت شده باشند.</p>
+</div></div>
+
+<h3>مشاهده Jobها با <code>jobs</code></h3>
+
+<p>برای دیدن لیست Processهایی که در همان Session ترمینال به شکل Job در حال اجرا هستند:</p>
+<div class="code-container"><span class="code-label">مشاهده Jobها</span><div class="code-block">jobs</div></div>
+
+<p>خروجی می‌تواند شبیه این باشد:</p>
+<div class="code-container"><span class="code-label">خروجی</span><div class="code-block no-prompt">[1]+  Running    sleep 100 &</div></div>
+
+<div class="code-container"><span class="code-label">کاربرد</span><div class="code-block no-prompt">jobs → لیست Jobهای پس‌زمینه/متوقف‌شده همین Shell</div></div>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته آزمونی</strong>
+<p><code>jobs</code> را با <code>ps</code> اشتباه نگیر:</p>
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">ps   → Snapshot از همه Processهای قابل مشاهده سیستم
+jobs → فقط Jobهای مرتبط با Shell فعلی</div></div>
+</div></div>
+
+<h3>شماره Job در برابر PID</h3>
+
+<p>نکته مهمی که باید دقیق باشیم:</p>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">%1   → اشاره به Job شماره ۱
+4821 → PID واقعی همان Process</div></div>
+
+<p>یعنی برای اشاره به یک Job از علامت <code>%</code> به همراه شماره Job استفاده می‌کنیم، نه شماره PID مستقیم.</p>
+
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">Job Number  →  %1, %2, %3, ...
+PID         →  1234, 4821, ...</div></div>
+
+<h2>بخش دوم — جابه‌جایی بین پیش‌زمینه و پس‌زمینه</h2>
+
+<h3>آوردن Job به پیش‌زمینه با <code>fg</code></h3>
+
+<p>اگر بخواهیم یک Job پس‌زمینه را دوباره به پیش‌زمینه بیاوریم:</p>
+<div class="code-container"><span class="code-label">آوردن به Foreground</span><div class="code-block">fg %number</div></div>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">fg %1</div></div>
+
+<p><code>fg</code> مخفف <strong>foreground</strong> است.</p>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">Background Job → fg %1 → Foreground</div></div>
+
+<h3>متوقف کردن موقت با <code>Ctrl+Z</code></h3>
+
+<p>اگر یک Process در حال اجرا (Foreground) باشد و بخواهیم موقتاً آن را متوقف کنیم بدون اینکه بسته شود:</p>
+<div class="code-container"><span class="code-label">توقف موقت</span><div class="code-block no-prompt">Ctrl+Z</div></div>
+
+<p>با این کار، Process به حالت <strong>Stopped</strong> (متوقف‌شده) می‌رود؛ یعنی نه اجرا می‌شود و نه بسته شده است، فقط موقتاً نگه داشته شده.</p>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">Foreground Process → Ctrl+Z → Stopped</div></div>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته آزمونی مهم</strong>
+<p><code>Ctrl+Z</code> برابر با بستن یا کشتن Process <strong>نیست</strong>. Process فقط متوقف (Suspend) می‌شود و همچنان در حافظه باقی می‌ماند.</p>
+</div></div>
+
+<h3>ادامه در پس‌زمینه با <code>bg</code></h3>
+
+<p>بعد از اینکه یک Process را با <code>Ctrl+Z</code> متوقف کردیم، می‌توانیم آن را در پس‌زمینه دوباره به حالت اجرا برگردانیم:</p>
+<div class="code-container"><span class="code-label">ادامه در پس‌زمینه</span><div class="code-block">bg %number</div></div>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">bg %1</div></div>
+
+<p><code>bg</code> مخفف <strong>background</strong> است.</p>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">Stopped (Ctrl+Z) → bg %1 → Running در Background</div></div>
+
+<h3>چرخه کامل Foreground / Background</h3>
+
+<p>این چرخه یکی از پرتکرارترین سناریوهای عملی و آزمونی است:</p>
+
+<div class="code-container"><span class="code-label">چرخه</span><div class="code-block no-prompt">اجرای دستور به‌صورت Foreground
+          ↓
+     Ctrl+Z (Stop)
+          ↓
+        jobs
+          ↓
+   bg %1  (ادامه در Background)
+          ↓
+        jobs
+          ↓
+   fg %1  (بازگشت به Foreground)</div></div>
+
+<table>
+<thead><tr><th>دستور / کلید</th><th>کاربرد</th></tr></thead>
+<tbody>
+<tr><td><code>command &</code></td><td>اجرای مستقیم در Background</td></tr>
+<tr><td><code>jobs</code></td><td>نمایش لیست Jobهای Shell فعلی</td></tr>
+<tr><td><code>Ctrl+Z</code></td><td>توقف موقت Process فعلی (Foreground → Stopped)</td></tr>
+<tr><td><code>bg %number</code></td><td>ادامه Job متوقف‌شده در Background</td></tr>
+<tr><td><code>fg %number</code></td><td>آوردن Job به Foreground</td></tr>
+</tbody>
+</table>
+
+<h2>بخش سوم — پایان دادن به Processها</h2>
+
+<h3>پایان دادن به یک Job با <code>kill %number</code></h3>
+
+<p>اگر بخواهیم یک Job پس‌زمینه را مستقیماً از طریق شماره Job متوقف کنیم:</p>
+<div class="code-container"><span class="code-label">پایان Job</span><div class="code-block">kill %number</div></div>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">kill %1</div></div>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">kill %1 → پایان دادن به Job شماره ۱</div></div>
+
+<div class="box important"><i class="fas fa-info-circle"></i><div><strong>نکته آزمونی</strong>
+<p>اینجا <code>kill</code> با علامت <code>%</code> همراه با <strong>شماره Job</strong> به کار می‌رود، نه با PID مستقیم. در بخش بعد با استفاده از <code>kill</code> همراه با PID آشنا می‌شویم.</p>
+</div></div>
+
+<h3>فرمان <code>kill</code></h3>
+
+<p>دستور اصلی برای پایان دادن به یک Process با استفاده از PID آن:</p>
+<div class="code-container"><span class="code-label">پایان با PID</span><div class="code-block">kill PID</div></div>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">kill 4821</div></div>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">Process → PID → kill PID</div></div>
+
+<p>این دقیقاً همان ارتباطی است که در جلسه ۵ درباره اهمیت PID صحبت کردیم.</p>
+
+<h3>مفهوم Signal</h3>
+
+<p>نکته‌ای که خیلی از افراد در ابتدا اشتباه متوجه می‌شوند این است:</p>
+
+<blockquote><code>kill</code> به معنای «کشتن مستقیم» Process نیست؛ <code>kill</code> یک <strong>Signal</strong> (سیگنال) به Process ارسال می‌کند.</blockquote>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">kill → ارسال Signal → Process</div></div>
+
+<p>اینکه Process دقیقاً چه واکنشی به آن Signal نشان دهد، به نوع Signal و به خود برنامه بستگی دارد.</p>
+
+<h3><code>kill -9 PID</code></h3>
+
+<p>رایج‌ترین شکلی که همه از <code>kill</code> دیده‌اند:</p>
+<div class="code-container"><span class="code-label">پایان اجباری</span><div class="code-block">kill -9 PID</div></div>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">kill -9 4821</div></div>
+
+<p>عدد <code>9</code> در اینجا شماره یک Signal خاص است که در ادامه دقیق بررسی می‌کنیم.</p>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">kill -9 PID → ارسال Signal شماره 9 (SIGKILL) → پایان اجباری Process</div></div>
+
+<h3>پایان دادن با نام: <code>killall</code></h3>
+
+<p>اگر بخواهیم همه Processهایی که یک نام مشخص دارند را همزمان پایان دهیم، به جای پیدا کردن تک‌تک PIDها می‌توانیم از:</p>
+<div class="code-container"><span class="code-label">پایان با نام</span><div class="code-block">killall name</div></div>
+
+<p>استفاده کنیم.</p>
+
+<p>مثلاً:</p>
+<div class="code-container"><span class="code-label">مثال</span><div class="code-block">killall firefox</div></div>
+
+<p>این دستور به همه Processهایی که نامشان <code>firefox</code> است Signal ارسال می‌کند، نه فقط یکی.</p>
+
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">kill PID       → یک Process مشخص با PID
+killall name   → همه Processهای با یک نام مشخص</div></div>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته آزمونی مهم</strong>
+<p>تفاوت <code>kill</code> و <code>killall</code> را دقیق به خاطر بسپار:</p>
+<div class="code-container"><span class="code-label">تفاوت</span><div class="code-block no-prompt">kill    → بر اساس PID عمل می‌کند
+killall → بر اساس نام Process عمل می‌کند</div></div>
+</div></div>
+
+<h2>بخش چهارم — انواع Signal</h2>
+
+<h3>چرا چند نوع Signal داریم؟</h3>
+
+<p>Signalهای مختلف معانی متفاوتی دارند؛ بعضی به Process اجازه می‌دهند خودش را تمیز ببندد، بعضی دیگر بدون هیچ اجازه‌ای Process را متوقف می‌کنند.</p>
+
+<p>جدول اصلی Signalهایی که باید بشناسی:</p>
+
+<table>
+<thead><tr><th>Signal</th><th>شماره</th><th>معنی</th></tr></thead>
+<tbody>
+<tr><td><code>SIGTERM</code></td><td>15</td><td>خاتمه معمولی (پیش‌فرض <code>kill</code>)</td></tr>
+<tr><td><code>SIGKILL</code></td><td>9</td><td>خاتمه اجباری، غیرقابل‌نادیده‌گیری</td></tr>
+<tr><td><code>SIGSTOP</code></td><td>—</td><td>توقف اجباری، غیرقابل‌نادیده‌گیری</td></tr>
+<tr><td><code>SIGINT</code></td><td>2</td><td>وقفه از صفحه‌کلید، معادل <code>Ctrl+C</code></td></tr>
+</tbody>
+</table>
+
+<h3><code>SIGTERM</code> — سیگنال پیش‌فرض</h3>
+
+<p>وقتی می‌نویسیم:</p>
+<div class="code-container"><span class="code-label">پیش‌فرض</span><div class="code-block">kill PID</div></div>
+
+<p>بدون مشخص کردن هیچ عددی، به‌طور پیش‌فرض Signal زیر ارسال می‌شود:</p>
+<div class="code-container"><span class="code-label">سیگنال</span><div class="code-block no-prompt">SIGTERM (شماره 15)</div></div>
+
+<p><code>SIGTERM</code> یعنی «درخواست خاتمه معمولی».</p>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">kill PID → SIGTERM → درخواست پایان دادن به‌صورت مرتب</div></div>
+
+<p>نکته مهم این است که برنامه می‌تواند این Signal را دریافت کند و قبل از بسته شدن، کارهایی مثل ذخیره فایل یا بستن Connectionها را انجام دهد.</p>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته آزمونی</strong>
+<p>اگر سؤال پرسید: «سیگنال پیش‌فرض دستور <code>kill</code> چیست؟»</p>
+<p>پاسخ: <code>SIGTERM (15)</code></p>
+</div></div>
+
+<h3><code>SIGKILL</code> — خاتمه اجباری</h3>
+
+<p>وقتی می‌نویسیم:</p>
+<div class="code-container"><span class="code-label">اجباری</span><div class="code-block">kill -9 PID</div></div>
+
+<p>سیگنال زیر ارسال می‌شود:</p>
+<div class="code-container"><span class="code-label">سیگنال</span><div class="code-block no-prompt">SIGKILL (شماره 9)</div></div>
+
+<p><code>SIGKILL</code> برخلاف <code>SIGTERM</code>، به Process هیچ فرصتی برای واکنش یا تمیزکاری نمی‌دهد؛ Process بلافاصله و اجباری متوقف می‌شود.</p>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">kill -9 PID → SIGKILL → پایان فوری و اجباری → غیرقابل نادیده‌گیری</div></div>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته آزمونی مهم</strong>
+<div class="code-container"><span class="code-label">نکته</span><div class="code-block no-prompt">SIGKILL و SIGSTOP → غیرقابل نادیده‌گیری (Cannot be caught, blocked, or ignored)</div></div>
+<p>یعنی هیچ برنامه‌ای نمی‌تواند این دو Signal را نادیده بگیرد یا مدیریت کند؛ هسته سیستم‌عامل مستقیماً این کار را انجام می‌دهد.</p>
+</div></div>
+
+<h3><code>SIGSTOP</code> — توقف اجباری</h3>
+
+<p><code>SIGSTOP</code> باعث می‌شود Process متوقف (Suspend) شود، دقیقاً شبیه همان کاری که <code>Ctrl+Z</code> به‌صورت تعاملی انجام می‌دهد.</p>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">SIGSTOP → توقف اجباری Process → غیرقابل نادیده‌گیری</div></div>
+
+<p>تفاوت کلیدی با <code>SIGKILL</code> این است که <code>SIGSTOP</code> فقط Process را متوقف می‌کند، آن را از بین نمی‌برد؛ Process همچنان در حافظه باقی می‌ماند و می‌تواند بعداً با Signal مناسب (<code>SIGCONT</code>) ادامه پیدا کند.</p>
+
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">SIGKILL → پایان کامل Process
+SIGSTOP → توقف موقت، Process باقی می‌ماند</div></div>
+
+<h3><code>SIGINT</code> — وقفه از صفحه‌کلید</h3>
+
+<p>وقتی داخل یک Process فعال هستیم و کلیدهای:</p>
+<div class="code-container"><span class="code-label">میانبر</span><div class="code-block no-prompt">Ctrl+C</div></div>
+
+<p>را می‌زنیم، سیستم Signal زیر را برای آن Process ارسال می‌کند:</p>
+<div class="code-container"><span class="code-label">سیگنال</span><div class="code-block no-prompt">SIGINT (شماره 2)</div></div>
+
+<div class="code-container"><span class="code-label">فرآیند</span><div class="code-block no-prompt">Ctrl+C → SIGINT → درخواست وقفه/توقف Process</div></div>
+
+<p>برخلاف <code>SIGKILL</code> و <code>SIGSTOP</code>، برنامه می‌تواند <code>SIGINT</code> را مدیریت یا حتی نادیده بگیرد.</p>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته آزمونی</strong>
+<p>معادل بودن <code>Ctrl+C</code> با <code>SIGINT</code> یکی از سؤالات کلاسیک آزمون است:</p>
+<div class="code-container"><span class="code-label">نکته</span><div class="code-block no-prompt">Ctrl+C = SIGINT = Signal شماره 2</div></div>
+</div></div>
+
+<h3>مقایسه کلی Signalها</h3>
+
+<div class="code-container"><span class="code-label">مقایسه</span><div class="code-block no-prompt">SIGTERM (15) → درخواست مؤدبانه پایان → قابل مدیریت توسط برنامه
+
+SIGINT (2) → وقفه از صفحه‌کلید (Ctrl+C) → قابل مدیریت توسط برنامه
+
+SIGKILL (9) → پایان اجباری و فوری → غیرقابل نادیده‌گیری
+
+SIGSTOP → توقف اجباری (نه پایان) → غیرقابل نادیده‌گیری</div></div>
+
+<div class="box important"><i class="fas fa-star"></i><div><strong>نکته طلایی آزمون</strong>
+<p>این تقسیم‌بندی را همیشه به خاطر بسپار:</p>
+<div class="code-container"><span class="code-label">تقسیم‌بندی</span><div class="code-block no-prompt">قابل نادیده‌گیری توسط برنامه   → SIGTERM, SIGINT
+غیرقابل نادیده‌گیری توسط برنامه → SIGKILL, SIGSTOP</div></div>
+</div></div>
+
+<h3>چرا معمولاً اول <code>SIGTERM</code> امتحان می‌شود؟</h3>
+
+<p>روال معمول و توصیه‌شده در مدیریت سیستم این است:</p>
+
+<div class="code-container"><span class="code-label">روال</span><div class="code-block no-prompt">1. kill PID          (ارسال SIGTERM)
+2. صبر می‌کنیم Process خودش را تمیز ببندد
+3. اگر بسته نشد →
+4. kill -9 PID        (ارسال SIGKILL به‌عنوان آخرین راه‌حل)</div></div>
+
+<p>دلیل این ترتیب این است که <code>SIGTERM</code> به برنامه فرصت می‌دهد کارهایی مثل ذخیره داده یا آزاد کردن منابع را قبل از بسته شدن انجام دهد؛ در حالی که <code>SIGKILL</code> این فرصت را نمی‌دهد و ممکن است باعث از دست رفتن داده شود.</p>
+
+<div class="code-container"><span class="code-label">توصیه</span><div class="code-block no-prompt">SIGTERM اول → اگر جواب نداد → SIGKILL به‌عنوان آخرین انتخاب</div></div>
+
+<h2>نقشه کلی جلسه</h2>
+
+<div class="code-container"><span class="code-label">نقشه</span><div class="code-block no-prompt">                     Process Management
+                            │
+        ┌───────────────────┼───────────────────┐
+        ↓                    ↓                    ↓
+  Foreground/           kill / killall         Signal
+  Background                │                    │
+        │              PID / Job Number    SIGTERM / SIGKILL /
+   & , jobs,                                SIGSTOP / SIGINT
+   fg , bg , Ctrl+Z</div></div>
+
+<div class="summary-box">
+    <h3>⭐ نکات طلایی آزمون</h3>
+
+    <h4>۱. اجرا در پس‌زمینه</h4>
+    <div class="code-container"><span class="code-label">یادآوری</span><div class="code-block no-prompt">command &   → اجرا در Background
+jobs        → نمایش Jobهای Shell فعلی</div></div>
+
+    <h4>۲. جابه‌جایی Foreground/Background</h4>
+    <div class="code-container"><span class="code-label">یادآوری</span><div class="code-block no-prompt">fg %number   → آوردن به Foreground
+Ctrl+Z       → توقف موقت (Stopped)
+bg %number   → ادامه در Background</div></div>
+
+    <h4>۳. پایان دادن به Job پس‌زمینه</h4>
+    <div class="code-container"><span class="code-label">یادآوری</span><div class="code-block">kill %number</div></div>
+
+    <h4>۴. فرمان <code>kill</code></h4>
+    <div class="code-container"><span class="code-label">یادآوری</span><div class="code-block no-prompt">kill PID        → ارسال SIGTERM (پیش‌فرض)
+kill -9 PID     → ارسال SIGKILL (اجباری)
+killall name    → پایان همه Processهای با یک نام</div></div>
+
+    <h4>۵. جدول Signalها</h4>
+    <div class="code-container"><span class="code-label">جدول</span><div class="code-block no-prompt">SIGTERM (15) → خاتمه معمولی، پیش‌فرض kill
+SIGKILL (9)  → خاتمه اجباری، غیرقابل‌نادیده‌گیری
+SIGSTOP      → توقف اجباری، غیرقابل‌نادیده‌گیری
+SIGINT (2)   → وقفه از صفحه‌کلید، معادل Ctrl+C</div></div>
+</div>
+
+<h2>خودآزمایی</h2>
+
+<div class="quiz-card"><p>❓ تست ۱: کدام دستور یک Process در حال اجرا را به پس‌زمینه می‌فرستد بدون اینکه از ابتدا با <code>&</code> اجرا شده باشد؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) ابتدا <code>Ctrl+Z</code> سپس <code>bg %number</code></button>
+    <button onclick="selectOption(this)">ب) فقط <code>fg %number</code></button>
+    <button onclick="selectOption(this)">ج) <code>killall name</code></button>
+    <button onclick="selectOption(this)">د) <code>jobs</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: الف</strong><br>برای فرستادن یک Process در حال اجرا (Foreground) به پس‌زمینه، ابتدا با <code>Ctrl+Z</code> آن را متوقف می‌کنیم و سپس با <code>bg %number</code> اجرای آن را در پس‌زمینه ادامه می‌دهیم.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۲: سیگنال پیش‌فرضی که با اجرای ساده <code>kill PID</code> (بدون هیچ عددی) ارسال می‌شود کدام است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>SIGKILL</code></button>
+    <button onclick="selectOption(this)">ب) <code>SIGSTOP</code></button>
+    <button onclick="selectOption(this)">ج) <code>SIGTERM</code></button>
+    <button onclick="selectOption(this)">د) <code>SIGINT</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ج</strong><br>اگر <code>kill</code> بدون مشخص کردن شماره Signal اجرا شود، به‌طور پیش‌فرض <code>SIGTERM</code> (شماره ۱۵) ارسال می‌شود که یک درخواست خاتمه معمولی و قابل مدیریت توسط برنامه است.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۳: کدام گزینه درباره <code>SIGKILL</code> و <code>SIGSTOP</code> صحیح است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) هر دو قابل نادیده‌گیری توسط برنامه هستند.</button>
+    <button onclick="selectOption(this)">ب) هیچ‌کدام قابل نادیده‌گیری توسط برنامه نیستند.</button>
+    <button onclick="selectOption(this)">ج) فقط <code>SIGSTOP</code> قابل نادیده‌گیری است.</button>
+    <button onclick="selectOption(this)">د) فقط <code>SIGKILL</code> قابل نادیده‌گیری است.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: ب</strong><br><code>SIGKILL</code> و <code>SIGSTOP</code> هر دو غیرقابل‌نادیده‌گیری هستند و مستقیماً توسط هسته سیستم‌عامل اعمال می‌شوند؛ هیچ برنامه‌ای نمی‌تواند این دو Signal را مدیریت یا نادیده بگیرد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۴: تفاوت اصلی <code>kill</code> و <code>killall</code> چیست؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>kill</code> بر اساس PID عمل می‌کند و <code>killall</code> بر اساس نام Process.</button>
+    <button onclick="selectOption(this)">ب) <code>kill</code> فقط برای Sessionهای <code>tmux</code> است.</button>
+    <button onclick="selectOption(this)">ج) <code>killall</code> فقط یک Process با کمترین PID را می‌بندد.</button>
+    <button onclick="selectOption(this)">د) هیچ تفاوتی ندارند.</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: الف</strong><br><code>kill</code> برای پایان دادن به یک Process مشخص با استفاده از PID آن استفاده می‌شود، در حالی که <code>killall</code> همه Processهایی که یک نام مشخص دارند را همزمان هدف قرار می‌دهد.</div>
+</div>
+
+<div class="quiz-card"><p>❓ تست ۵: معادل خط‌فرمانی <code>Ctrl+C</code> هنگام اجرای یک Process کدام Signal است؟</p>
+<div class="quiz-options">
+    <button onclick="selectOption(this)">الف) <code>SIGTERM</code></button>
+    <button onclick="selectOption(this)">ب) <code>SIGSTOP</code></button>
+    <button onclick="selectOption(this)">ج) <code>SIGKILL</code></button>
+    <button onclick="selectOption(this)">د) <code>SIGINT</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ صحیح: د</strong><br>فشردن <code>Ctrl+C</code> هنگام اجرای یک Process باعث ارسال Signal شماره ۲ یعنی <code>SIGINT</code> می‌شود که به معنای وقفه از صفحه‌کلید است.</div>
+</div>
+
+<div class="box note"><i class="fas fa-flag-checkered"></i><div><strong>🧠 مرور ۳۰ ثانیه‌ای جلسه ۷</strong><br>
+<div class="code-container"><span class="code-label">خلاصه</span><div class="code-block no-prompt">command &     → اجرا در Background
+jobs          → نمایش Jobهای Shell
+fg %n         → آوردن به Foreground
+Ctrl+Z        → توقف موقت
+bg %n         → ادامه در Background
+kill %n       → پایان دادن به Job
+
+kill PID       → SIGTERM (پیش‌فرض)
+kill -9 PID    → SIGKILL (اجباری)
+killall name   → پایان همه Processهای هم‌نام
+
+SIGTERM (15) → خاتمه معمولی، قابل مدیریت
+SIGINT  (2)  → معادل Ctrl+C، قابل مدیریت
+SIGKILL (9)  → اجباری، غیرقابل نادیده‌گیری
+SIGSTOP      → توقف اجباری، غیرقابل نادیده‌گیری</div></div>
+
+<p>و مهم‌ترین نکته جلسه:</p>
+<blockquote><strong><code>kill</code> یک Signal ارسال می‌کند، نه یک دستور کشتن مستقیم؛ نوع Signal تعیین می‌کند Process چطور واکنش نشان دهد.</strong></blockquote>
+
+<p>در جلسه بعدی طبق فهرست دوره می‌رویم سراغ <strong>جلسه ۸: مرور و جمع‌بندی فصل دوم</strong>؛ یعنی کل مباحث نصب نرم‌افزار، Snap/AppImage، Zabbix، Libraryها، <code>ldd</code>، Processها، <code>ps</code>/<code>top</code>، <code>tmux</code> و <code>kill</code> را در یک نگاه کلی مرور و جمع‌بندی می‌کنیم.</p>
+</div></div>
+<div class="nav-buttons"><a data-reader href="../../../lpic1/software-processes/tmux/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../lpic1/software-processes/process/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل LPIC-1">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../lpic1-exercises/">تمرین</a>
+                <a href="../../../lpic1-review/">مرور</a>
+                <a href="../../../finall-quiz-lpic1/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+    <script src="../../../lpic1/reader.js"></script>
+</body>
+</html>
