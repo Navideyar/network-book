@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/bash /home/amsybfgb/repositories/network-book/deploy/cpanel.sh /home/amsybfgb/navidyar.ir
