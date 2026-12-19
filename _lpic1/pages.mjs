@@ -28,12 +28,17 @@ export function render(page) {
     const toc = link(index, 'فهرست فصل ها', 'course-index-link') + chapters.map((chapter, chapterIndex) =>
         '<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">' +
         escape(chapter.badge) + '</span><span>' + escape(chapter.title) + '</span></summary>' +
-        '<ul class="toc-sections"><li>' + link(chapter, 'فهرست جلسه های این فصل') + '</li>' +
+        '<ul class="toc-sections">' +
         chapter.sections.map(lesson => '<li><a data-reader data-lesson="' + lesson.id +
             '" data-chapter-index="' + chapterIndex + '" data-chapter-number="' + chapter.number +
             '" data-chapter-title="' + escape(chapter.title) +
             '" href="' + href(lesson) + '">' + escape(lesson.title) + '</a></li>').join('') +
         '</ul></details>').join('\n');
+
+    const lessonList = chapter => '<ol class="lesson-index">' +
+        chapter.sections.map((lesson, i) => '<li>' + link(lesson,
+            '<span>' + (i + 1).toLocaleString('fa-IR') + '</span><bdi>' + escape(lesson.title) + '</bdi>') +
+            '</li>').join('') + '</ol>';
 
     let body;
     if (page.chapter) {
@@ -45,16 +50,21 @@ export function render(page) {
                 '<button class="nav-btn" disabled>بخش قبلی</button>') +
             (next ? link(next, 'بخش بعدی <i class="fas fa-arrow-left"></i>', 'nav-btn') :
                 '<button class="nav-btn" disabled>پایان</button>') + '</div>';
+    } else if (page === index) {
+        body = '<div class="section-header"><div><h1>جزوه لینوکس <bdi dir="ltr">LPIC-1</bdi></h1>' +
+            '<p>برای شروع، روی نام فصل بزنید. برای انتخاب جلسه، فهرست کنار آن را باز کنید.</p></div></div>' +
+            '<nav class="chapter-list" aria-label="فصل های دوره">' + chapters.map(chapter => {
+                const title = escape(chapter.title);
+                const start = '<span class="chapter-num">' + chapter.badge + '</span>' + title;
+                return '<div class="chapter-row">' + link(chapter.sections[0], start, 'chapter-start') +
+                    '<details name="lesson-menu"><summary aria-label="جلسه های ' + title + '">' +
+                    chapter.sections.length.toLocaleString('fa-IR') + ' جلسه</summary>' +
+                    lessonList(chapter) + link(chapter, 'معرفی فصل', 'chapter-about') + '</details></div>';
+            }).join('') + '</nav>';
     } else {
-        const isIndex = page === index;
-        body = '<div class="section-header"><div><h1>' +
-            (isIndex ? 'جزوه لینوکس <bdi dir="ltr">LPIC-1</bdi>' : escape(page.title)) +
-            '</h1><p>' + (isIndex ? 'یک فصل را برای دیدن جلسه های آن انتخاب کنید.' :
-                escape(page.description)) + '</p></div></div>' +
-            '<ul class="lesson-index">' +
-            (isIndex ? chapters : page.sections).map(item =>
-                '<li>' + link(item, escape(item.title)) + '</li>').join('') + '</ul>' +
-            (isIndex ? '' : '<div class="nav-buttons">' + link(index, 'فهرست فصل ها', 'nav-btn') + '</div>');
+        body = '<div class="section-header"><div><h1>' + escape(page.title) +
+            '</h1><p>' + escape(page.description) + '</p></div></div>' + lessonList(page) +
+            '<div class="nav-buttons">' + link(index, 'فهرست فصل ها', 'nav-btn') + '</div>';
     }
 
     const graph = structuredClone(schema);

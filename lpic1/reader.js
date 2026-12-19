@@ -131,8 +131,8 @@ function syncReader() {
     currentIndex = allSections.findIndex(lesson => lesson.id === main.dataset.page);
     overview = currentIndex < 0;
     if (overview) {
-        const first = active?.closest('.toc-chapter')?.querySelector('[data-lesson]');
-        currentIndex = first ? allSections.findIndex(lesson => lesson.id === first.dataset.lesson) : 0;
+        const first = main.querySelector('.lesson-index a');
+        currentIndex = main.dataset.page === 'index' ? 0 : allSections.findIndex(lesson => lesson.url === first.href);
     }
     for (const link of entries) {
         link.classList.toggle('active', link === active);
