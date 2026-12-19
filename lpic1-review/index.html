@@ -1088,7 +1088,7 @@
         </div>
         <div class="reader-chapter-controls reader-desktop-controls" role="group" aria-label="انتخاب جلسه">
             <button type="button" data-chapter-step="-1" aria-label="جلسه قبلی" disabled>→</button>
-            <select aria-label="انتخاب جلسه"></select>
+            <select aria-label="انتخاب جلسه" data-reader-accordion="جلسات مرور LPIC-1"></select>
             <button type="button" data-chapter-step="1" aria-label="جلسه بعدی">←</button>
         </div>
         <div class="reader-course-links">
@@ -1112,8 +1112,8 @@
     <!-- ============================================================
     بخش ۲۲ – دکمه باز کردن سایدبار (در موبایل)
     ============================================================ -->
-    <button class="sidebar-toggle" id="sidebarToggle" aria-label="فهرست مطالب">
-        <i class="fas fa-list-ul"></i>
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
     </button>
 
     <!-- ============================================================
@@ -1145,7 +1145,7 @@
             <div class="reader-chapter-picker">
                 <span class="reader-chapter-label" aria-hidden="true"></span>
                 <span class="reader-chapter-meter" aria-hidden="true"></span>
-                <select aria-label="انتخاب جلسه"></select>
+                <select aria-label="انتخاب جلسه" data-reader-accordion="جلسات مرور LPIC-1"></select>
             </div>
             <button type="button" data-chapter-step="1" aria-label="جلسه بعدی">←</button>
         </div>
@@ -1156,7 +1156,6 @@
                 <a href="../lpic1/">درسنامه</a>
                 <a href="../lpic1-exercises/">تمرین</a>
                 <a href="../finall-quiz-lpic1/">آزمون نهایی</a>
-                <button type="button" data-reader-toc onclick="openSidebar()">فهرست مطالب</button>
                 <button type="button" onclick="toggleTheme()">تغییر تم</button>
             </div>
         </details>
@@ -8028,7 +8027,7 @@
             course.forEach((ch, idx) => {
                 const details = document.createElement('details');
                 details.className = 'toc-chapter';
-                if (idx === 0) details.open = true; // فصل اول باز باشد
+                details.setAttribute('name', 'course-toc');
 
                 const summary = document.createElement('summary');
                 summary.innerHTML = '<span class="chapter-num">' + ch.badge + '</span><span>' + ch.title +
@@ -8136,11 +8135,6 @@
                 if (a.dataset.id === allSections[index].id) a.classList.add('active');
             });
 
-            // باز کردن فصل مربوطه در TOC
-            const chIdx = allSections[index].chapterIndex;
-            document.querySelectorAll('.toc-chapter').forEach((d, i) => {
-                d.open = (i === chIdx);
-            });
 
             // اسکرول به بالای صفحه
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -8169,16 +8163,27 @@
             sidebar.classList.add('open');
             overlay.classList.add('open');
             document.body.style.overflow = 'hidden';
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            closeBtn.focus();
         }
 
         function closeSidebar() {
+            const restoreFocus = sidebar.contains(document.activeElement);
             sidebar.classList.remove('open');
             overlay.classList.remove('open');
             document.body.style.overflow = '';
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) toggleBtn.focus();
         }
 
         toggleBtn.addEventListener('click', openSidebar);
         closeBtn.addEventListener('click', closeSidebar);
+        sidebar.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+                event.preventDefault();
+                closeSidebar();
+            }
+        });
         overlay.addEventListener('click', closeSidebar);
 
         // ============================================================

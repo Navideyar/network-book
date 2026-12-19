@@ -1,3 +1,74 @@
+function createReaderAccordion(picker, groups, showSection) {
+    const accordion = document.createElement('details');
+    accordion.className = 'reader-accordion';
+    const trigger = document.createElement('summary');
+    trigger.className = 'reader-accordion-trigger';
+    trigger.setAttribute('aria-label', picker.getAttribute('aria-label'));
+    const label = picker.parentElement.querySelector('.reader-chapter-label');
+    const title = document.createElement('span');
+    title.className = 'reader-accordion-title';
+    trigger.append(label || title);
+    const meter = picker.parentElement.querySelector('.reader-chapter-meter');
+    if (meter) trigger.append(meter);
+
+    const panel = document.createElement('div');
+    panel.className = 'reader-accordion-panel';
+    const entries = new Map();
+    const chapters = [];
+
+    for (const { heading, options } of groups) {
+        const chapter = document.createElement('details');
+        chapter.className = 'reader-accordion-chapter';
+        const headingElement = document.createElement('summary');
+        headingElement.textContent = heading;
+        chapter.append(headingElement);
+        for (const { index, text } of options) {
+            const entry = document.createElement('button');
+            entry.type = 'button';
+            entry.textContent = text;
+            entry.addEventListener('click', () => {
+                accordion.open = false;
+                trigger.focus();
+                showSection(index);
+            });
+            chapter.append(entry);
+            entries.set(index, { entry, text });
+        }
+        chapter.addEventListener('toggle', () => {
+            if (chapter.open) {
+                chapters.forEach(other => { if (other !== chapter) other.open = false; });
+            }
+        });
+        chapters.push(chapter);
+        panel.append(chapter);
+    }
+
+    accordion.append(trigger, panel);
+    picker.replaceWith(accordion);
+    accordion.addEventListener('toggle', () => {
+        if (!accordion.open) chapters.forEach(chapter => { chapter.open = false; });
+    });
+    document.addEventListener('click', event => {
+        if (accordion.open && !accordion.contains(event.target)) accordion.open = false;
+    });
+    accordion.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && accordion.open) {
+            event.preventDefault();
+            accordion.open = false;
+            trigger.focus();
+        }
+    });
+
+    let active;
+    return index => {
+        active?.removeAttribute('aria-current');
+        const { entry, text } = entries.get(index);
+        entry.setAttribute('aria-current', 'location');
+        active = entry;
+        title.textContent = text;
+    };
+}
+
 function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
     const sectionsByChapter = new Map();
     const sectionPositions = new Map();
@@ -14,41 +85,47 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
     const chapterNumber = number => number.toLocaleString('fa-IR');
     const chapterTotal = chapterNumber(chapters.length);
     const controls = [...document.querySelectorAll('.reader-chapter-controls')];
-    const label = document.querySelector('.reader-chapter-label');
-    const meter = document.querySelector('.reader-chapter-meter');
-
     let activeChapter = 0;
+    const updatePickers = [];
     for (const control of controls) {
         const picker = control.querySelector('select');
         const previous = control.querySelector('[data-chapter-step="-1"]');
         const next = control.querySelector('[data-chapter-step="1"]');
         const desktop = control.classList.contains('reader-desktop-controls');
-        chapters.forEach((sectionIndexes, index) => {
+        const groups = chapters.map((sectionIndexes, index) => {
             const number = unit + ' ' + chapterNumber(index + 1);
             const first = sectionIndexes[0];
             const title = sections[first].chapterTitle;
             const heading = title ? number + ' · ' + title : number;
-            if (sectionIndexes.length === 1) {
-                picker.add(new Option(desktop ? heading : number, first));
-                return;
-            }
-
-            const group = document.createElement('optgroup');
-            group.label = heading;
-            sectionIndexes.forEach((sectionIndex, position) => {
-                const sectionNumber = chapterNumber(index + 1) + '٫' + chapterNumber(position + 1);
-                const sectionTitle = sections[sectionIndex].title;
-                const optionLabel = sectionTitle ? sectionNumber + ' · ' + sectionTitle : 'بخش ' + sectionNumber;
-                group.append(new Option(optionLabel, sectionIndex));
+            const options = sectionIndexes.map((sectionIndex, position) => {
+                const sectionTitle = sections[sectionIndex].title || sections[sectionIndex].chapterTitle;
+                const text = sectionIndexes.length > 1
+                    ? chapterNumber(position + 1) + ' · ' + (sectionTitle || 'بخش')
+                    : sectionTitle || number;
+                return { index: sectionIndex, text };
             });
-            picker.append(group);
+            return { heading, number, options };
         });
-        picker.addEventListener('change', () => showSection(Number(picker.value)));
+        const reviewHeading = picker.dataset.readerAccordion;
+        if (reviewHeading || chapters.some(chapter => chapter.length > 1)) {
+            const accordionGroups = reviewHeading
+                ? [{ heading: reviewHeading, options: groups.flatMap(group => group.options) }]
+                : groups;
+            updatePickers.push(createReaderAccordion(picker, accordionGroups, showSection));
+        } else {
+            groups.forEach(({ heading, number, options }) => {
+                picker.add(new Option(desktop ? heading : number, options[0].index));
+            });
+            picker.addEventListener('change', () => showSection(Number(picker.value)));
+            updatePickers.push(index => { picker.value = index; });
+        }
         previous.addEventListener('click', () => showSection(chapters[activeChapter - 1][0]));
         next.addEventListener('click', () => showSection(chapters[activeChapter + 1][0]));
     }
 
-    const mobileMenu = document.querySelector('.reader-mobile-nav details');
+    const label = document.querySelector('.reader-chapter-label');
+    const meter = document.querySelector('.reader-chapter-meter');
+    const mobileMenu = document.querySelector('.reader-mobile-nav > details');
     document.addEventListener('click', event => {
         if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
     });
@@ -67,8 +144,8 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
 
     return section => {
         activeChapter = chapterPositions.get(section.chapterIndex);
+        updatePickers.forEach(update => update(sectionPositions.get(section)));
         for (const control of controls) {
-            control.querySelector('select').value = sectionPositions.get(section);
             control.querySelector('[data-chapter-step="-1"]').disabled = activeChapter === 0;
             control.querySelector('[data-chapter-step="1"]').disabled = activeChapter === chapters.length - 1;
         }

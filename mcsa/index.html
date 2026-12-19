@@ -5464,7 +5464,7 @@ Forwarder / Upstream DNS
             course.forEach((ch, idx) => {
                 const details = document.createElement('details');
                 details.className = 'toc-chapter';
-                if (idx === 0) details.open = true;
+                details.setAttribute('name', 'course-toc');
 
                 const summary = document.createElement('summary');
                 summary.innerHTML = '<span class="chapter-num">' + ch.badge + '</span><span>' + ch.title + '</span>';
@@ -5564,10 +5564,6 @@ Forwarder / Upstream DNS
                 if (a.dataset.id === allSections[index].id) a.classList.add('active');
             });
 
-            const chIdx = allSections[index].chapterIndex;
-            document.querySelectorAll('.toc-chapter').forEach((d, i) => {
-                d.open = (i === chIdx);
-            });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (window.innerWidth <= 1000) closeSidebar();
