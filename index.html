@@ -6,17 +6,22 @@
 <meta name="theme-color" content="#07080d">
 <meta name="description" content="نویدیار، وب بوک فارسی مسیرهای یادگیری با نقشه راه، جزوه های آموزشی، تمرین و آزمون.">
 <title>نویدیار | نقشه راه امنیت سایبری</title>
-</head>
-<body>
-<main>
-    <p>در حال انتقال به نقشه راه امنیت سایبری نویدیار</p>
-    <a id="roadmap" href="roadmaps/cybersecurity/">باز کردن نقشه راه امنیت سایبری</a>
-</main>
+<style>
+    html { color-scheme: dark; background: #07080d; color: #f5f7ff; }
+    body { margin: 0; padding: 2rem 1rem; text-align: center; font: 1rem/1.8 system-ui, sans-serif; }
+    a { color: #b7c1ff; }
+</style>
 <script>
-    const roadmap = new URL(document.getElementById("roadmap").href);
+    const roadmap = new URL("roadmaps/cybersecurity/", document.baseURI);
     roadmap.search = window.location.search;
     roadmap.hash = window.location.hash;
     window.location.replace(roadmap.href);
 </script>
+</head>
+<body>
+<main>
+    <p>در حال انتقال به نقشه راه امنیت سایبری نویدیار</p>
+    <a href="roadmaps/cybersecurity/">باز کردن نقشه راه امنیت سایبری</a>
+</main>
 </body>
 </html>
