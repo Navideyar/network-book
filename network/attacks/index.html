@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>حملات شبکه | نتورک پلاس نویدیار</title>
+    <meta name="description" content="در این فصل از جزوه فارسی نتورک پلاس نویدیار، «حملات شبکه» را مطالعه کنید و از فهرست به سایر فصل های آموزش شبکه دسترسی داشته باشید.">
+    <link rel="canonical" href="https://navidyar.ir/network/attacks/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/network/attacks/">
+    <meta property="og:title" content="حملات شبکه | نتورک پلاس نویدیار">
+    <meta property="og:description" content="در این فصل از جزوه فارسی نتورک پلاس نویدیار، «حملات شبکه» را مطالعه کنید و از فهرست به سایر فصل های آموزش شبکه دسترسی داشته باشید.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/network/attacks/#page","url":"https://navidyar.ir/network/attacks/","name":"حملات شبکه | نتورک پلاس نویدیار","description":"در این فصل از جزوه فارسی نتورک پلاس نویدیار، «حملات شبکه» را مطالعه کنید و از فهرست به سایر فصل های آموزش شبکه دسترسی داشته باشید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/#website"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/network/attacks/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/network/attacks/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/network/attacks/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه نتورک پلاس و آموزش شبکه (Network+)","item":"https://navidyar.ir/network/"},{"@type":"ListItem","position":3,"name":"حملات شبکه","item":"https://navidyar.ir/network/attacks/"}]},{"@type":"Course","@id":"https://navidyar.ir/network/#course","name":"آموزش شبکه و نتورک پلاس (Network+)","description":"جزوه دوره نتورک پلاس برای یادگیری مبانی شبکه های کامپیوتری، مدل های ارتباطی و مفاهیم Network+.","url":"https://navidyar.ir/network/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/network/attacks/#lesson","name":"حملات شبکه","description":"در این فصل از جزوه فارسی نتورک پلاس نویدیار، «حملات شبکه» را مطالعه کنید و از فهرست به سایر فصل های آموزش شبکه دسترسی داشته باشید.","url":"https://navidyar.ir/network/attacks/","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/network/#course"},"position":16}]}</script>
+
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="../../assets/course-reader-nav.css">
+    <noscript><style>
+        .chapter-controls, .bottom-nav, .network-toc-tab, .icon-btn { display: none !important; }
+        .nav-buttons { display: flex; }
+    </style></noscript>
+</head>
+<body class="network-reader">
+
+    <!-- نوار بالا (navbar) -->
+    <nav class="navbar" aria-label="درسنامه و بخش های دوره شبکه">
+        <a href="../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+        <a class="course-name" data-reader href=".././"><i class="fas fa-book-open" aria-hidden="true"></i><bdi dir="ltr">Network+</bdi></a>
+        <div class="chapter-controls">
+            <button type="button" id="desktopPrevBtn" onclick="navigateChapter(-1)" aria-label="فصل قبلی" disabled>→</button>
+            <select id="desktopChapterSelect" aria-label="انتخاب فصل شبکه"></select>
+            <button type="button" id="desktopNextBtn" onclick="navigateChapter(1)" aria-label="فصل بعدی">←</button>
+        </div>
+        <a href="../../network-exercises/">تمرین</a>
+        <a href="../../network-protocols/">پروتکل ها</a>
+        <a href="../../finall-quiz-network/">آزمون نهایی</a>
+        <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="تغییر حالت شب و روز">
+            <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
+        </button>
+    </nav>
+
+    <main class="main-content" data-chapter="16" tabindex="-1">
+        <div id="chap16" class="chapter active">
+            <h1>📘 فصل ۱۶: حملات شبکه (Networking Attacks)</h1>
+
+            <h2>🎯 اهداف فصل</h2>
+            <p>پس از مطالعه این فصل، شما قادر خواهید بود:</p>
+            <ul>
+                <li>انواع حملات شبکه (DoS، DDoS، MITM، Phishing و غیره) را تشخیص دهید.</li>
+                <li>مکانیزم عملکرد هر حمله را توضیح دهید.</li>
+                <li>تفاوت بین DoS و DDoS را به‌درستی بیان کنید.</li>
+                <li>روش‌های پیشگیری و مقابله با هر نوع حمله را شناسایی نمایید.</li>
+                <li>حملات را بر اساس هدف (محرمانگی، یکپارچگی، در دسترس بودن، احراز هویت) دسته‌بندی کنید.</li>
+            </ul>
+
+            <h2>📍 ۱۶-۱. حملات انکار سرویس (Denial of Service - DoS)</h2>
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> حمله‌ای که هدف آن <strong>غیرقابل دسترس کردن</strong> یک سرویس، سرور یا زیرساخت شبکه برای کاربران مجاز است. مهاجم با مصرف کامل منابع هدف، آن را از پاسخگویی به درخواست‌های واقعی بازمی‌دارد.
+                </div>
+            </div>
+
+            <p><strong>روش کار:</strong></p>
+            <ul>
+                <li>ارسال حجم عظیمی از درخواست‌های بی‌معنی به سرور</li>
+                <li>مصرف کامل منابعی مانند پردازنده (CPU)، حافظه (RAM) و پهنای باند شبکه</li>
+                <li>عدم توانایی سرور در پاسخگویی به درخواست‌های معتبر کاربران</li>
+            </ul>
+
+            <p><strong>ویژگی‌های کلیدی:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ ویژگی</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>منبع حمله</strong></td><td>معمولاً از یک منبع واحد (یک دستگاه یا یک آدرس IP) انجام می‌شود.</td></tr>
+                    <tr><td><strong>تشخیص</strong></td><td>نسبتاً آسان‌تر قابل شناسایی و مسدودسازی است.</td></tr>
+                    <tr><td><strong>تأثیر</strong></td><td>کاهش سرعت، از کار افتادن یا قطع کامل سرویس</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>مثال عملی:</strong> مهاجم با یک اسکریپت ساده، هزاران درخواست همزمان به یک وب‌سرور ارسال می‌کند. سرور به دلیل حجم بالای درخواست‌ها، نمی‌تواند به کاربران عادی پاسخ دهد و وب‌سایت از کار می‌افتد.</p>
+
+            <p><strong>راه‌های پیشگیری:</strong></p>
+            <ul>
+                <li>استفاده از فایروال برای مسدودسازی ترافیک مشکوک</li>
+                <li>محدودیت نرخ درخواست (Rate Limiting)</li>
+                <li>استفاده از سیستم‌های تشخیص نفوذ (IDS/IPS)</li>
+            </ul>
+
+            <h2>📍 ۱۶-۲. حملات انکار سرویس توزیع‌شده (Distributed Denial of Service - DDoS)</h2>
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> نوع پیشرفته‌تری از حمله DoS که در آن مهاجم از <strong>چندین سیستم آلوده</strong> (که اغلب به‌طور مخفیانه تحت کنترل او هستند) برای انجام حمله استفاده می‌کند.
+                </div>
+            </div>
+
+            <p><strong>روش کار:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>مرحله</th><th>توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>۱</strong></td><td>مهاجم یک <strong>شبکه بات (Botnet)</strong> از سیستم‌های آلوده ایجاد می‌کند (معمولاً از طریق بدافزار).</td></tr>
+                    <tr><td><strong>۲</strong></td><td>تمام سیستم‌های بات به‌طور همزمان به هدف حمله می‌کنند.</td></tr>
+                    <tr><td><strong>۳</strong></td><td>ترافیک عظیم ورودی باعث می‌شود که هدف کاملاً از کار بیفتد.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>تفاوت کلیدی DoS با DDoS:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ ویژگی</th><th><strong>DoS</strong></th><th><strong>DDoS</strong></th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>تعداد منابع حمله</strong></td><td>یک منبع واحد</td><td>چندین منبع (هزاران یا میلیون‌ها دستگاه)</td></tr>
+                    <tr><td><strong>تشخیص و مسدودسازی</strong></td><td>نسبتاً آسان</td><td>بسیار دشوار (چون منابع متعدد هستند)</td></tr>
+                    <tr><td><strong>شدت حمله</strong></td><td>معمولاً محدودتر</td><td>بسیار گسترده و مخرب‌تر</td></tr>
+                    <tr><td><strong>مقیاس</strong></td><td>کوچک تا متوسط</td><td>بسیار بزرگ (می‌تواند کل اینترنت یک کشور را مختل کند)</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>مثال عملی:</strong> حمله به یک بانک اینترنتی با استفاده از هزاران کامپیوتر آلوده در سراسر جهان که باعث می‌شود وب‌سایت بانک برای ساعت‌ها یا روزها غیرقابل دسترس باشد.</p>
+
+            <p><strong>راه‌های پیشگیری:</strong></p>
+            <ul>
+                <li>استفاده از خدمات ضد DDoS ابری (مانند Cloudflare، Akamai)</li>
+                <li>پیاده‌سازی هرزگردی ترافیک (Traffic Scrubbing)</li>
+                <li>استفاده از شبکه‌های توزیع محتوا (CDN) برای پخش ترافیک</li>
+                <li>همکاری با ISP برای مسدودسازی ترافیک مخرب در سطح شبکه</li>
+            </ul>
+
+            <h2>📍 ۱۶-۳. حملات مهندسی اجتماعی (Social Engineering)</h2>
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> روشی برای دسترسی به اطلاعات محرمانه یا سیستم‌ها از طریق <strong>فریب دادن افراد</strong> و سوءاستفاده از اعتماد، ترس یا ساده‌لوحی آن‌ها. مهندسی اجتماعی، ضعف‌های انسانی را هدف قرار می‌دهد، نه ضعف‌های فنی.
+                </div>
+            </div>
+
+            <p><strong>روش کار:</strong> مهاجم با استفاده از تکنیک‌های روانشناختی، کاربران را فریب می‌دهد تا اطلاعات حساس (مانند رمز عبور) را افشا کنند یا اقداماتی امنیتی را دور بزنند.</p>
+
+            <p><strong>انواع رایج مهندسی اجتماعی:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ نوع</th><th>📝 توضیح</th><th>📱 مثال</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>فیشینگ (Phishing)</strong></td><td>ارسال ایمیل‌های جعلی که ظاهراً از یک منبع معتبر هستند.</td><td>ایمیلی که ظاهراً از بانک است و از شما می‌خواهد رمز خود را تأیید کنید.</td></tr>
+                    <tr><td><strong>جعل هویت (Pretexting)</strong></td><td>مهاجم خود را فرد دیگری (مانند پشتیبانی فنی، افسر پلیس یا مدیر) معرفی می‌کند.</td><td>تماس تلفنی با کاربر و گفتن "من از بخش فنی هستم، رمز عبور خود را بگویید".</td></tr>
+                    <tr><td><strong>طعمه‌گذاری (Baiting)</strong></td><td>قرار دادن یک وسیله (مانند درایو USB آلوده) در مکانی که قربانی آن را پیدا کند.</td><td>قرار دادن یک فلش مموری با برچسب "فایل‌های حقوقی محرمانه" در پارکینگ شرکت.</td></tr>
+                    <tr><td><strong>هراس‌افکنی (Scareware)</strong></td><td>ایجاد ترس در کاربر برای وادار کردن او به انجام کاری.</td><td>نمایش پیام "کامپیوتر شما آلوده شده است، این نرم‌افزار را نصب کنید".</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>راه‌های پیشگیری:</strong></p>
+            <ul>
+                <li>آموزش کاربران (آموزش امنیت سایبری برای کارکنان)</li>
+                <li>عدم کلیک روی لینک‌های ناشناس در ایمیل‌ها</li>
+                <li>تأیید هویت تماس‌گیرندگان از طریق کانال‌های جداگانه</li>
+                <li>استفاده از سیاست‌های "هرگز رمز عبور را از طریق تلفن یا ایمیل به اشتراک نگذارید"</li>
+            </ul>
+
+            <h2>📍 ۱۶-۴. نقطه دسترسی مخرب (Rogue Access Point)</h2>
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> یک نقطه دسترسی بی‌سیم (Wireless Access Point - WAP) که <strong>بدون مجوز</strong> و توسط یک فرد غیرمجاز به شبکه متصل شده است. این دستگاه می‌تواند یک AP فیزیکی یا یک نرم‌افزار روی لپ‌تاپ مهاجم باشد.
+                </div>
+            </div>
+
+            <p><strong>روش کار:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>مرحله</th><th>توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>۱</strong></td><td>مهاجم یک نقطه دسترسی جعلی را در محل نصب می‌کند (معمولاً با نامی شبیه به شبکه اصلی).</td></tr>
+                    <tr><td><strong>۲</strong></td><td>کاربران بی‌خبر به این نقطه دسترسی متصل می‌شوند (زیرا سیگنال قوی‌تری دارد یا نامش آشناست).</td></tr>
+                    <tr><td><strong>۳</strong></td><td>مهاجم می‌تواند تمام ترافیک کاربران را <strong>شنود (Sniff)</strong> کرده و اطلاعات حساس را جمع‌آوری کند.</td></tr>
+                    <tr><td><strong>۴</strong></td><td>مهاجم می‌تواند حملات <strong>مرد میانی (MITM)</strong> را روی کاربران اجرا کند.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>خطرات Rogue Access Point:</strong></p>
+            <ul>
+                <li>سرقت اطلاعات (رمزهای عبور، اطلاعات بانکی، ایمیل‌ها)</li>
+                <li>حملات مرد میانی (MITM)</li>
+                <li>دسترسی غیرمجاز به شبکه داخلی سازمان</li>
+                <li>نصب بدافزار روی دستگاه‌های کاربران</li>
+            </ul>
+
+            <p><strong>راه‌های شناسایی و پیشگیری:</strong></p>
+            <ul>
+                <li>استفاده از <strong>WIDS/WIPS</strong> (سیستم‌های تشخیص و پیشگیری از نفوذ بی‌سیم)</li>
+                <li>اسکن دوره‌ای محیط برای شناسایی APهای غیرمجاز</li>
+                <li>استفاده از احراز هویت مبتنی بر گواهی (802.1X)</li>
+                <li>آموزش کاربران برای اتصال فقط به شبکه‌های تأییدشده</li>
+            </ul>
+
+            <h2>📍 ۱۶-۵. حملات فیشینگ (Phishing)</h2>
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> روشی برای کلاهبرداری که در آن مهاجم با ارسال پیام‌ها، ایمیل‌ها یا پیامک‌های <strong>جعلی</strong>، کاربران را فریب می‌دهد تا اطلاعات شخصی یا مالی خود را افشا کنند.
+                </div>
+            </div>
+
+            <p><strong>ویژگی‌های حملات فیشینگ:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ ویژگی</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>جعل هویت فرستنده</strong></td><td>پیام‌ها معمولاً از یک سازمان معتبر (بانک، شرکت معروف، دولت) جعلی ساخته می‌شوند.</td></tr>
+                    <tr><td><strong>لینک‌های جعلی</strong></td><td>شامل لینک‌هایی به وب‌سایت‌های جعلی هستند که شبیه وب‌سایت اصلی طراحی شده‌اند.</td></tr>
+                    <tr><td><strong>ایجاد اضطراب</strong></td><td>معمولاً از عبارت‌هایی مانند "فوری"، "حساب شما مسدود می‌شود" برای وادار کردن کاربر به اقدام سریع استفاده می‌کنند.</td></tr>
+                    <tr><td><strong>هدف نهایی</strong></td><td>سرقت اطلاعاتی مانند نام کاربری، رمز عبور، شماره کارت اعتباری، کدهای تأیید و سایر اطلاعات حساس.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>انواع فیشینگ:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ نوع</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>فیشینگ عمومی (General Phishing)</strong></td><td>ارسال انبوه ایمیل‌های جعلی به تعداد زیادی از کاربران.</td></tr>
+                    <tr><td><strong>فیشینگ هدفمند (Spear Phishing)</strong></td><td>ایمیل‌های سفارشی‌سازی‌شده برای یک فرد یا سازمان خاص با اطلاعات دقیق.</td></tr>
+                    <tr><td><strong>فیشینگ مدیران (Whaling)</strong></td><td>هدف قرار دادن مدیران ارشد و افراد با دسترسی بالا در سازمان.</td></tr>
+                    <tr><td><strong>اسمیشینگ (Smishing)</strong></td><td>فیشینگ از طریق پیامک (SMS).</td></tr>
+                    <tr><td><strong>ویشینگ (Vishing)</strong></td><td>فیشینگ از طریق تماس تلفنی (Voice).</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>راه‌های پیشگیری:</strong></p>
+            <ul>
+                <li>بررسی آدرس فرستنده ایمیل (آدرس‌های جعلی معمولاً یک حرف متفاوت دارند)</li>
+                <li>هرگز روی لینک‌های ایمیل‌های مشکوک کلیک نکنید (به‌جای آن، مستقیماً به وب‌سایت اصلی بروید)</li>
+                <li>استفاده از احراز هویت دو مرحله‌ای (2FA)</li>
+                <li>آموزش کاربران برای تشخیص ایمیل‌های فیشینگ</li>
+            </ul>
+
+            <h2>📍 ۱۶-۶. حملات باج‌افزار (Ransomware)</h2>
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> نوعی بدافزار که فایل‌های قربانی را <strong>رمزنگاری (Encrypt)</strong> کرده و برای بازگرداندن دسترسی به آن‌ها، درخواست <strong>باج (Ransom)</strong> (معمولاً به صورت ارز دیجیتال مانند بیت‌کوین) می‌کند.
+                </div>
+            </div>
+
+            <p><strong>روش کار:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>مرحله</th><th>توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>۱</strong></td><td>بدافزار از طریق ایمیل‌های فیشینگ، لینک‌های مخرب یا آسیب‌پذیری‌های نرم‌افزاری وارد سیستم می‌شود.</td></tr>
+                    <tr><td><strong>۲</strong></td><td>فایل‌های مهم قربانی (اسناد، تصاویر، پایگاه‌های داده) را با الگوریتم‌های قوی رمزنگاری می‌کند.</td></tr>
+                    <tr><td><strong>۳</strong></td><td>پیامی با درخواست باج (معمولاً چند صد تا چند هزار دلار) برای رمزگشایی فایل‌ها نمایش داده می‌شود.</td></tr>
+                    <tr><td><strong>۴</strong></td><td>در صورت پرداخت باج، ممکن است مهاجم کلید رمزگشایی را ارسال کند (اما تضمینی وجود ندارد).</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>معروف‌ترین نمونه‌های باج‌افزار:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ نام</th><th>📅 سال</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>WannaCry</strong></td><td>۲۰۱۷</td><td>یکی از مخرب‌ترین باج‌افزارها که بیش از ۲۰۰٬۰۰۰ سیستم در ۱۵۰ کشور را آلوده کرد.</td></tr>
+                    <tr><td><strong>Petya / NotPetya</strong></td><td>۲۰۱۷</td><td>باج‌افزاری که علاوه بر رمزنگاری فایل‌ها، بوت‌سکتور سیستم را نیز تخریب می‌کرد.</td></tr>
+                    <tr><td><strong>Locky</strong></td><td>۲۰۱۶</td><td>از طریق ایمیل‌های فیشینگ با پیوست‌های Word آلوده منتشر شد.</td></tr>
+                    <tr><td><strong>Ryuk</strong></td><td>۲۰۱۸</td><td>باج‌افزاری که سازمان‌های بزرگ را هدف قرار می‌داد و باج‌های بسیار بالایی (تا میلیون‌ها دلار) درخواست می‌کرد.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>راه‌های پیشگیری و مقابله:</strong></p>
+            <ul>
+                <li>پشتیبان‌گیری منظم (Backup) از فایل‌های مهم در مکانی جدا از شبکه</li>
+                <li>به‌روزرسانی منظم سیستم‌عامل و نرم‌افزارها</li>
+                <li>استفاده از آنتی‌ویروس و فایروال قوی</li>
+                <li>آموزش کاربران برای عدم باز کردن پیوست‌های ایمیل مشکوک</li>
+                <li>هرگز باج را پرداخت نکنید (هیچ تضمینی برای بازگرداندن فایل‌ها وجود ندارد)</li>
+            </ul>
+
+            <h2>📍 ۱۶-۷. حملات بروت‌فورس (Brute Force Attack)</h2>
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> روشی برای کشف رمز عبور یا کلید رمزنگاری با <strong>امتحان کردن تمام ترکیب‌های ممکن</strong> تا زمانی که ترکیب صحیح پیدا شود.
+                </div>
+            </div>
+
+            <p><strong>روش کار:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>مرحله</th><th>توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>۱</strong></td><td>مهاجم از نرم‌افزارهای خودکار (مانند Hydra، John the Ripper) استفاده می‌کند.</td></tr>
+                    <tr><td><strong>۲</strong></td><td>این نرم‌افزارها هزاران یا میلیون‌ها ترکیب مختلف (از دیکشنری‌ها یا تولید تصادفی) را امتحان می‌کنند.</td></tr>
+                    <tr><td><strong>۳</strong></td><td>این حمله می‌تواند به سرویس‌های مختلف مانند SSH، RDP، ایمیل، FTP و وب‌سایت‌ها انجام شود.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>انواع حملات بروت‌فورس:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ نوع</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>حمله دیکشنری (Dictionary Attack)</strong></td><td>امتحان کردن کلمات موجود در یک دیکشنری (مانند کلمات رایج، نام‌ها، تاریخ‌ها).</td></tr>
+                    <tr><td><strong>حمله تصادفی (Random Attack)</strong></td><td>امتحان کردن تمام ترکیب‌های ممکن کاراکترها (بسیار زمان‌بر و کند).</td></tr>
+                    <tr><td><strong>حمله با لیست کاربران (Credential Stuffing)</strong></td><td>استفاده از نام‌کاربری و رمزهای عبور سرقت‌شده از سایر وب‌سایت‌ها (بسیار مؤثر زیرا کاربران معمولاً رمزهای خود را تکرار می‌کنند).</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>راه‌های پیشگیری:</strong></p>
+            <ul>
+                <li>استفاده از رمزهای عبور <strong>پیچیده</strong> (حداقل ۱۲ کاراکتر، شامل حروف بزرگ و کوچک، اعداد و نمادها)</li>
+                <li>محدودیت تعداد تلاش‌های ناموفق (مثلاً پس از ۵ تلاش اشتباه، حساب کاربری قفل شود)</li>
+                <li>استفاده از <strong>احراز هویت دو مرحله‌ای (2FA/MFA)</strong></li>
+                <li>استفاده از سیستم‌های تشخیص و مسدودسازی IPهای مشکوک</li>
+                <li>عدم استفاده از رمزهای تکراری در سرویس‌های مختلف</li>
+            </ul>
+
+            <h2>📍 ۱۶-۸. حملات مرد میانی (Man-in-the-Middle - MITM)</h2>
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> حمله‌ای که در آن مهاجم به‌طور مخفیانه <strong>ارتباط بین دو طرف</strong> (فرستنده و گیرنده) را <strong>رهگیری</strong> کرده و احتمالاً <strong>تغییر</strong> می‌دهد، در حالی که هر دو طرف فکر می‌کنند مستقیماً با یکدیگر در ارتباط هستند.
+                </div>
+            </div>
+
+            <p><strong>روش کار:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>مرحله</th><th>توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>۱</strong></td><td>مهاجم خود را بین فرستنده و گیرنده قرار می‌دهد (معمولاً با استفاده از ARP Spoofing، DNS Spoofing یا Rogue AP).</td></tr>
+                    <tr><td><strong>۲</strong></td><td>مهاجم ارتباط را به‌گونه‌ای تغییر می‌دهد که ترافیک ابتدا به او برسد و سپس به مقصد اصلی ارسال شود.</td></tr>
+                    <tr><td><strong>۳</strong></td><td>مهاجم می‌تواند داده‌های رد و بدل شده را <strong>مشاهده (Sniff)</strong> ، <strong>تغییر</strong> یا <strong>سرقت</strong> کند.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>انواع حملات MITM:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ نوع</th><th>📝 توضیح</th><th>🎯 هدف</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>ARP Spoofing</strong></td><td>جعل جدول ARP در شبکه محلی برای هدایت ترافیک به مهاجم.</td><td>شبکه‌های LAN</td></tr>
+                    <tr><td><strong>DNS Spoofing</strong></td><td>تغییر پاسخ‌های DNS برای هدایت کاربران به وب‌سایت‌های جعلی.</td><td>کاربران اینترنت</td></tr>
+                    <tr><td><strong>SSL/TLS Hijacking</strong></td><td>رهگیری و رمزگشایی ترافیک رمزنگاری‌شده HTTPS.</td><td>ارتباطات امن</td></tr>
+                    <tr><td><strong>Rogue Access Point</strong></td><td>ایجاد نقطه دسترسی جعلی برای رهگیری ترافیک بی‌سیم.</td><td>شبکه‌های Wi-Fi</td></tr>
+                    <tr><td><strong>Session Hijacking</strong></td><td>ربودن جلسه (Session) کاربر برای دسترسی به حساب او.</td><td>وب‌سایت‌ها و برنامه‌ها</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>راه‌های پیشگیری:</strong></p>
+            <ul>
+                <li>استفاده از پروتکل‌های رمزنگاری شده (HTTPS، SSH، VPN)</li>
+                <li>استفاده از SSL/TLS با گواهی‌های معتبر</li>
+                <li>استفاده از سیستم‌های تشخیص نفوذ (IDS) برای شناسایی ARP Spoofing</li>
+                <li>در شبکه‌های بی‌سیم، از WPA3 یا حداقل WPA2 با رمز قوی استفاده کنید.</li>
+                <li>آموزش کاربران برای بررسی گواهی SSL وب‌سایت‌ها (قفل سبز در مرورگر)</li>
+            </ul>
+
+            <h2>📍 ۱۶-۹. بهره‌برداری از آسیب‌پذیری‌ها (Exploits and Vulnerabilities)</h2>
+
+            <p><strong>تعریف‌های کلیدی:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ اصطلاح</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>آسیب‌پذیری (Vulnerability)</strong></td><td>نقطه ضعف یا حفره امنیتی در یک سیستم، نرم‌افزار، سخت‌افزار یا پروتکل شبکه که می‌تواند توسط مهاجم مورد سوءاستفاده قرار گیرد.</td></tr>
+                    <tr><td><strong>بهره‌برداری (Exploit)</strong></td><td>کد، اسکریپت یا تکنیکی که از یک آسیب‌پذیری خاص برای نفوذ به سیستم، اجرای کد مخرب یا ایجاد اختلال استفاده می‌کند.</td></tr>
+                    <tr><td><strong>تهدید (Threat)</strong></td><td>هر چیزی که بتواند از یک آسیب‌پذیری سوءاستفاده کرده و به سیستم آسیب برساند.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>مراحل یک حمله مبتنی بر بهره‌برداری:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>مرحله</th><th>توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>۱. شناسایی (Reconnaissance)</strong></td><td>مهاجم آسیب‌پذیری‌های موجود در سیستم هدف را با استفاده از اسکنرهای آسیب‌پذیری (مانند Nessus، OpenVAS) شناسایی می‌کند.</td></tr>
+                    <tr><td><strong>۲. بهره‌برداری (Exploitation)</strong></td><td>از کدهای بهره‌برداری آماده (مانند Metasploit) یا کدهای سفارشی برای نفوذ به سیستم استفاده می‌کند.</td></tr>
+                    <tr><td><strong>۳. اجرا (Execution)</strong></td><td>پس از نفوذ، مهاجم می‌تواند بدافزار نصب کند، داده‌ها را سرقت کند، بک‌دور (Backdoor) ایجاد کند یا کنترل کامل سیستم را در دست بگیرد.</td></tr>
+                    <tr><td><strong>۴. تداوم (Persistence)</strong></td><td>مهاجم راه‌هایی برای حفظ دسترسی به سیستم پس از راه‌اندازی مجدد ایجاد می‌کند (مانند ایجاد کاربر مخفی یا سرویس دائمی).</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>انواع آسیب‌پذیری‌های رایج:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ نوع</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>سرریز بافر (Buffer Overflow)</strong></td><td>نوشتن داده بیشتر از ظرفیت بافر که می‌تواند منجر به اجرای کد مخرب شود.</td></tr>
+                    <tr><td><strong>تزریق SQL (SQL Injection)</strong></td><td>تزریق کد SQL به ورودی‌های کاربر برای دسترسی به پایگاه داده.</td></tr>
+                    <tr><td><strong>Cross-Site Scripting (XSS)</strong></td><td>تزریق اسکریپت‌های مخرب به وب‌سایت‌ها برای سرقت اطلاعات کاربران.</td></tr>
+                    <tr><td><strong>آسیب‌پذیری‌های روز صفر (Zero-Day)</strong></td><td>آسیب‌پذیری‌هایی که هنوز برای توسعه‌دهنده نرم‌افزار شناخته شده نیستند و هیچ وصله‌ای برای آن‌ها وجود ندارد.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>راه‌های پیشگیری:</strong></p>
+            <ul>
+                <li>به‌روزرسانی منظم نرم‌افزارها و سیستم‌عامل‌ها (Patch Management)</li>
+                <li>استفاده از آنتی‌ویروس و سیستم‌های تشخیص نفوذ (IDS/IPS)</li>
+                <li>انجام تست‌های نفوذ (Penetration Testing) دوره‌ای</li>
+                <li>حذف سرویس‌ها و پورت‌های غیرضروری</li>
+                <li>استفاده از فایروال برای مسدودسازی ترافیک مشکوک</li>
+            </ul>
+
+            <h2>📊 دسته‌بندی حملات بر اساس اهداف امنیتی (CIA Triad)</h2>
+            <table>
+                <thead>
+                    <tr><th>🏷️ هدف امنیتی</th><th>🎯 حملات مرتبط</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>محرمانگی (Confidentiality)</strong></td><td>MITM، Phishing، Rogue Access Point، Social Engineering، Sniffing</td><td>حملاتی که هدفشان سرقت اطلاعات محرمانه و مشاهده غیرمجاز داده‌ها است.</td></tr>
+                    <tr><td><strong>یکپارچگی (Integrity)</strong></td><td>Ransomware، تغییر داده (Data Modification)، تزریق کد (Code Injection)</td><td>حملاتی که هدفشان تغییر، تخریب یا رمزنگاری داده‌ها است.</td></tr>
+                    <tr><td><strong>دسترس‌پذیری (Availability)</strong></td><td>DoS، DDoS، حملات قطع ارتباط (Disconnection)</td><td>حملاتی که هدفشان غیرقابل دسترس کردن سرویس‌ها و منابع شبکه است.</td></tr>
+                    <tr><td><strong>احراز هویت (Authentication)</strong></td><td>Brute Force، Credential Theft، Session Hijacking</td><td>حملاتی که هدفشان دور زدن احراز هویت و دسترسی غیرمجاز است.</td></tr>
+                    <tr><td><strong>انسانی (Human-based)</strong></td><td>Social Engineering، Phishing، Spear Phishing</td><td>حملاتی که از ضعف‌های روانشناختی و انسانی سوءاستفاده می‌کنند.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📌 خلاصه سریع حملات شبکه</h2>
+            <table>
+                <thead>
+                    <tr><th>🏷️ نوع حمله</th><th>🎯 هدف اصلی</th><th>🛡️ روش پیشگیری کلیدی</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>DoS</strong></td><td>غیرقابل دسترس کردن سرویس</td><td>فایروال، Rate Limiting</td></tr>
+                    <tr><td><strong>DDoS</strong></td><td>غیرقابل دسترس کردن سرویس (مقیاس بزرگ)</td><td>خدمات ضد DDoS، CDN</td></tr>
+                    <tr><td><strong>Social Engineering</strong></td><td>فریب کاربر برای افشای اطلاعات</td><td>آموزش کاربران</td></tr>
+                    <tr><td><strong>Rogue Access Point</strong></td><td>شنود ترافیک بی‌سیم</td><td>WIDS/WIPS، احراز هویت قوی</td></tr>
+                    <tr><td><strong>Phishing</strong></td><td>سرقت اطلاعات از طریق ایمیل جعلی</td><td>آموزش، بررسی آدرس فرستنده، 2FA</td></tr>
+                    <tr><td><strong>Ransomware</strong></td><td>رمزنگاری فایل‌ها و درخواست باج</td><td>پشتیبان‌گیری، به‌روزرسانی، آنتی‌ویروس</td></tr>
+                    <tr><td><strong>Brute Force</strong></td><td>کشف رمز عبور</td><td>رمز پیچیده، محدودیت تلاش، 2FA</td></tr>
+                    <tr><td><strong>MITM</strong></td><td>رهگیری و تغییر ارتباط</td><td>رمزنگاری (HTTPS، VPN)، گواهی‌های SSL</td></tr>
+                    <tr><td><strong>Exploit</strong></td><td>سوءاستفاده از آسیب‌پذیری نرم‌افزار</td><td>به‌روزرسانی، IDS/IPS، تست نفوذ</td></tr>
+                </tbody>
+            </table>
+
+            <h2>🧪 تست‌های خودآزمایی فصل ۱۶ (سطح سخت و کاملاً کاربردی)</h2>
+
+            <!-- تست ۱ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۱</strong></p>
+                <p>یک شرکت بزرگ، با حمله‌ای مواجه شده که ترافیک عظیمی از هزاران آدرس IP مختلف به وب‌سایت آن ارسال می‌شود و وب‌سایت کاملاً از کار افتاده است. این حمله در کدام دسته قرار می‌گیرد و چه تفاوتی با نوع ساده‌تر آن دارد؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> این یک حمله DoS است که از یک منبع انجام می‌شود.</li>
+                    <li><strong>ب)</strong> این یک حمله DDoS است که از چندین منبع انجام می‌شود و تشخیص آن دشوارتر است.</li>
+                    <li><strong>ج)</strong> این یک حمله MITM است که ترافیک را رهگیری می‌کند.</li>
+                    <li><strong>د)</strong> این یک حمله Brute Force است که رمز عبور را حدس می‌زند.</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>ب</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> حمله‌ای که از <strong>هزاران آدرس IP مختلف</strong> به هدف حمله می‌کند، یک حمله <strong>DDoS (Distributed Denial of Service)</strong> است. تفاوت اصلی آن با DoS در <strong>تعداد منابع حمله</strong> است. در DoS، حمله از یک منبع واحد انجام می‌شود که تشخیص و مسدودسازی آن آسان‌تر است. در DDoS، منابع متعدد هستند و تشخیص و مقابله با آن بسیار دشوارتر است.
+                </div>
+            </div>
+
+            <!-- تست ۲ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۲</strong></p>
+                <p>یکی از کارمندان سازمان، ایمیلی از "واحد فناوری اطلاعات" دریافت کرده است که از او می‌خواهد روی یک لینک کلیک کند و رمز عبور خود را برای "تأیید امنیتی" وارد کند. آدرس ایمیل فرستنده تقریباً مشابه آدرس رسمی سازمان است، اما یک حرف آن متفاوت است. این حمله چیست و در کدام دسته قرار می‌گیرد؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> حمله DDoS، زیرا هدف آن از کار انداختن سرویس است.</li>
+                    <li><strong>ب)</strong> حمله MITM، زیرا ارتباط را رهگیری می‌کند.</li>
+                    <li><strong>ج)</strong> حمله فیشینگ (Phishing) که یک نوع مهندسی اجتماعی (Social Engineering) است.</li>
+                    <li><strong>د)</strong> حمله Brute Force، زیرا رمز عبور را حدس می‌زند.</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>ج</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> این یک حمله <strong>فیشینگ (Phishing)</strong> است که از کاربر می‌خواهد اطلاعات حساس خود را از طریق یک لینک جعلی وارد کند. فیشینگ زیرمجموعه <strong>مهندسی اجتماعی (Social Engineering)</strong> محسوب می‌شود، زیرا از فریب و سوءاستفاده از اعتماد کاربر استفاده می‌کند. تغییر یک حرف در آدرس ایمیل (مانند <code>admin@compnay.com</code> به جای <code>admin@company.com</code>) یک تکنیک رایج در فیشینگ است.
+                </div>
+            </div>
+
+            <!-- تست ۳ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۳</strong></p>
+                <p>یک مهاجم، یک نقطه دسترسی بی‌سیم با نام "WiFi-Free" در کافی‌شاپ نصب کرده است که سیگنال قوی‌تری نسبت به شبکه اصلی دارد. کاربران به این شبکه متصل می‌شوند و مهاجم تمام ترافیک آن‌ها را مشاهده می‌کند. این حمله چیست و چه خطری ایجاد می‌کند؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> حمله DDoS، زیرا شبکه را از کار می‌اندازد.</li>
+                    <li><strong>ب)</strong> حمله Rogue Access Point که می‌تواند منجر به سرقت اطلاعات و حملات MITM شود.</li>
+                    <li><strong>ج)</strong> حمله Ransomware، زیرا فایل‌های کاربران را رمزنگاری می‌کند.</li>
+                    <li><strong>د)</strong> حمله Brute Force، زیرا رمزهای عبور را حدس می‌زند.</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>ب</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> این یک حمله <strong>Rogue Access Point (نقطه دسترسی مخرب)</strong> است. مهاجم یک AP جعلی نصب کرده و کاربران بی‌خبر به آن متصل می‌شوند. خطرات اصلی این حمله عبارتند از:
+                    <ul>
+                        <li><strong>شنود (Sniffing)</strong> ترافیک و سرقت اطلاعات حساس (رمزهای عبور، اطلاعات بانکی)</li>
+                        <li>اجرای حملات <strong>مرد میانی (MITM)</strong> روی کاربران</li>
+                        <li>دسترسی غیرمجاز به شبکه داخلی سازمان</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- تست ۴ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۴</strong></p>
+                <p>یک بدافزار وارد سیستم یک شرکت شده است و تمام فایل‌های مهم (اسناد، پایگاه‌های داده، تصاویر) را رمزنگاری کرده است. سپس پیامی نمایش داده می‌شود که برای رمزگشایی فایل‌ها باید ۵۰۰۰ دلار به صورت بیت‌کوین پرداخت شود. این حمله چیست و بهترین راه مقابله با آن کدام است؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> حمله DoS؛ بهترین راه مقابله، افزایش پهنای باند است.</li>
+                    <li><strong>ب)</strong> حمله Ransomware؛ بهترین راه مقابله، پشتیبان‌گیری منظم از فایل‌ها و هرگز پرداخت باج نیست.</li>
+                    <li><strong>ج)</strong> حمله MITM؛ بهترین راه مقابله، استفاده از VPN است.</li>
+                    <li><strong>د)</strong> حمله Phishing؛ بهترین راه مقابله، آموزش کاربران است.</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>ب</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> این حمله <strong>باج‌افزار (Ransomware)</strong> است که فایل‌ها را رمزنگاری کرده و درخواست باج می‌کند. بهترین راه‌های مقابله:
+                    <ol>
+                        <li><strong>پشتیبان‌گیری منظم (Backup)</strong> از فایل‌های مهم در مکانی جدا از شبکه (آفلاین یا ابری)</li>
+                        <li><strong>هرگز باج را پرداخت نکنید</strong>، زیرا:
+                            <ul>
+                                <li>هیچ تضمینی برای بازگرداندن فایل‌ها وجود ندارد.</li>
+                                <li>پرداخت باج، مهاجم را برای حملات بعدی تشویق می‌کند.</li>
+                            </ul>
+                        </li>
+                        <li>به‌روزرسانی سیستم‌عامل و نرم‌افزارها</li>
+                        <li>استفاده از آنتی‌ویروس و فایروال قوی</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- تست ۵ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۵</strong></p>
+                <p>یک مهاجم با استفاده از نرم‌افزار خودکار، میلیون‌ها ترکیب مختلف را روی صفحه ورود به سیستم (SSH) یک سرور امتحان می‌کند تا رمز عبور را پیدا کند. پس از چند ساعت، موفق به ورود می‌شود. این حمله چیست و چه راه‌هایی برای پیشگیری از آن وجود دارد؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> حمله MITM؛ راه پیشگیری: استفاده از رمزنگاری</li>
+                    <li><strong>ب)</strong> حمله DDoS؛ راه پیشگیری: استفاده از CDN</li>
+                    <li><strong>ج)</strong> حمله Brute Force؛ راه‌های پیشگیری: رمز عبور پیچیده، محدودیت تلاش‌های ناموفق، احراز هویت دو مرحله‌ای (2FA)</li>
+                    <li><strong>د)</strong> حمله Ransomware؛ راه پیشگیری: پشتیبان‌گیری</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>ج</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> این یک حمله <strong>Brute Force (بروت‌فورس)</strong> است که در آن مهاجم با امتحان کردن تمام ترکیب‌های ممکن، رمز عبور را کشف می‌کند. راه‌های پیشگیری عبارتند از:
+                    <ul>
+                        <li>استفاده از <strong>رمز عبور پیچیده</strong> (حداقل ۱۲ کاراکتر، ترکیبی از حروف بزرگ/کوچک، اعداد و نمادها)</li>
+                        <li><strong>محدودیت تعداد تلاش‌های ناموفق</strong> (مثلاً پس از ۵ تلاش اشتباه، حساب قفل شود)</li>
+                        <li>استفاده از <strong>احراز هویت دو مرحله‌ای (2FA/MFA)</strong></li>
+                        <li>استفاده از سیستم‌های تشخیص و مسدودسازی IPهای مشکوک</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>📋 پاسخنامه سریع تست‌ها</h2>
+            <table>
+                <thead>
+                    <tr><th>شماره تست</th><th>۱</th><th>۲</th><th>۳</th><th>۴</th><th>۵</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>گزینه صحیح</strong></td><td>ب</td><td>ج</td><td>ب</td><td>ب</td><td>ج</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📌 جمع‌بندی نهایی فصل ۱۶ – حملات شبکه</h2>
+            <table>
+                <thead>
+                    <tr><th>🏷️ دسته حمله</th><th>🎯 هدف</th><th>📱 مثال</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>DoS / DDoS</strong></td><td>از کار انداختن سرویس (دسترس‌پذیری)</td><td>حمله به وب‌سایت بانک با ترافیک سنگین</td></tr>
+                    <tr><td><strong>Social Engineering</strong></td><td>فریب انسان برای افشای اطلاعات</td><td>تماس تلفنی جعلی از طرف پشتیبانی</td></tr>
+                    <tr><td><strong>Phishing</strong></td><td>سرقت اطلاعات از طریق ایمیل/پیامک جعلی</td><td>ایمیل جعلی بانک با لینک مخرب</td></tr>
+                    <tr><td><strong>Rogue Access Point</strong></td><td>شنود ترافیک بی‌سیم و MITM</td><td>AP جعلی در کافی‌شاپ با نام مشابه</td></tr>
+                    <tr><td><strong>Ransomware</strong></td><td>رمزنگاری فایل‌ها و درخواست باج</td><td>WannaCry، Petya، Locky</td></tr>
+                    <tr><td><strong>Brute Force</strong></td><td>کشف رمز عبور با امتحان ترکیب‌ها</td><td>حدس رمز SSH با نرم‌افزار Hydra</td></tr>
+                    <tr><td><strong>MITM</strong></td><td>رهگیری و تغییر ارتباط بین دو طرف</td><td>ARP Spoofing، DNS Spoofing</td></tr>
+                    <tr><td><strong>Exploit</strong></td><td>سوءاستفاده از آسیب‌پذیری نرم‌افزار</td><td>تزریق SQL، سرریز بافر</td></tr>
+                </tbody>
+            </table>
+
+            <div class="box note">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <strong>✅ پایان فصل ۱۶</strong>
+                </div>
+            </div>
+            <div class="nav-buttons"><a data-reader href="../troubleshooting-workflow/" class="nav-btn"><i class="fas fa-arrow-right"></i> فصل قبلی</a><a data-reader href="../syslog/" class="nav-btn">فصل بعدی <i class="fas fa-arrow-left"></i></a></div>
+        </div>
+    </main>
+
+    <button type="button" class="reader-toc-tab network-toc-tab" id="networkTocToggle"
+        aria-label="فهرست فصل ها" aria-controls="networkToc" aria-expanded="false">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+    <dialog class="network-toc" id="networkToc" aria-labelledby="networkTocTitle">
+        <header class="network-toc-header">
+            <strong id="networkTocTitle">فهرست فصل های Network+</strong>
+            <form method="dialog">
+                <button type="submit" aria-label="بستن فهرست" autofocus>×</button>
+            </form>
+        </header>
+        <div class="network-toc-list" id="networkTocList"><a data-reader href=".././" class="">فهرست فصل ها</a>
+<a data-reader href="../introduction/" class="">فصل ۱ · مفاهیم مقدماتی شبکه</a>
+<a data-reader href="../network-types/" class="">فصل ۲ · انواع شبکه ها از نظر وسعت جغرافیایی</a>
+<a data-reader href="../architecture/" class="">فصل ۳ · معماری شبکه – همتا-به-همتا یا کلاینت-سرور</a>
+<a data-reader href="../topology/" class="">فصل ۴ · توپولوژی های فیزیکی شبکه</a>
+<a data-reader href="../wireless-topologies/" class="">فصل ۵ · توپولوژی های بی سیم و استانداردهای ۸۰۲.۱۱</a>
+<a data-reader href="../osi-model/" class="">فصل ۶ · مدل مرجع OSI</a>
+<a data-reader href="../tcp-ip/" class="">فصل ۷ · مدل TCP/IP</a>
+<a data-reader href="../protocols/" class="">فصل ۸ · آشنایی با پروتکل های شبکه</a>
+<a data-reader href="../cabling/" class="">فصل ۹ · کابل های شبکه</a>
+<a data-reader href="../devices/" class="">فصل ۱۰ · تجهیزات شبکه</a>
+<a data-reader href="../routing-switching/" class="">فصل ۱۱ · مفاهیم و ویژگی های مسیریابی و سوئیچینگ</a>
+<a data-reader href="../ip-addressing/" class="">فصل ۱۲ · آدرس دهی پروتکل اینترنت</a>
+<a data-reader href="../troubleshooting/" class="">فصل ۱۳ · چگونه شبکه خود را عیب یابی کنم؟</a>
+<a data-reader href="../simulation-tools/" class="">فصل ۱۴ · با چه چیزی باید تمرین را شروع کنیم؟</a>
+<a data-reader href="../troubleshooting-workflow/" class="">فصل ۱۵ · سفر عیب یابی شبکه</a>
+<a data-reader href="../attacks/" class="">فصل ۱۶ · حملات شبکه</a>
+<a data-reader href="../syslog/" class="">فصل ۱۷ · مانیتورینگ متمرکز با Syslog</a>
+<a data-reader href="../siem/" class="">فصل ۱۸ · سیستم مدیریت اطلاعات و رویدادهای امنیتی</a>
+<a data-reader href="../physical-security/" class="">فصل ۱۹ · امنیت فیزیکی در امنیت سایبری</a>
+<a data-reader href="../authentication/" class="">فصل ۲۰ · احراز هویت و کنترل دسترسی</a>
+<a data-reader href="../nmap/" class="">فصل ۲۱ · Nmap – نقشه بردار شبکه</a>
+<a data-reader href="../review/" class="">فصل ۲۲ · مرور سوالات پرتکرار</a></div>
+    </dialog>
+
+    <!-- ===== نوار پایین موبایل (Bottom Navigation) ===== -->
+    <nav class="bottom-nav" aria-label="ناوبری موبایل دوره شبکه">
+        <button type="button" class="bottom-nav-btn" id="mobilePrevBtn" onclick="navigateChapter(-1)" aria-label="فصل قبلی" disabled></button>
+        <div class="chapter-picker">
+            <span class="chapter-position" aria-hidden="true"></span>
+            <span class="chapter-meter" aria-hidden="true"></span>
+            <select id="mobileChapterSelect" aria-label="انتخاب فصل"></select>
+        </div>
+        <button type="button" class="bottom-nav-btn" id="mobileNextBtn" onclick="navigateChapter(1)" aria-label="فصل بعدی"></button>
+        <details class="mobile-nav-more">
+            <summary class="bottom-nav-btn" aria-label="گزینه های بیشتر"></summary>
+            <div class="mobile-course-links">
+                <a href="../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../network-exercises/"><i class="fas fa-pen" aria-hidden="true"></i>تمرین شبکه</a>
+                <a href="../../network-protocols/"><i class="fas fa-diagram-project" aria-hidden="true"></i>پروتکل ها</a>
+                <a href="../../finall-quiz-network/"><i class="fas fa-list-check" aria-hidden="true"></i>آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()"><i class="fas fa-moon theme-icon" aria-hidden="true"></i>تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+    <script src="../reader.js"></script>
+</body>
+</html>

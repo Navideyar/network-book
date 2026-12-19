@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>امنیت فیزیکی در امنیت سایبری | نتورک پلاس نویدیار</title>
+    <meta name="description" content="در این فصل از جزوه فارسی نتورک پلاس نویدیار، «امنیت فیزیکی در امنیت سایبری» را مطالعه کنید و از فهرست به سایر فصل های آموزش شبکه دسترسی داشته باشید.">
+    <link rel="canonical" href="https://navidyar.ir/network/physical-security/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/network/physical-security/">
+    <meta property="og:title" content="امنیت فیزیکی در امنیت سایبری | نتورک پلاس نویدیار">
+    <meta property="og:description" content="در این فصل از جزوه فارسی نتورک پلاس نویدیار، «امنیت فیزیکی در امنیت سایبری» را مطالعه کنید و از فهرست به سایر فصل های آموزش شبکه دسترسی داشته باشید.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/network/physical-security/#page","url":"https://navidyar.ir/network/physical-security/","name":"امنیت فیزیکی در امنیت سایبری | نتورک پلاس نویدیار","description":"در این فصل از جزوه فارسی نتورک پلاس نویدیار، «امنیت فیزیکی در امنیت سایبری» را مطالعه کنید و از فهرست به سایر فصل های آموزش شبکه دسترسی داشته باشید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/#website"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/network/physical-security/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/network/physical-security/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/network/physical-security/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه نتورک پلاس و آموزش شبکه (Network+)","item":"https://navidyar.ir/network/"},{"@type":"ListItem","position":3,"name":"امنیت فیزیکی در امنیت سایبری","item":"https://navidyar.ir/network/physical-security/"}]},{"@type":"Course","@id":"https://navidyar.ir/network/#course","name":"آموزش شبکه و نتورک پلاس (Network+)","description":"جزوه دوره نتورک پلاس برای یادگیری مبانی شبکه های کامپیوتری، مدل های ارتباطی و مفاهیم Network+.","url":"https://navidyar.ir/network/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/network/physical-security/#lesson","name":"امنیت فیزیکی در امنیت سایبری","description":"در این فصل از جزوه فارسی نتورک پلاس نویدیار، «امنیت فیزیکی در امنیت سایبری» را مطالعه کنید و از فهرست به سایر فصل های آموزش شبکه دسترسی داشته باشید.","url":"https://navidyar.ir/network/physical-security/","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/network/#course"},"position":19}]}</script>
+
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="../../assets/course-reader-nav.css">
+    <noscript><style>
+        .chapter-controls, .bottom-nav, .network-toc-tab, .icon-btn { display: none !important; }
+        .nav-buttons { display: flex; }
+    </style></noscript>
+</head>
+<body class="network-reader">
+
+    <!-- نوار بالا (navbar) -->
+    <nav class="navbar" aria-label="درسنامه و بخش های دوره شبکه">
+        <a href="../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+        <a class="course-name" data-reader href=".././"><i class="fas fa-book-open" aria-hidden="true"></i><bdi dir="ltr">Network+</bdi></a>
+        <div class="chapter-controls">
+            <button type="button" id="desktopPrevBtn" onclick="navigateChapter(-1)" aria-label="فصل قبلی" disabled>→</button>
+            <select id="desktopChapterSelect" aria-label="انتخاب فصل شبکه"></select>
+            <button type="button" id="desktopNextBtn" onclick="navigateChapter(1)" aria-label="فصل بعدی">←</button>
+        </div>
+        <a href="../../network-exercises/">تمرین</a>
+        <a href="../../network-protocols/">پروتکل ها</a>
+        <a href="../../finall-quiz-network/">آزمون نهایی</a>
+        <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="تغییر حالت شب و روز">
+            <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
+        </button>
+    </nav>
+
+    <main class="main-content" data-chapter="19" tabindex="-1">
+        <div id="chap19" class="chapter active">
+            <h1>📘 فصل ۱۹: امنیت فیزیکی در امنیت سایبری (Physical Security in Cybersecurity)</h1>
+
+            <h2>🎯 اهداف فصل</h2>
+            <p>پس از مطالعه این فصل، شما قادر خواهید بود:</p>
+            <ul>
+                <li>اهمیت امنیت فیزیکی را در استراتژی کلی امنیت سایبری توضیح دهید.</li>
+                <li>لایه‌های مختلف امنیت فیزیکی (محیطی، اتاق سرور، تجهیزات) را شناسایی کنید.</li>
+                <li>کنترل‌های دسترسی فیزیکی و روش‌های احراز هویت را شرح دهید.</li>
+                <li>سیستم‌های اطفاء حریق و کنترل‌های محیطی را توضیح دهید.</li>
+                <li>ارتباط بین امنیت فیزیکی و امنیت سایبری را تحلیل کنید.</li>
+            </ul>
+
+            <h2>📍 ۱۹-۱. مقدمه‌ای بر امنیت فیزیکی</h2>
+
+            <div class="box important">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>تعریف:</strong> امنیت فیزیکی به مجموعه اقدامات، تجهیزات و سیاست‌هایی گفته می‌شود که برای محافظت از <strong>سخت‌افزار، تجهیزات شبکه، مراکز داده و پرسنل</strong> در برابر تهدیدات فیزیکی مانند سرقت، خرابکاری، بلایای طبیعی و دسترسی غیرمجاز طراحی شده‌اند.
+                </div>
+            </div>
+
+            <p><strong>چرا امنیت فیزیکی در امنیت سایبری حیاتی است؟</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🟢 دلیل</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>حلقه اول زنجیره امنیت</strong></td><td>امنیت فیزیکی اولین و مهم‌ترین لایه دفاعی در هر استراتژی امنیت سایبری است.</td></tr>
+                    <tr><td><strong>بی‌اثر کردن امنیت منطقی</strong></td><td>اگر مهاجمی به‌صورت فیزیکی به تجهیزات دسترسی پیدا کند، تمام لایه‌های امنیت منطقی (فایروال، رمزهای عبور، رمزنگاری) بی‌اثر می‌شوند.</td></tr>
+                    <tr><td><strong>مکمل امنیت سایبری</strong></td><td>امنیت فیزیکی و امنیت سایبری مکمل یکدیگر هستند و ضعف در هر یک می‌تواند کل سیستم را به خطر بیندازد.</td></tr>
+                    <tr><td><strong>حفاظت از یکپارچگی داده</strong></td><td>دسترسی فیزیکی به سرورها امکان تغییر، حذف یا سرقت مستقیم داده‌ها را فراهم می‌کند.</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>طبقه‌بندی تهدیدات فیزیکی:</strong></p>
+            <table>
+                <thead>
+                    <tr><th>🏷️ دسته</th><th>📝 توضیح</th><th>📱 مثال</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>تهدیدات انسانی</strong></td><td>اقدامات عمدی یا سهوی توسط افراد</td><td>سرقت تجهیزات، خرابکاری، جاسوسی صنعتی، حملات تروریستی، خطای انسانی</td></tr>
+                    <tr><td><strong>تهدیدات طبیعی</strong></td><td>بلایای طبیعی که خارج از کنترل انسان هستند</td><td>زلزله، سیل، آتش‌سوزی، طوفان، صاعقه، سونامی</td></tr>
+                    <tr><td><strong>تهدیدات محیطی</strong></td><td>شرایط محیطی نامناسب</td><td>نوسانات برق، قطعی برق، دمای نامناسب، رطوبت بالا، گرد و غبار</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📍 ۱۹-۲. لایه‌های امنیت فیزیکی (مدل دفاع در عمق)</h2>
+
+            <p>امنیت فیزیکی معمولاً در <strong>سه لایه</strong> اصلی پیاده‌سازی می‌شود تا اصل <strong>دفاع در عمق (Defense in Depth)</strong> رعایت شود:</p>
+
+            <h3>لایه ۱: امنیت محیطی (Environmental Security) – حفاظت از محیط بیرونی</h3>
+
+            <p>این لایه، اولین خط دفاعی است که از محیط اطراف ساختمان و محوطه سازمان محافظت می‌کند.</p>
+
+            <table>
+                <thead>
+                    <tr><th>🟢 اقدام</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>کنترل دسترسی به ساختمان</strong></td><td>استفاده از نگهبانان، کارت‌های هوشمند، تشخیص اثر انگشت، تشخیص عنبیه برای ورود به ساختمان</td></tr>
+                    <tr><td><strong>نظارت تصویری (CCTV)</strong></td><td>نصب دوربین‌های مداربسته در ورودی‌ها، پارکینگ‌ها و محیط اطراف با ضبط مداوم</td></tr>
+                    <tr><td><strong>کنترل ورود و خروج</strong></td><td>استفاده از موانع فیزیکی مانند گیت‌ها، نرده‌ها، موانع بتنی و میله‌های ضد خودرو</td></tr>
+                    <tr><td><strong>روشنایی مناسب</strong></td><td>نورپردازی کافی در اطراف ساختمان برای جلوگیری از فعالیت‌های مخفیانه و ایجاد بازدارندگی</td></tr>
+                    <tr><td><strong>حفاظت از محیط</strong></td><td>نصب دوربین‌های تشخیص پلاک خودرو، حسگرهای حرکت در محوطه</td></tr>
+                </tbody>
+            </table>
+
+            <h3>لایه ۲: امنیت اتاق سرور (Server Room Security) – حفاظت از هسته شبکه</h3>
+
+            <p>این لایه، از قلب زیرساخت فناوری اطلاعات سازمان محافظت می‌کند.</p>
+
+            <table>
+                <thead>
+                    <tr><th>🟢 اقدام</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>دسترسی محدود</strong></td><td>فقط پرسنل مجاز و با تأیید هویت به اتاق سرور دسترسی دارند.</td></tr>
+                    <tr><td><strong>قفل‌های بیومتریک و الکترونیکی</strong></td><td>استفاده از اثر انگشت، کارت هوشمند، تشخیص عنبیه یا کلیدهای الکترونیکی برای ورود.</td></tr>
+                    <tr><td><strong>سیستم‌های اعلام سرقت</strong></td><td>نصب حسگرهای حرکت، حسگرهای باز شدن درب و پنجره، و حسگرهای شکستن شیشه.</td></tr>
+                    <tr><td><strong>دوربین‌های داخلی</strong></td><td>نظارت تصویری بر تمام فعالیت‌های داخل اتاق سرور با ضبط و نگهداری فیلم‌ها.</td></tr>
+                    <tr><td><strong>سیستم‌های ثبت ورود و خروج</strong></td><td>ثبت دقیق تاریخ، زمان و هویت تمام افرادی که وارد اتاق سرور می‌شوند.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>لایه ۳: امنیت تجهیزات (Equipment Security) – حفاظت از سخت‌افزار</h3>
+
+            <p>این لایه، از خود تجهیزات (سرورها، سوئیچ‌ها، روترها، ذخیره‌سازها) محافظت می‌کند.</p>
+
+            <table>
+                <thead>
+                    <tr><th>🟢 اقدام</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>قفل‌های فیزیکی روی تجهیزات</strong></td><td>استفاده از قفل‌های کابلی یا قفل‌های رک برای جلوگیری از خارج کردن یا دستکاری تجهیزات.</td></tr>
+                    <tr><td><strong>برچسب‌گذاری و ردیابی</strong></td><td>شناسایی و ردیابی تمام تجهیزات با برچسب‌های منحصربه‌فرد و ثبت اطلاعات در سیستم资产管理.</td></tr>
+                    <tr><td><strong>کابینت‌های قفل‌دار</strong></td><td>نگهداری تجهیزات حساس در کابینت‌ها یا رک‌های امنیتی با قفل.</td></tr>
+                    <tr><td><strong>سیستم‌های قطع و وصل اضطراری</strong></td><td>امکان قطع سریع برق یا شبکه در شرایط اضطراری با استفاده از دکمه‌های EPO (Emergency Power Off).</td></tr>
+                    <tr><td><strong>محافظت در برابر دستکاری</strong></td><td>استفاده از برچسب‌های دستکاری‌ناپذیر (Tamper-evident seals) برای تشخیص تلاش برای باز کردن تجهیزات.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📍 ۱۹-۳. کنترل‌های دسترسی فیزیکی (Physical Access Controls)</h2>
+
+            <h3>روش‌های شناسایی و احراز هویت (Identification &amp; Authentication)</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ روش</th><th>📝 توضیح</th><th>سطح امنیت</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>کارت‌های هوشمند (Smart Cards)</strong></td><td>کارت‌های با تراشه که اطلاعات شناسایی را ذخیره می‌کنند و با کارت‌خوان ارتباط برقرار می‌کنند.</td><td>متوسط</td></tr>
+                    <tr><td><strong>کارت‌های مجاورتی (Proximity Cards)</strong></td><td>کارت‌های بدون تماس که با نزدیک شدن به کارت‌خوان فعال می‌شوند.</td><td>متوسط</td></tr>
+                    <tr><td><strong>بیومتریک (Biometrics)</strong></td><td>تشخیص هویت بر اساس ویژگی‌های زیستی: اثر انگشت، تشخیص عنبیه، تشخیص چهره، تشخیص صدا، تشخیص اثر کف دست.</td><td>بالا</td></tr>
+                    <tr><td><strong>کلیدهای الکترونیکی (Key Fobs)</strong></td><td>دستگاه‌های کوچک بی‌سیم که با نزدیک شدن به در، قفل را باز می‌کنند.</td><td>متوسط</td></tr>
+                    <tr><td><strong>کدهای PIN</strong></td><td>کدهای عددی که کاربر باید روی صفحه کلید وارد کند (معمولاً همراه با کارت استفاده می‌شود).</td><td>پایین تا متوسط</td></tr>
+                </tbody>
+            </table>
+
+            <div class="box note">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                    <strong>اصل ترکیبی (Multi-Factor Authentication در امنیت فیزیکی):</strong> برای امنیت بالاتر، معمولاً از ترکیب دو یا سه روش استفاده می‌شود:
+                    <ul>
+                        <li><strong>چیزی که دارید (Something you have):</strong> کارت هوشمند یا کلید الکترونیکی</li>
+                        <li><strong>چیزی که می‌دانید (Something you know):</strong> کد PIN</li>
+                        <li><strong>چیزی که هستید (Something you are):</strong> اثر انگشت یا تشخیص عنبیه</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>روش‌های کنترل ورود (Entry Control Methods)</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ روش</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>دروازه‌های امنیتی (Mantraps)</strong></td><td>محفظه‌هایی با دو در که افراد برای ورود به منطقه حساس، ابتدا وارد محفظه شده، هویت خود را تأیید می‌کنند و سپس در دوم باز می‌شود.</td></tr>
+                    <tr><td><strong>دوربین‌های تشخیص پلاک (LPR)</strong></td><td>برای کنترل ورود خودروها به پارکینگ‌ها و محوطه‌های سازمانی.</td></tr>
+                    <tr><td><strong>موانع فیزیکی (Barriers)</strong></td><td>نرده‌ها، گیت‌های اتوماتیک، موانع متحرک و میله‌های ضد خودرو.</td></tr>
+                    <tr><td><strong>دروازه‌های چرخان (Turnstiles)</strong></td><td>دروازه‌های چرخان که فقط یک نفر در هر بار می‌تواند از آن عبور کند.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>ثبت و گزارش‌دهی (Logging &amp; Reporting)</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🟢 اقدام</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>ثبت تمام ورود و خروج‌ها</strong></td><td>ذخیره‌سازی تاریخ، زمان، هویت فرد و درب یا منطقه مورد دسترسی.</td></tr>
+                    <tr><td><strong>گزارش‌های دوره‌ای</strong></td><td>بررسی و تحلیل الگوهای دسترسی برای شناسایی رفتارهای غیرعادی.</td></tr>
+                    <tr><td><strong>هشدارهای لحظه‌ای</strong></td><td>اعلان فوری به تیم امنیتی هنگام تلاش برای دسترسی غیرمجاز یا خرابکاری.</td></tr>
+                    <tr><td><strong>نگهداری طولانی‌مدت</strong></td><td>ذخیره‌سازی سوابق دسترسی برای ممیزی‌های آینده.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📍 ۱۹-۴. سیستم‌های اطفاء حریق و کنترل محیطی</h2>
+
+            <h3>سیستم‌های اطفاء حریق (Fire Suppression Systems)</h3>
+
+            <p>سیستم‌های اطفاء حریق در مراکز داده باید به‌گونه‌ای طراحی شوند که <strong>به تجهیزات الکترونیکی آسیب نرسانند</strong>.</p>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ نوع سیستم</th><th>📝 توضیح</th><th>مزایا</th><th>معایب</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>سیستم‌های گازی (Gas Systems)</strong></td><td>مانند FM-200، Novec 1230 و Inergen که با release گاز، اکسیژن را کاهش داده و آتش را خاموش می‌کنند.</td><td>بدون آسیب به تجهیزات، پاک و بدون باقی‌مانده</td><td>هزینه بالا، نیاز به تخلیه افراد قبل از فعال‌سازی</td></tr>
+                    <tr><td><strong>سیستم‌های آبپاش (Sprinkler Systems)</strong></td><td>سیستم‌های سنتی آبپاش که در صورت تشخیص حرارت فعال می‌شوند.</td><td>هزینه پایین، اثربخشی بالا</td><td>برای تجهیزات الکترونیکی بسیار خطرناک است (آسیب آب)</td></tr>
+                    <tr><td><strong>کپسول‌های آتش‌نشانی</strong></td><td>کپسول‌های CO2 یا پودری مناسب برای آتش‌سوزی‌های الکتریکی (کلاس C).</td><td>قابل حمل، قیمت مناسب</td><td>نیاز به آموزش کاربران</td></tr>
+                </tbody>
+            </table>
+
+            <p><strong>سیستم‌های تشخیص حریق:</strong></p>
+            <ul>
+                <li><strong>تشخیص دود (Smoke Detectors):</strong> سنسورهای نصب‌شده در سقف برای تشخیص زودهنگام دود</li>
+                <li><strong>تشخیص حرارت (Heat Detectors):</strong> سنسورهایی که افزایش ناگهانی دما را تشخیص می‌دهند</li>
+                <li><strong>تشخیص شعله (Flame Detectors):</strong> سنسورهایی که نور مادون قرمز یا فرابنفش شعله را تشخیص می‌دهند</li>
+            </ul>
+
+            <h3>کنترل‌های محیطی (Environmental Controls)</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🟢 اقدام</th><th>📝 توضیح</th><th>محدوده ایده‌آل</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>سیستم‌های تهویه مطبوع (HVAC)</strong></td><td>کنترل دما و رطوبت برای جلوگیری از گرمای بیش از حد و رطوبت</td><td>دما: ۱۸-۲۷°C <br> رطوبت: ۴۰-۶۰٪</td></tr>
+                    <tr><td><strong>سیستم‌های UPS</strong></td><td>تأمین برق اضطراری در صورت قطعی برق برای خاموش‌سازی ایمن تجهیزات</td><td>زمان پاسخ: کمتر از ۱۰ میلی‌ثانیه</td></tr>
+                    <tr><td><strong>ژنراتورهای دیزلی</strong></td><td>تأمین برق طولانی‌مدت در صورت قطعی برق طولانی</td><td>چند ساعت تا چند روز</td></tr>
+                    <tr><td><strong>مانیتورینگ محیطی</strong></td><td>سنسورهای دما، رطوبت، تشخیص آب و تشخیص دود با هشدار لحظه‌ای</td><td>نظارت ۲۴/۷</td></tr>
+                    <tr><td><strong>ایزوله‌سازی کابل‌ها</strong></td><td>جلوگیری از نشت آب و آتش از طریق کابل‌ها و کانال‌های کابل‌کشی</td><td>جلوگیری از سرایت آتش</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📍 ۱۹-۵. حفاظت در برابر بلایای طبیعی (Natural Disaster Protection)</h2>
+
+            <h3>برنامه‌های مقابله با بلایا (Disaster Recovery Plans)</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🟢 اقدام</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>پشتیبان‌گیری خارج از سایت (Off-site Backup)</strong></td><td>نگهداری نسخه‌های پشتیبان از داده‌ها در مکان‌های مختلف جغرافیایی (حداقل ۵۰ کیلومتر فاصله).</td></tr>
+                    <tr><td><strong>مرکز داده دوم (Secondary Data Center)</strong></td><td>ایجاد یک مرکز داده پشتیبان در منطقه دیگر با قابلیت راه‌اندازی سریع.</td></tr>
+                    <tr><td><strong>طرح بازیابی (Recovery Plan)</strong></td><td>مستندسازی دقیق مراحل بازیابی پس از بلایا با زمان‌بندی مشخص (RTO و RPO).</td></tr>
+                    <tr><td><strong>آزمایش دوره‌ای</strong></td><td>شبیه‌سازی بلایا و تست طرح بازیابی برای اطمینان از کارایی.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>اقدامات پیشگیرانه بر اساس نوع بلا</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ بلا</th><th>اقدامات پیشگیرانه</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>سیل</strong></td><td>قرار دادن تجهیزات در طبقات بالا، نصب پمپ‌های آب و زهکشی، عایق‌کاری دیوارها</td></tr>
+                    <tr><td><strong>زلزله</strong></td><td>محکم‌کردن قفسه‌ها و تجهیزات به زمین و دیوار، استفاده از قفسه‌های ضدزلزله</td></tr>
+                    <tr><td><strong>صاعقه</strong></td><td>نصب سیستم‌های برق‌گیر (Lightning Rods)، استفاده از محافظ‌های برق (Surge Protectors)</td></tr>
+                    <tr><td><strong>آتش‌سوزی</strong></td><td>سیستم‌های اعلام و اطفاء حریق، استفاده از مواد ضدآتش در کابل‌ها و دیوارها</td></tr>
+                    <tr><td><strong>طوفان</strong></td><td>محافظت از پنجره‌ها، ایمن‌سازی تجهیزات خارجی، تهیه ژنراتور اضطراری</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📍 ۱۹-۶. سیاست‌ها و رویه‌های امنیت فیزیکی</h2>
+
+            <h3>خط‌مشی‌های کلیدی (Key Policies)</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ سیاست</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>سیاست دسترسی فیزیکی</strong></td><td>تعیین سطوح دسترسی برای افراد مختلف بر اساس نقش و نیاز (اصل حداقل دسترسی).</td></tr>
+                    <tr><td><strong>سیاست مهمان</strong></td><td>نحوه ورود، همراهی، ثبت و نظارت بر مهمانان و بازدیدکنندگان.</td></tr>
+                    <tr><td><strong>سیاست پاک‌سازی میز (Clean Desk Policy)</strong></td><td>عدم نگهداری اطلاعات حساس (اسناد، رسانه‌های ذخیره‌سازی) روی میزها در پایان روز کاری.</td></tr>
+                    <tr><td><strong>سیاست خروج کارکنان</strong></td><td>بازگرداندن کارت‌های دسترسی، تجهیزات و کلیدها هنگام ترک سازمان، لغو دسترسی‌های فیزیکی و منطقی.</td></tr>
+                    <tr><td><strong>سیاست گزارش‌دهی</strong></td><td>گزارش فوری هرگونه رویداد امنیتی فیزیکی به تیم امنیتی.</td></tr>
+                </tbody>
+            </table>
+
+            <h3>رویه‌های عملیاتی (Operational Procedures)</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🟢 رویه</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>بازرسی‌های دوره‌ای</strong></td><td>بررسی منظم تجهیزات امنیتی (دوربین‌ها، قفل‌ها، حسگرها)، سیستم‌های اطفاء حریق و UPS.</td></tr>
+                    <tr><td><strong>آموزش کارکنان</strong></td><td>آگاهی‌بخشی در مورد اهمیت امنیت فیزیکی، نحوه تشخیص تهدیدات و گزارش‌دهی.</td></tr>
+                    <tr><td><strong>آزمایش‌های منظم</strong></td><td>تست دوره‌ای سیستم‌های اعلام حریق، UPS، ژنراتورها و سیستم‌های اطفاء حریق.</td></tr>
+                    <tr><td><strong>برنامه‌ریزی برای شرایط اضطراری</strong></td><td>مستندسازی و تمرین سناریوهای مختلف (آتش‌سوزی، زلزله، حمله مسلحانه)</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📍 ۱۹-۷. تهدیدات داخلی (Insider Threats) و امنیت فیزیکی</h2>
+
+            <h3>انواع تهدیدات داخلی</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ نوع</th><th>📝 توضیح</th><th>📱 مثال</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>کارمندان ناراضی</strong></td><td>ممکن است به‌عمد به تجهیزات یا داده‌ها آسیب وارد کنند.</td><td>تخریب سرور، سرقت اطلاعات برای فروش به رقبا</td></tr>
+                    <tr><td><strong>کارمندان سهل‌انگار</strong></td><td>ممکن است ناخواسته امنیت را به خطر بیندازند.</td><td>جاگذاشتن درب اتاق سرور باز، گم کردن کارت دسترسی</td></tr>
+                    <tr><td><strong>کارمندان جاسوس</strong></td><td>ممکن است اطلاعات را به رقبا یا کشورهای خارجی بفروشند.</td><td>کپی کردن داده‌های حساس روی فلش مموری</td></tr>
+                    <tr><td><strong>پیمانکاران و پرسنل خارجی</strong></td><td>دسترسی موقت به تجهیزات و اماکن سازمان.</td><td>نصب تجهیزات خرابکارانه در حین تعمیرات</td></tr>
+                </tbody>
+            </table>
+
+            <h3>اقدامات پیشگیرانه در برابر تهدیدات داخلی</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🟢 اقدام</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>اصل حداقل دسترسی (PoLP)</strong></td><td>فقط دسترسی‌های ضروری برای انجام وظیفه را به هر فرد اعطا کنید.</td></tr>
+                    <tr><td><strong>تقسیم وظایف (Separation of Duties)</strong></td><td>جلوگیری از تمرکز قدرت و دسترسی در یک فرد؛ برای کارهای حساس به چند نفر نیاز باشد.</td></tr>
+                    <tr><td><strong>نظارت و ممیزی</strong></td><td>بررسی منظم فعالیت‌های کارکنان، دسترسی‌های فیزیکی و گزارش‌های ورود و خروج.</td></tr>
+                    <tr><td><strong>برنامه‌های خروج (Exit Procedures)</strong></td><td>فرآیند رسمی برای خروج کارکنان شامل بازگرداندن تمام تجهیزات و لغو تمام دسترسی‌ها.</td></tr>
+                    <tr><td><strong>فرهنگ امنیتی</strong></td><td>ایجاد فرهنگ گزارش‌دهی و توجه به امنیت در بین تمام کارکنان.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📍 ۱۹-۸. استانداردها و الزامات امنیت فیزیکی</h2>
+
+            <h3>استانداردهای بین‌المللی</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ استاندارد</th><th>حوزه</th><th>الزامات امنیت فیزیکی</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>ISO 27001</strong></td><td>مدیریت امنیت اطلاعات</td><td>شامل ضمیمه‌ای با کنترل‌های امنیت فیزیکی و محیطی (پیوست A - بخش ۱۱)</td></tr>
+                    <tr><td><strong>PCI-DSS</strong></td><td>امنیت اطلاعات کارت‌های اعتباری</td><td>الزام به کنترل دسترسی فیزیکی به سیستم‌های پرداخت، نظارت تصویری و ثبت ورود و خروج</td></tr>
+                    <tr><td><strong>HIPAA</strong></td><td>امنیت اطلاعات سلامت</td><td>الزام به حفاظت فیزیکی از تجهیزات حاوی اطلاعات پزشکی و کنترل دسترسی</td></tr>
+                    <tr><td><strong>NIST SP 800-53</strong></td><td>امنیت سیستم‌های فدرال آمریکا</td><td>مجموعه کاملی از کنترل‌های امنیت فیزیکی و محیطی (کنترل‌های PE)</td></tr>
+                </tbody>
+            </table>
+
+            <h3>الزامات کلیدی در استانداردها</h3>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ الزام</th><th>📝 توضیح</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>کنترل دسترسی فیزیکی</strong></td><td>محدودیت دسترسی به مناطق حساس با استفاده از روش‌های احراز هویت قوی.</td></tr>
+                    <tr><td><strong>نظارت تصویری</strong></td><td>ضبط و نگهداری فیلم‌های امنیتی برای مدت مشخص (معمولاً حداقل ۳۰ روز).</td></tr>
+                    <tr><td><strong>کنترل محیطی</strong></td><td>نظارت و کنترل دما، رطوبت و کیفیت هوا در مراکز داده.</td></tr>
+                    <tr><td><strong>مدیریت ضایعات</strong></td><td>دفع امن تجهیزات و اسناد باطله (با استفاده از خردکن‌ها، پاک‌کننده‌های داده).</td></tr>
+                    <tr><td><strong>ثبت و گزارش‌دهی</strong></td><td>ثبت تمام رویدادهای امنیت فیزیکی و گزارش‌دهی دوره‌ای.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📍 ۱۹-۹. تجهیزات امنیت فیزیکی (مرور سریع)</h2>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ تجهیزات</th><th>📝 کاربرد</th><th>🟢 ویژگی‌های کلیدی</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>دوربین‌های مداربسته (CCTV)</strong></td><td>نظارت تصویری بر محیط، ورودی‌ها و اتاق سرور</td><td>ضبط ۲۴ ساعته، دید در شب، تشخیص حرکت، قابلیت بزرگنمایی</td></tr>
+                    <tr><td><strong>سیستم‌های کنترل دسترسی (ACS)</strong></td><td>مدیریت ورود و خروج افراد</td><td>کارت هوشمند، بیومتریک، PIN، ثبت تاریخچه، کنترل از راه دور</td></tr>
+                    <tr><td><strong>حسگرهای حرکت (Motion Sensors)</strong></td><td>تشخیص حضور غیرمجاز در مناطق ممنوعه</td><td>مادون قرمز (PIR)، اولتراسونیک، مایکروویو، تشخیص شکستن شیشه</td></tr>
+                    <tr><td><strong>سیستم‌های اعلام سرقت (Intrusion Alarms)</strong></td><td>هشدار دسترسی غیرمجاز یا شکستن قفل</td><td>اتصال به مرکز کنترل، اعلان صوتی، ارسال پیامک به تیم امنیتی</td></tr>
+                    <tr><td><strong>قفل‌های الکترونیکی (Electronic Locks)</strong></td><td>ایمن‌سازی درب‌های اتاق سرور و کابینت‌ها</td><td>کنترل از راه دور، ثبت تاریخچه باز و بسته شدن، قفل‌های بیومتریک</td></tr>
+                    <tr><td><strong>UPS و ژنراتور</strong></td><td>تأمین برق اضطراری در صورت قطعی برق</td><td>باتری (UPS)، دیزل یا گاز طبیعی (ژنراتور)، زمان پاسخ سریع</td></tr>
+                    <tr><td><strong>سیستم‌های اطفاء حریق</strong></td><td>خاموش‌سازی آتش بدون آسیب به تجهیزات</td><td>گازی (FM-200، Novec)، آبپاش (برای مناطق غیرحساس)، کپسول</td></tr>
+                    <tr><td><strong>مانیتورینگ محیطی</strong></td><td>نظارت بر دما، رطوبت، نشت آب و دود</td><td>سنسورهای دقیق، هشدار لحظه‌ای، گزارش‌های دوره‌ای</td></tr>
+                </tbody>
+            </table>
+
+            <h2>📌 جمع‌بندی نهایی فصل ۱۹ – امنیت فیزیکی</h2>
+
+            <table>
+                <thead>
+                    <tr><th>🏷️ مفهوم</th><th>📝 خلاصه</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>تعریف امنیت فیزیکی</strong></td><td>محافظت از سخت‌افزار، تجهیزات شبکه، مراکز داده و پرسنل در برابر تهدیدات فیزیکی</td></tr>
+                    <tr><td><strong>لایه‌های امنیت فیزیکی</strong></td><td>محیطی (محوطه و ساختمان) ← اتاق سرور ← تجهیزات (دفاع در عمق)</td></tr>
+                    <tr><td><strong>کنترل‌های دسترسی</strong></td><td>کارت هوشمند، بیومتریک، PIN، کلید الکترونیکی، مانترپ</td></tr>
+                    <tr><td><strong>سیستم‌های اطفاء حریق</strong></td><td>گازی (FM-200، Novec) برای مراکز داده، آبپاش برای فضاهای عمومی</td></tr>
+                    <tr><td><strong>کنترل‌های محیطی</strong></td><td>HVAC، UPS، ژنراتور، مانیتورینگ دما و رطوبت</td></tr>
+                    <tr><td><strong>بلایای طبیعی</strong></td><td>پشتیبان‌گیری خارج از سایت، مرکز داده دوم، طرح بازیابی</td></tr>
+                    <tr><td><strong>تهدیدات داخلی</strong></td><td>کارمندان ناراضی، سهل‌انگار یا جاسوس؛ با حداقل دسترسی و تقسیم وظایف مقابله کنید</td></tr>
+                    <tr><td><strong>ارتباط با امنیت سایبری</strong></td><td>امنیت فیزیکی مکمل امنیت منطقی است؛ ضعف در هر یک کل سیستم را آسیب‌پذیر می‌کند</td></tr>
+                </tbody>
+            </table>
+
+            <h2>🧪 تست‌های خودآزمایی فصل ۱۹ (سطح سخت و کاملاً کاربردی)</h2>
+
+            <!-- تست ۱ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۱</strong></p>
+                <p>یک مهاجم موفق می‌شود با جعل هویت یک کارمند، به اتاق سرور سازمان دسترسی فیزیکی پیدا کند. او یک دستگاه کوچک (Keylogger) به یکی از سرورها متصل کرده و سپس خارج می‌شود. کدام یک از لایه‌های امنیت فیزیکی در این سناریو نقض شده است و کدام اقدام می‌توانست از این حمله جلوگیری کند؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> لایه امنیت محیطی نقض شده است؛ استفاده از دوربین‌های بیشتر می‌توانست جلوگیری کند.</li>
+                    <li><strong>ب)</strong> لایه امنیت اتاق سرور نقض شده است؛ استفاده از احراز هویت بیومتریک (مانند اثر انگشت) به‌جای کارت هوشمند می‌توانست جلوگیری کند.</li>
+                    <li><strong>ج)</strong> لایه امنیت تجهیزات نقض شده است؛ استفاده از قفل فیزیکی روی پورت‌های USB می‌توانست جلوگیری کند.</li>
+                    <li><strong>د)</strong> هر سه لایه نقض شده‌اند؛ هیچ اقدامی نمی‌تواند از این حمله جلوگیری کند.</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>ب</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> در این سناریو، مهاجم با <strong>جعل هویت</strong> (استفاده از کارت هوشمند دزدیده‌شده یا کپی‌شده) به اتاق سرور دسترسی پیدا کرده است. این نقض در <strong>لایه دوم (امنیت اتاق سرور)</strong> رخ داده است زیرا روش احراز هویت (کارت هوشمند) به‌اندازه کافی امن نبوده است. استفاده از <strong>احراز هویت بیومتریک</strong> (اثر انگشت، تشخیص عنبیه) که قابل جعل یا دزدیده شدن نیست، می‌توانست از این حمله جلوگیری کند. گزینه <strong>الف</strong> نادرست است چون مهاجم از محیط عبور کرده است. گزینه <strong>ج</strong> نیز نادرست است چون مهاجم هنوز به تجهیزات دسترسی پیدا نکرده بود. گزینه <strong>د</strong> نیز نادرست است زیرا با لایه‌بندی مناسب می‌توان از این حملات جلوگیری کرد.
+                </div>
+            </div>
+
+            <!-- تست ۲ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۲</strong></p>
+                <p>یک مرکز داده، از سیستم اطفاء حریق گازی (FM-200) استفاده می‌کند. در هنگام وقوع آتش‌سوزی، این سیستم به‌طور خودکار فعال می‌شود. کدام یک از موارد زیر در مورد این سیستم صحیح است و چه نکته ایمنی باید رعایت شود؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> این سیستم برای تجهیزات الکترونیکی ایمن است اما باید قبل از فعال‌سازی، افراد از اتاق خارج شوند زیرا گاز اکسیژن را کاهش می‌دهد.</li>
+                    <li><strong>ب)</strong> این سیستم آب را به‌صورت پاششی روی تجهیزات می‌ریزد و برای تجهیزات الکترونیکی خطرناک است.</li>
+                    <li><strong>ج)</strong> این سیستم فقط برای فضاهای باز مناسب است و در اتاق سرور قابل استفاده نیست.</li>
+                    <li><strong>د)</strong> این سیستم نیاز به برق ندارد و همیشه فعال است، بنابراین نیازی به رعایت نکته ایمنی خاصی نیست.</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>الف</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> سیستم‌های اطفاء حریق گازی مانند <strong>FM-200، Novec 1230 و Inergen</strong> با کاهش اکسیژن محیط (یا جذب گرما) آتش را خاموش می‌کنند و <strong>به تجهیزات الکترونیکی آسیبی نمی‌رسانند</strong>. با این حال، این گازها برای انسان <strong>خطرناک</strong> هستند (کاهش اکسیژن) و باید قبل از فعال‌سازی، <strong>افراد از اتاق خارج شوند</strong>. معمولاً این سیستم‌ها با یک تاخیر زمانی (مثلاً ۳۰ ثانیه) همراه با آژیر هشدار فعال می‌شوند تا افراد فرصت خروج داشته باشند. گزینه <strong>ب</strong> مربوط به سیستم‌های آبپاش است که برای تجهیزات الکترونیکی خطرناک است. گزینه <strong>ج</strong> نادرست است زیرا این سیستم‌ها دقیقاً برای فضاهای بسته مانند اتاق سرور طراحی شده‌اند. گزینه <strong>د</strong> نیز نادرست است زیرا این سیستم‌ها به سنسورها و سیستم‌های کنترل نیاز دارند.
+                </div>
+            </div>
+
+            <!-- تست ۳ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۳</strong></p>
+                <p>یک سازمان، یک مرکز داده جدید در منطقه‌ای با خطر سیل متوسط احداث کرده است. کدام ترکیب از اقدامات، مؤثرترین راه‌کار برای محافظت از تجهیزات در برابر سیل است؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> استفاده از سیستم‌های آبپاش و کپسول‌های آتش‌نشانی</li>
+                    <li><strong>ب)</strong> قرار دادن تجهیزات در طبقات بالا، نصب پمپ‌های آب و زهکشی مناسب، و پشتیبان‌گیری خارج از سایت</li>
+                    <li><strong>ج)</strong> استفاده از قفل‌های بیومتریک و دوربین‌های مداربسته بیشتر</li>
+                    <li><strong>د)</strong> نصب سیستم‌های UPS و ژنراتورهای دیزلی بیشتر</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>ب</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> برای مقابله با <strong>سیل</strong>، ترکیب اقدامات زیر مؤثر است:
+                    <ul>
+                        <li><strong>اقدامات پیشگیرانه فیزیکی:</strong> قرار دادن تجهیزات در <strong>طبقات بالا</strong> (بالاتر از سطح سیل)، نصب <strong>پمپ‌های آب</strong> و <strong>زهکشی</strong> مناسب برای تخلیه آب، عایق‌کاری دیوارها و استفاده از کف‌های ضدآب.</li>
+                        <li><strong>اقدامات پشتیبان‌گیری:</strong> <strong>پشتیبان‌گیری خارج از سایت (Off-site Backup)</strong> تا در صورت تخریب مرکز داده، داده‌ها از دست نروند.</li>
+                    </ul>
+                    گزینه <strong>الف</strong> مربوط به اطفاء حریق است و به سیل ارتباطی ندارد. گزینه <strong>ج</strong> مربوط به کنترل دسترسی است. گزینه <strong>د</strong> مربوط به تأمین برق اضطراری است که در سیل مفید است اما به تنهایی کافی نیست و اقدامات اصلی در گزینه <strong>ب</strong> ذکر شده است.
+                </div>
+            </div>
+
+            <!-- تست ۴ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۴</strong></p>
+                <p>یک کارمند، کارت دسترسی خود را در پارکینگ گم کرده است. فردی ناشناس کارت را پیدا کرده و با استفاده از آن، در ساعت ۳ بامداد وارد ساختمان می‌شود و به اتاق سرور دسترسی پیدا می‌کند. کدام مجموعه از اقدامات امنیتی می‌توانست از این حادثه جلوگیری کند؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> استفاده از کارت‌های هوشمند با رمز PIN به‌جای کارت ساده و فعال‌سازی سیستم اعلام سرقت در ساعات غیرکاری</li>
+                    <li><strong>ب)</strong> استفاده از دوربین‌های بیشتر در پارکینگ</li>
+                    <li><strong>ج)</strong> افزایش روشنایی محیط اطراف ساختمان</li>
+                    <li><strong>د)</strong> استفاده از قفل‌های مکانیکی قوی‌تر روی درب اتاق سرور</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>الف</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> این سناریو نشان می‌دهد که <strong>کارت دسترسی ساده</strong> به‌تنهایی امنیت کافی را تأمین نمی‌کند. برای جلوگیری از چنین حوادثی:
+                    <ul>
+                        <li><strong>استفاده از کارت‌های هوشمند با رمز PIN:</strong> حتی اگر کارت گم شود، فرد ناشناس رمز PIN را نمی‌داند و نمی‌تواند از کارت استفاده کند (احراز هویت دو عاملی).</li>
+                        <li><strong>فعال‌سازی سیستم اعلام سرقت در ساعات غیرکاری:</strong> ورود در ساعت ۳ بامداد به‌عنوان یک رفتار غیرعادی شناسایی و هشدار داده می‌شود.</li>
+                    </ul>
+                    گزینه‌های <strong>ب</strong>، <strong>ج</strong> و <strong>د</strong> هرچند اقدامات امنیتی مفیدی هستند، اما در این سناریوی خاص (گم شدن کارت و استفاده از آن در ساعات غیرکاری) به اندازه گزینه <strong>الف</strong> مؤثر نیستند.
+                </div>
+            </div>
+
+            <!-- تست ۵ -->
+            <div class="quiz-question">
+                <p><strong>❓ تست شماره ۵</strong></p>
+                <p>یک سازمان، استاندارد ISO 27001 را پیاده‌سازی کرده است. کدام یک از موارد زیر در حوزه <strong>کنترل‌های امنیت فیزیکی و محیطی</strong> این استاندارد قرار می‌گیرد؟</p>
+                <ul class="quiz-options">
+                    <li><strong>الف)</strong> نصب و پیکربندی فایروال برای محافظت از شبکه</li>
+                    <li><strong>ب)</strong> استفاده از رمزنگاری برای داده‌های ذخیره‌شده</li>
+                    <li><strong>ج)</strong> نصب سیستم‌های اطفاء حریق و کنترل دما و رطوبت در اتاق سرور</li>
+                    <li><strong>د)</strong> پیاده‌سازی احراز هویت دو مرحله‌ای برای کاربران</li>
+                </ul>
+                <div class="quiz-answer">
+                    <strong>✅ پاسخ صحیح:</strong> گزینه <strong>ج</strong><br>
+                    <strong>📘 توضیح تشریحی:</strong> استاندارد <strong>ISO 27001</strong> در <strong>پیوست A (بخش ۱۱)</strong> کنترل‌های امنیت فیزیکی و محیطی را مشخص می‌کند که شامل موارد زیر است:
+                    <ul>
+                        <li><strong>کنترل‌های محیطی:</strong> سیستم‌های اطفاء حریق، کنترل دما و رطوبت، سیستم‌های UPS و ژنراتور</li>
+                        <li><strong>کنترل دسترسی فیزیکی:</strong> قفل‌ها، کارت‌های دسترسی، بیومتریک</li>
+                        <li><strong>نظارت و بازرسی:</strong> دوربین‌های مداربسته، حسگرها</li>
+                    </ul>
+                    گزینه‌های <strong>الف</strong> (فایروال)، <strong>ب</strong> (رمزنگاری) و <strong>د</strong> (احراز هویت دو مرحله‌ای) همگی کنترل‌های <strong>امنیت منطقی (سایبری)</strong> هستند و در بخش‌های دیگر استاندارد ISO 27001 قرار می‌گیرند، نه در بخش امنیت فیزیکی و محیطی.
+                </div>
+            </div>
+
+            <h2>📋 پاسخنامه سریع تست‌ها</h2>
+            <table>
+                <thead>
+                    <tr><th>شماره تست</th><th>۱</th><th>۲</th><th>۳</th><th>۴</th><th>۵</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>گزینه صحیح</strong></td><td>ب</td><td>الف</td><td>ب</td><td>الف</td><td>ج</td></tr>
+                </tbody>
+            </table>
+
+            <div class="box note">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <strong>✅ پایان فصل ۱۹</strong>
+                </div>
+            </div>
+            <div class="nav-buttons"><a data-reader href="../siem/" class="nav-btn"><i class="fas fa-arrow-right"></i> فصل قبلی</a><a data-reader href="../authentication/" class="nav-btn">فصل بعدی <i class="fas fa-arrow-left"></i></a></div>
+        </div>
+    </main>
+
+    <button type="button" class="reader-toc-tab network-toc-tab" id="networkTocToggle"
+        aria-label="فهرست فصل ها" aria-controls="networkToc" aria-expanded="false">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+    <dialog class="network-toc" id="networkToc" aria-labelledby="networkTocTitle">
+        <header class="network-toc-header">
+            <strong id="networkTocTitle">فهرست فصل های Network+</strong>
+            <form method="dialog">
+                <button type="submit" aria-label="بستن فهرست" autofocus>×</button>
+            </form>
+        </header>
+        <div class="network-toc-list" id="networkTocList"><a data-reader href=".././" class="">فهرست فصل ها</a>
+<a data-reader href="../introduction/" class="">فصل ۱ · مفاهیم مقدماتی شبکه</a>
+<a data-reader href="../network-types/" class="">فصل ۲ · انواع شبکه ها از نظر وسعت جغرافیایی</a>
+<a data-reader href="../architecture/" class="">فصل ۳ · معماری شبکه – همتا-به-همتا یا کلاینت-سرور</a>
+<a data-reader href="../topology/" class="">فصل ۴ · توپولوژی های فیزیکی شبکه</a>
+<a data-reader href="../wireless-topologies/" class="">فصل ۵ · توپولوژی های بی سیم و استانداردهای ۸۰۲.۱۱</a>
+<a data-reader href="../osi-model/" class="">فصل ۶ · مدل مرجع OSI</a>
+<a data-reader href="../tcp-ip/" class="">فصل ۷ · مدل TCP/IP</a>
+<a data-reader href="../protocols/" class="">فصل ۸ · آشنایی با پروتکل های شبکه</a>
+<a data-reader href="../cabling/" class="">فصل ۹ · کابل های شبکه</a>
+<a data-reader href="../devices/" class="">فصل ۱۰ · تجهیزات شبکه</a>
+<a data-reader href="../routing-switching/" class="">فصل ۱۱ · مفاهیم و ویژگی های مسیریابی و سوئیچینگ</a>
+<a data-reader href="../ip-addressing/" class="">فصل ۱۲ · آدرس دهی پروتکل اینترنت</a>
+<a data-reader href="../troubleshooting/" class="">فصل ۱۳ · چگونه شبکه خود را عیب یابی کنم؟</a>
+<a data-reader href="../simulation-tools/" class="">فصل ۱۴ · با چه چیزی باید تمرین را شروع کنیم؟</a>
+<a data-reader href="../troubleshooting-workflow/" class="">فصل ۱۵ · سفر عیب یابی شبکه</a>
+<a data-reader href="../attacks/" class="">فصل ۱۶ · حملات شبکه</a>
+<a data-reader href="../syslog/" class="">فصل ۱۷ · مانیتورینگ متمرکز با Syslog</a>
+<a data-reader href="../siem/" class="">فصل ۱۸ · سیستم مدیریت اطلاعات و رویدادهای امنیتی</a>
+<a data-reader href="../physical-security/" class="">فصل ۱۹ · امنیت فیزیکی در امنیت سایبری</a>
+<a data-reader href="../authentication/" class="">فصل ۲۰ · احراز هویت و کنترل دسترسی</a>
+<a data-reader href="../nmap/" class="">فصل ۲۱ · Nmap – نقشه بردار شبکه</a>
+<a data-reader href="../review/" class="">فصل ۲۲ · مرور سوالات پرتکرار</a></div>
+    </dialog>
+
+    <!-- ===== نوار پایین موبایل (Bottom Navigation) ===== -->
+    <nav class="bottom-nav" aria-label="ناوبری موبایل دوره شبکه">
+        <button type="button" class="bottom-nav-btn" id="mobilePrevBtn" onclick="navigateChapter(-1)" aria-label="فصل قبلی" disabled></button>
+        <div class="chapter-picker">
+            <span class="chapter-position" aria-hidden="true"></span>
+            <span class="chapter-meter" aria-hidden="true"></span>
+            <select id="mobileChapterSelect" aria-label="انتخاب فصل"></select>
+        </div>
+        <button type="button" class="bottom-nav-btn" id="mobileNextBtn" onclick="navigateChapter(1)" aria-label="فصل بعدی"></button>
+        <details class="mobile-nav-more">
+            <summary class="bottom-nav-btn" aria-label="گزینه های بیشتر"></summary>
+            <div class="mobile-course-links">
+                <a href="../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../network-exercises/"><i class="fas fa-pen" aria-hidden="true"></i>تمرین شبکه</a>
+                <a href="../../network-protocols/"><i class="fas fa-diagram-project" aria-hidden="true"></i>پروتکل ها</a>
+                <a href="../../finall-quiz-network/"><i class="fas fa-list-check" aria-hidden="true"></i>آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()"><i class="fas fa-moon theme-icon" aria-hidden="true"></i>تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+    <script src="../reader.js"></script>
+</body>
+</html>
