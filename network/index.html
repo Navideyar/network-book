@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>جزوه فارسی شبکه و آموزش Network+ | نویدیار</title>
     <meta name="description" content="جزوه دوره نتورک پلاس برای یادگیری مبانی شبکه های کامپیوتری، مدل های ارتباطی و مفاهیم Network+.">
     <link rel="canonical" href="https://navidyar.ir/network/">
@@ -46,10 +46,7 @@
 
             /* متغیرهای نوار پایین موبایل */
             --bottom-nav-bg: rgba(255, 255, 255, 0.85);
-            --bottom-nav-border: rgba(255, 255, 255, 0.9);
             --bottom-nav-shadow: 0 -4px 20px rgba(0,0,0,0.05);
-            --bottom-btn-bg: #fde8e0;
-            --bottom-btn-color: #333333;
         }
 
         [data-theme="dark"] {
@@ -84,10 +81,7 @@
             --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 
             --bottom-nav-bg: rgba(30, 30, 30, 0.85);
-            --bottom-nav-border: rgba(64, 64, 64, 0.9);
             --bottom-nav-shadow: 0 -4px 20px rgba(0,0,0,0.35);
-            --bottom-btn-bg: #404040;
-            --bottom-btn-color: #e0e0e0;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -423,100 +417,163 @@
         }
 
         /* ----- نوار پایین موبایل (Bottom Navigation) ----- */
-        .bottom-nav {
-            display: none; /* پیش‌فرض مخفی */
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 999;
-            height: 70px;
-            background: var(--bottom-nav-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-top: 1px solid var(--bottom-nav-border);
-            box-shadow: var(--bottom-nav-shadow);
-            padding: 8px 12px;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            transition: background-color 0.3s ease, box-shadow 0.3s ease;
-        }
+        .bottom-nav { display: none; }
 
-        .bottom-nav-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            padding: 6px 12px;
-            border-radius: 12px;
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.65rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            flex: 1;
-            max-width: 80px;
-        }
-        .bottom-nav-btn i { font-size: 1.3rem; transition: transform 0.2s; }
-        .bottom-nav-btn:active { transform: scale(0.92); }
-
-        .bottom-nav-btn:hover:not(:disabled) { background: var(--bottom-btn-bg); }
-        .bottom-nav-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .bottom-nav-btn.home-btn {
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            padding: 0;
-            flex: none;
-            max-width: none;
-            box-shadow: 0 4px 12px var(--primary-glow);
-        }
-        .bottom-nav-btn.home-btn i { font-size: 1.4rem; }
-        .bottom-nav-btn.home-btn:active { transform: scale(0.90); }
-        .bottom-nav-btn.home-btn:hover:not(:disabled) { background: var(--primary-hover); }
-
-        /* ----- واکنش‌گرایی برای موبایل ----- */
         @media (max-width: 768px) {
-            body { padding-top: 56px; padding-bottom: 80px; } /* فضای پایین برای نوار موبایل */
-            .navbar {
-                height: 56px;
-                padding: 0 8px;
-                gap: 6px;
-                overflow: visible;
+            body {
+                padding-top: 0;
+                padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
             }
-            .navbar-brand { font-size: 0.85rem; flex-shrink: 0; }
-            .navbar-brand span { display: none; }
-            .navbar-links {
-                flex: 1;
-                min-width: 0;
-                gap: 4px;
-                padding: 2px 0 4px;
-            }
-            .navbar-links a {
-                font-size: 0.72rem;
-                padding: 6px 10px; /* touch target بهتر */
-                min-height: 32px;
-                display: inline-flex;
-                align-items: center;
-            }
-
-            .back-home-btn { font-size: 0.7rem; padding: 4px 10px; }
-            .back-home-btn span { display: none; } /* فقط آیکون خانه در موبایل */
-
-            .navbar-actions { flex-shrink: 0; }
-            .navbar-actions .icon-btn { font-size: 1rem; width: 34px; height: 34px; }
+            .navbar,
+            .main-content > .network-section-nav { display: none; }
             .main-content { padding: 16px 12px 24px; overflow-x: hidden; }
+
+            .bottom-nav {
+                position: fixed;
+                left: max(12px, env(safe-area-inset-left));
+                right: max(12px, env(safe-area-inset-right));
+                bottom: calc(12px + env(safe-area-inset-bottom));
+                z-index: 999;
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
+                align-items: center;
+                gap: 2px;
+                max-width: 296px;
+                font-family: Vazirmatn, Tahoma, system-ui, sans-serif;
+                margin-inline: auto;
+                padding: 3px;
+                border: 1px solid var(--border);
+                border-radius: 30px;
+                background: var(--bottom-nav-bg);
+                color: var(--text-main);
+                box-shadow: 0 8px 28px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.05);
+                -webkit-backdrop-filter: blur(22px) saturate(150%);
+                backdrop-filter: blur(22px) saturate(150%);
+            }
+            .bottom-nav-btn {
+                display: grid;
+                place-items: center;
+                width: 44px;
+                padding: 0;
+                border: 4px solid transparent;
+                background-clip: padding-box;
+                height: 44px;
+                border-radius: 50%;
+                background-color: transparent;
+                color: inherit;
+                cursor: pointer;
+            }
+            .bottom-nav button.bottom-nav-btn { background-color: var(--primary-soft); }
+            .bottom-nav #mobileNextBtn:enabled {
+                background-color: var(--primary);
+                color: white;
+                box-shadow: 0 3px 10px var(--primary-glow);
+            }
+            .bottom-nav-btn:disabled { opacity: .35; cursor: default; }
+            .bottom-nav-btn:enabled:active { transform: scale(.94); }
+            .bottom-nav button.bottom-nav-btn::before {
+                content: "";
+                width: 8px;
+                height: 8px;
+                border-top: 2px solid;
+                border-right: 2px solid;
+                transform: translateX(-2px) rotate(45deg);
+            }
+            .bottom-nav #mobileNextBtn::before { transform: translateX(2px) rotate(225deg); }
+            .mobile-nav-more summary::before {
+                content: "";
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background: currentColor;
+                box-shadow: -7px 0, 7px 0;
+            }
+            .chapter-picker {
+                position: relative;
+                display: grid;
+                align-content: center;
+                justify-items: center;
+                gap: 3px;
+                min-height: 44px;
+                border-radius: 16px;
+            }
+            .chapter-picker:focus-within { outline: 2px solid currentColor; }
+            .chapter-picker select {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                opacity: 0;
+                font-family: inherit;
+                font-size: 16px;
+                cursor: pointer;
+            }
+            .chapter-position {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                font-size: .78rem;
+                font-weight: 600;
+                line-height: 1.5;
+            }
+            .chapter-position::after {
+                content: "";
+                width: 5px;
+                height: 5px;
+                border: solid var(--text-muted);
+                border-width: 0 0 1.5px 1.5px;
+                transform: translateY(-2px) rotate(-45deg);
+            }
+            .chapter-meter {
+                width: min(80%, 90px);
+                height: 3px;
+                border-radius: 4px;
+                background: var(--border);
+                overflow: hidden;
+            }
+            .chapter-meter::before {
+                content: "";
+                display: block;
+                width: var(--position);
+                height: 100%;
+                background-color: var(--primary);
+                border-radius: inherit;
+            }
+            .mobile-nav-more summary { list-style: none; }
+            .mobile-nav-more summary::-webkit-details-marker { display: none; }
+            .mobile-nav-more[open] summary { background-color: var(--primary-soft); }
+
+            .mobile-course-links {
+                position: absolute;
+                inset-inline-end: 0;
+                bottom: calc(100% + 8px);
+                display: grid;
+                min-inline-size: 152px;
+                max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+                overflow-y: auto;
+                padding: 3px;
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                background: var(--bg-card);
+                box-shadow: var(--shadow);
+            }
+            .mobile-course-links > * {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                min-block-size: 44px;
+                padding-inline: 10px;
+                border-radius: 10px;
+                color: inherit;
+                font: inherit;
+                font-size: .8125rem;
+                font-weight: 500;
+                text-decoration: none;
+            }
+            .mobile-course-links button { border: 0; background-color: transparent; cursor: pointer; }
+            .mobile-course-links i { inline-size: 1rem; text-align: center; }
+            .bottom-nav :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
             .chapter { padding: 20px 14px; overflow-x: hidden; max-width: 100%; }
             h1 { font-size: 1.3rem; }
 
@@ -530,23 +587,11 @@
             th, td { padding: 6px 8px; }
 
             /* نمایش نوار پایین و مخفی کردن دکمه‌های داخل محتوا در موبایل */
-            .bottom-nav { display: flex; }
             .nav-buttons,
             .nav-buttons-desktop { display: none; }
         }
 
         @media (max-width: 480px) {
-            .navbar-brand i { font-size: 0.85rem; width: 28px; height: 28px; }
-            .navbar-links a {
-                font-size: 0.68rem;
-                padding: 6px 8px;
-                min-height: 30px;
-            }
-            .back-home-btn { padding: 4px 8px; }
-            .bottom-nav-btn { font-size: 0.55rem; }
-            .bottom-nav-btn i { font-size: 1.1rem; }
-            .bottom-nav-btn.home-btn { width: 44px; height: 44px; }
-            .bottom-nav-btn.home-btn i { font-size: 1.2rem; }
             .chapter { padding: 16px 10px; }
             table { font-size: 0.68rem; }
             th, td { padding: 5px 6px; }
@@ -12870,21 +12915,24 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
     </div>
 
     <!-- ===== نوار پایین موبایل (Bottom Navigation) ===== -->
-    <div class="bottom-nav">
-        <button class="bottom-nav-btn" id="mobilePrevBtn" onclick="navigateChapter(-1)">
-            <i class="fas fa-chevron-right"></i>
-            <span>قبلی</span>
-        </button>
-        
-        <button class="bottom-nav-btn home-btn" onclick="goHome()" aria-label="بازگشت به صفحه اصلی">
-            <i class="fas fa-home"></i>
-        </button>
-        
-        <button class="bottom-nav-btn" id="mobileNextBtn" onclick="navigateChapter(1)">
-            <i class="fas fa-chevron-left"></i>
-            <span>بعدی</span>
-        </button>
-    </div>
+    <nav class="bottom-nav" aria-label="ناوبری موبایل دوره شبکه">
+        <button type="button" class="bottom-nav-btn" id="mobilePrevBtn" onclick="navigateChapter(-1)" aria-label="فصل قبلی" disabled></button>
+        <div class="chapter-picker">
+            <span class="chapter-position" aria-hidden="true"></span>
+            <span class="chapter-meter" aria-hidden="true"></span>
+            <select id="mobileChapterSelect" aria-label="انتخاب فصل"></select>
+        </div>
+        <button type="button" class="bottom-nav-btn" id="mobileNextBtn" onclick="navigateChapter(1)" aria-label="فصل بعدی"></button>
+        <details class="mobile-nav-more">
+            <summary class="bottom-nav-btn" aria-label="گزینه های بیشتر"></summary>
+            <div class="mobile-course-links">
+                <a href="../roadmaps/cybersecurity/"><i class="fas fa-map" aria-hidden="true"></i>نقشه راه</a>
+                <a href="../network-exercises/"><i class="fas fa-pen" aria-hidden="true"></i>تمرین شبکه</a>
+                <a href="../finall-quiz-network/"><i class="fas fa-list-check" aria-hidden="true"></i>آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()"><i class="fas fa-moon theme-icon" aria-hidden="true"></i>تغییر تم</button>
+            </div>
+        </details>
+    </nav>
 
     <script>
         // ----- تنظیمات اولیه -----
@@ -12893,13 +12941,36 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
 
         // ----- ساخت لینک‌های نوار بالا -----
         const navbarLinks = document.getElementById('navbarLinks');
+        const mobileChapterSelect = document.getElementById('mobileChapterSelect');
         for (let i = 1; i <= totalChapters; i++) {
             const link = document.createElement('a');
             link.textContent = `فصل ${i}`;
             link.setAttribute('onclick', `showChapter(${i})`);
             link.id = `nav-link-${i}`;
             navbarLinks.appendChild(link);
+            mobileChapterSelect.add(new Option('فصل ' + i.toLocaleString('fa-IR'), i));
         }
+        mobileChapterSelect.addEventListener('change', () => showChapter(Number(mobileChapterSelect.value)));
+        const chapterPosition = document.querySelector('.chapter-position');
+        const chapterMeter = document.querySelector('.chapter-meter');
+        function updateChapterPicker(chapter) {
+            mobileChapterSelect.value = chapter;
+            chapterPosition.textContent = 'فصل ' + chapter.toLocaleString('fa-IR') + ' از ' + totalChapters.toLocaleString('fa-IR');
+            chapterMeter.style.setProperty('--position', (100 * chapter / totalChapters) + '%');
+        }
+        updateChapterPicker(currentChapter);
+
+        const mobileNavMore = document.querySelector('.mobile-nav-more');
+        document.addEventListener('click', event => {
+            if (mobileNavMore.open && !mobileNavMore.contains(event.target)) mobileNavMore.open = false;
+        });
+        mobileNavMore.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && mobileNavMore.open) {
+                mobileNavMore.open = false;
+                mobileNavMore.querySelector('summary').focus();
+            }
+        });
+
 
         // ----- پیچیدن همه جدول‌ها در wrapper اسکرول افقی (بدون تغییر محتوا) -----
         function wrapTablesForMobile() {
@@ -12928,6 +12999,7 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
         // ----- تابع نمایش فصل -----
         function showChapter(chapNum) {
             currentChapter = chapNum;
+            updateChapterPicker(chapNum);
 
             // مخفی کردن همه فصل‌ها
             document.querySelectorAll('.chapter').forEach(chap => chap.classList.remove('active'));
@@ -12940,10 +13012,8 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
             if (activeLink) {
                 activeLink.classList.add('active');
                 // اسکرول نرم لینک فعال به مرکز نوار (موبایل)
-                try {
+                if (activeLink.getClientRects().length) {
                     activeLink.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                } catch (e) {
-                    activeLink.scrollIntoView(false);
                 }
             }
 
@@ -12960,10 +13030,6 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
             if (newChapter >= 1 && newChapter <= totalChapters) {
                 showChapter(newChapter);
             }
-        }
-
-        function goHome() {
-            window.location.href = 'index.html';
         }
 
         // ----- به‌روزرسانی وضعیت (فعال/غیرفعال) دکمه‌های نوار پایین -----
@@ -12999,14 +13065,10 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
         }
 
         function updateThemeUI(theme) {
-            const icon = document.querySelector('.navbar-actions .theme-icon');
-            if (theme === 'dark') {
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            } else {
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            }
+            document.querySelectorAll('.navbar-actions .theme-icon, .bottom-nav .theme-icon').forEach(icon => {
+                icon.classList.toggle('fa-sun', theme === 'dark');
+                icon.classList.toggle('fa-moon', theme !== 'dark');
+            });
         }
     </script>
 
