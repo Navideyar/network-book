@@ -94,112 +94,6 @@
             background-attachment: fixed;
         }
 
-        /* ----- Navbar (FIXED AT BOTTOM ON MOBILE) ----- */
-        .navbar {
-            position: fixed;
-            bottom: 16px;
-            left: 16px;
-            right: 16px;
-            height: 62px;
-            background: var(--bg-navbar);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            padding: 0 14px;
-            gap: 10px;
-            z-index: 1000;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            transition: background 0.35s, border 0.35s;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--primary);
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .brand-icon {
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 1rem;
-            box-shadow: 0 4px 14px var(--primary-glow);
-        }
-        .brand span {
-            display: none;
-        }
-
-        .nav-links {
-            flex: 1;
-            display: flex;
-            gap: 4px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding: 4px 2px;
-            -webkit-overflow-scrolling: touch;
-        }
-        .nav-links::-webkit-scrollbar {
-            display: none;
-        }
-
-        .nav-links a {
-            padding: 6px 14px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            text-decoration: none;
-            white-space: nowrap;
-            transition: 0.25s;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-        .nav-links a:hover {
-            background: var(--primary-soft);
-            color: var(--primary);
-        }
-        .nav-links a.active {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: #fff;
-            box-shadow: 0 4px 14px var(--primary-glow);
-        }
-
-        .home-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            border: 1px solid var(--border-dark);
-            background: var(--bg-card);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: 0.25s;
-            flex-shrink: 0;
-            text-decoration: none;
-            backdrop-filter: blur(8px);
-        }
-        .home-btn:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: transparent;
-            box-shadow: 0 4px 14px var(--primary-glow);
-        }
-
         .theme-btn {
             width: 40px;
             height: 40px;
@@ -223,41 +117,23 @@
             box-shadow: 0 4px 14px var(--primary-glow);
         }
 
-        @media (max-width: 500px) {
-            .navbar {
-                bottom: 12px;
-                left: 10px;
-                right: 10px;
-                height: 58px;
-                padding: 0 10px;
-                gap: 6px;
-                border-radius: 18px;
-            }
-            .brand-icon {
-                width: 34px;
-                height: 34px;
-                font-size: 0.9rem;
-            }
-            .nav-links a {
-                font-size: 0.75rem;
-                padding: 5px 10px;
-            }
-            .home-btn,
-            .theme-btn {
-                width: 36px;
-                height: 36px;
-                font-size: 0.95rem;
-            }
-            body {
-                padding-top: 0;
-                padding-bottom: 80px;
-            }
+        /* Keep the browser's chapter list readable in both page themes. */
+        [data-theme="light"] { color-scheme: light; }
+        [data-theme="dark"] { color-scheme: dark; }
+
+        .protocol-reader .reader-chapter-controls select option,
+        .protocol-reader .reader-mobile-menu {
+            background: var(--bg-body);
+            color: var(--text-main);
         }
 
-        @media (max-width: 400px) {
-            .brand span {
-                display: none;
-            }
+        .protocol-reader .reader-desktop-controls select {
+            min-height: 36px;
+        }
+
+        .protocol-reader .reader-assessment-header > [aria-current] {
+            color: var(--text-heading);
+            padding-inline: 5px;
         }
 
         .progress-track {
@@ -769,7 +645,7 @@
     <link rel="stylesheet" href="../assets/course-reader-nav.css">
     <script src="../assets/course-reader-nav.js"></script>
 </head>
-<body class="reader-assessment">
+<body class="reader-assessment protocol-reader">
 
     <nav class="reader-assessment-header" aria-label="ناوبری پروتکل های شبکه">
         <span aria-current="page">پروتکل های شبکه</span>
@@ -784,8 +660,8 @@
             <a href="../network-exercises/">تمرین</a>
             <a href="../finall-quiz-network/">آزمون نهایی</a>
         </div>
-        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
-            <i class="fas fa-moon theme-icon"></i>
+        <button type="button" class="theme-btn" onclick="toggleTheme()" aria-label="تغییر تم">
+            <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
         </button>
     </nav>
 
@@ -812,12 +688,9 @@
     </nav>
 
     <!-- Progress bar (still at top) -->
-    <div class="progress-track">
+    <div class="progress-track assessment-scroll-progress">
         <div class="progress-fill" id="progressBar"></div>
     </div>
-
-    <!-- ====== NAVBAR (FIXED AT BOTTOM) ====== -->
-
 
     <!-- ====== MAIN CONTENT ====== -->
     <main class="main">
