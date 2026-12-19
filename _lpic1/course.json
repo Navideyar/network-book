@@ -8,20 +8,27 @@
       {
         "id": "intro-1",
         "title": "Linux و ساختار سیستم‌عامل",
-        "slug": "linux"
+        "slug": "linux",
+        "seoTitle": "ساختار سیستم عامل لینوکس",
+        "description": "با نقش هسته، پوسته و ابزارهای کاربری در ساختار لینوکس آشنا شوید."
       },
       {
         "id": "intro-2",
         "title": "ساخت Lab و نصب AlmaLinux + Debian",
-        "slug": "lab-almalinux-debian"
+        "slug": "lab-almalinux-debian",
+        "seoTitle": "نصب AlmaLinux و Debian در محیط آزمایش",
+        "description": "یک محیط تمرین بسازید و نصب دو توزیع AlmaLinux و Debian را دنبال کنید."
       },
       {
         "id": "intro-3",
         "title": "Repository، Mirror، شبکه VM و SSH",
-        "slug": "repository-mirror-vm-ssh"
+        "slug": "repository-mirror-vm-ssh",
+        "seoTitle": "مخازن لینوکس، شبکه ماشین مجازی و SSH",
+        "description": "تفاوت Repository و Mirror را مرور کنید و با شبکه ماشین مجازی و اتصال SSH آشنا شوید."
       }
     ],
-    "slug": "introduction"
+    "slug": "introduction",
+    "description": "مبانی لینوکس، راه اندازی محیط آزمایش و اتصال به ماشین مجازی با SSH را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch1",
@@ -32,75 +39,106 @@
       {
         "id": "ch1-1",
         "title": "Terminal, Shell, Command",
-        "slug": "terminal-shell-command"
+        "slug": "terminal-shell-command",
+        "seoTitle": "ترمینال، شل و دستور در لینوکس",
+        "description": "تفاوت ترمینال و شل را یاد بگیرید و ساختار یک دستور لینوکس را بشناسید."
       },
       {
         "id": "ch1-2",
         "title": "Addressing in Linux + cd + ls",
-        "slug": "addressing-in-linux-cd-ls"
+        "slug": "paths-cd-ls",
+        "seoTitle": "مسیر فایل و دستورهای cd و ls در لینوکس",
+        "description": "مسیرهای نسبی و مطلق را تمرین کنید و با cd و ls بین پوشه ها جابه جا شوید.",
+        "previousSlug": "addressing-in-linux-cd-ls"
       },
       {
         "id": "ch1-3",
         "title": "Show File + Make File",
-        "slug": "show-file-make-file"
+        "slug": "show-file-make-file",
+        "seoTitle": "ایجاد فایل و نمایش محتوای آن در لینوکس",
+        "description": "ساخت فایل و خواندن محتوای آن را در خط فرمان تمرین کنید."
       },
       {
         "id": "ch1-4",
         "title": "Variable + History",
-        "slug": "variable-history"
+        "slug": "variable-history",
+        "seoTitle": "متغیرها و تاریخچه دستورها در شل لینوکس",
+        "description": "از متغیرها در شل استفاده کنید و دستورهای قبلی را در تاریخچه پیدا کنید."
       },
       {
         "id": "ch1-5",
         "title": "man + آشنایی با ویرایش فایل",
-        "slug": "man"
+        "slug": "man",
+        "seoTitle": "راهنمای man و آشنایی با ویرایش فایل در لینوکس",
+        "description": "راهنمای دستورها را در man بخوانید و با ویرایش فایل متنی آشنا شوید."
       },
       {
         "id": "ch1-6",
         "title": "vi",
-        "slug": "vi"
+        "slug": "vi",
+        "seoTitle": "آموزش ویرایشگر vi در لینوکس",
+        "description": "حالت های vi و دستورهای پایه برای ویرایش و ذخیره فایل را تمرین کنید."
       },
       {
         "id": "ch1-7",
         "title": "nano + مقایسه با vi",
-        "slug": "nano-vi"
+        "slug": "nano-vi",
+        "seoTitle": "آموزش nano و مقایسه آن با vi",
+        "description": "ویرایش و ذخیره فایل با nano را تمرین کنید و تفاوت مراحل کار با vi را ببینید."
       },
       {
         "id": "ch1-8",
         "title": "File Process + File Sum",
-        "slug": "file-process-file-sum"
+        "slug": "file-process-file-sum",
+        "seoTitle": "پردازش فایل و بررسی checksum در لینوکس",
+        "description": "ابزارهای پردازش فایل و کاربرد checksum برای مقایسه و بررسی فایل ها را مرور کنید."
       },
       {
         "id": "ch1-9",
         "title": "grep",
-        "slug": "grep"
+        "slug": "grep",
+        "seoTitle": "آموزش دستور grep و جستجو در متن لینوکس",
+        "description": "خطوط مطابق یک الگو را در فایل ها و خروجی دستورها با grep پیدا کنید."
       },
       {
         "id": "ch1-10",
         "title": "Redirect",
-        "slug": "redirect"
+        "slug": "redirect",
+        "seoTitle": "تغییر مسیر ورودی و خروجی در لینوکس",
+        "description": "یاد بگیرید جریان های ورودی، خروجی و خطا را در شل به فایل یا مقصد دیگری هدایت کنید."
       },
       {
         "id": "ch1-11",
         "title": "Pipe + tr",
-        "slug": "pipe-tr"
+        "slug": "pipe-tr",
+        "seoTitle": "آموزش Pipe و دستور tr در لینوکس",
+        "description": "خروجی چند دستور را با Pipe ترکیب کنید و کاراکترها را با tr جایگزین یا حذف کنید."
       },
       {
         "id": "ch1-12",
         "title": "sed",
-        "slug": "sed"
+        "slug": "sed",
+        "seoTitle": "آموزش دستور sed در لینوکس",
+        "description": "متن را در جریان ورودی با sed فیلتر کنید و جایگزینی الگوها را تمرین کنید."
       },
       {
         "id": "ch1-13",
         "title": "xargs",
-        "slug": "xargs"
+        "slug": "xargs",
+        "seoTitle": "آموزش دستور xargs در لینوکس",
+        "description": "خروجی دستورها را با xargs به آرگومان تبدیل کنید و اجرای گروهی دستورها را تمرین کنید."
       },
       {
         "id": "ch1-14",
         "title": "مرور و جمع‌بندی فصل ۱",
-        "slug": "ch1-14"
+        "slug": "review",
+        "seoTitle": "مرور فصل خط فرمان لینوکس",
+        "description": "دستورهای کار با فایل، ابزارهای متنی و ترکیب دستورها را برای مرور فصل خط فرمان جمع بندی کنید.",
+        "previousSlug": "ch1-14"
       }
     ],
-    "slug": "command-line"
+    "slug": "command-line",
+    "description": "دستورهای پایه لینوکس، ویرایش متن، فیلترها و ترکیب دستورها در شل را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch2",
@@ -111,45 +149,63 @@
       {
         "id": "ch2-1",
         "title": "Basic Installations",
-        "slug": "basic-installations"
+        "slug": "basic-installations",
+        "seoTitle": "مبانی نصب نرم افزار در لینوکس",
+        "description": "شیوه های پایه نصب ابزارها و کار با بسته های نرم افزاری را مرور کنید."
       },
       {
         "id": "ch2-2",
         "title": "Install Tmux From Source + RPM and DEB",
-        "slug": "install-tmux-from-source-rpm-and-deb"
+        "slug": "install-tmux-from-source-rpm-and-deb",
+        "seoTitle": "نصب tmux از سورس و آشنایی با RPM و DEB",
+        "description": "نصب از کد منبع را با tmux بررسی کنید و قالب بسته های RPM و DEB را بشناسید."
       },
       {
         "id": "ch2-3",
         "title": "Install in Debian + Install in RedHat",
-        "slug": "install-in-debian-install-in-redhat"
+        "slug": "install-in-debian-install-in-redhat",
+        "seoTitle": "مدیریت بسته در Debian و Red Hat",
+        "description": "روش نصب نرم افزار در توزیع های خانواده دبیان و رد هت را مقایسه کنید."
       },
       {
         "id": "ch2-4",
         "title": "Snap and AppImage + Install Zabbix",
-        "slug": "snap-and-appimage-install-zabbix"
+        "slug": "snap-and-appimage-install-zabbix",
+        "seoTitle": "نصب نرم افزار با Snap و AppImage",
+        "description": "روش اجرای Snap و AppImage را مرور کنید و نصب Zabbix را به عنوان نمونه ببینید."
       },
       {
         "id": "ch2-5",
         "title": "ldd + top and ps",
-        "slug": "ldd-top-and-ps"
+        "slug": "ldd-top-and-ps",
+        "seoTitle": "بررسی وابستگی و فرایند با ldd، top و ps",
+        "description": "کتابخانه های وابسته و وضعیت فرایندهای لینوکس را با سه ابزار خط فرمان بررسی کنید."
       },
       {
         "id": "ch2-6",
         "title": "tmux",
-        "slug": "tmux"
+        "slug": "tmux",
+        "seoTitle": "آموزش tmux و مدیریت نشست ترمینال",
+        "description": "با نشست، پنجره و پنل tmux کار کنید و اتصال دوباره به نشست را تمرین کنید."
       },
       {
         "id": "ch2-7",
         "title": "kill + تکمیلی مدیریت Process",
-        "slug": "kill-process"
+        "slug": "kill-process",
+        "seoTitle": "دستور kill و مدیریت فرایندهای لینوکس",
+        "description": "سیگنال دهی به فرایندها و مدیریت کارهای پس زمینه را در خط فرمان بررسی کنید."
       },
       {
         "id": "ch2-8",
         "title": "مرور و جمع‌بندی مدیریت نرم‌افزار و Processها",
-        "slug": "process"
+        "slug": "review",
+        "seoTitle": "مرور مدیریت نرم افزار و فرایند در لینوکس",
+        "description": "روش های نصب بسته و دستورهای مشاهده و مدیریت فرایندها را جمع بندی کنید.",
+        "previousSlug": "process"
       }
     ],
-    "slug": "software-processes"
+    "slug": "software-processes",
+    "description": "نصب نرم افزار در توزیع های لینوکس و مدیریت فرایندها و نشست های ترمینال را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch3",
@@ -160,55 +216,78 @@
       {
         "id": "ch3-intro",
         "title": "Intro — Hardware & Storage Concepts",
-        "slug": "intro-hardware-storage-concepts"
+        "slug": "intro-hardware-storage-concepts",
+        "seoTitle": "مبانی سخت افزار و ذخیره سازی لینوکس",
+        "description": "با اجزای سخت افزاری و مفاهیم پایه دستگاه های ذخیره سازی در لینوکس آشنا شوید."
       },
       {
         "id": "ch3-lshw",
         "title": "lshw — شناسایی سخت‌افزار",
-        "slug": "lshw"
+        "slug": "lshw",
+        "seoTitle": "شناسایی سخت افزار لینوکس با lshw",
+        "description": "اطلاعات قطعات سیستم را با lshw نمایش دهید و گزارش سخت افزاری را بخوانید."
       },
       {
         "id": "ch3-kernel-modules",
         "title": "Linux Kernel & Kernel Modules",
-        "slug": "linux-kernel-kernel-modules"
+        "slug": "linux-kernel-kernel-modules",
+        "seoTitle": "هسته لینوکس و مدیریت ماژول های آن",
+        "description": "نقش هسته و ماژول ها را مرور کنید و با شیوه مشاهده و مدیریت ماژول ها آشنا شوید."
       },
       {
         "id": "ch3-disk-concepts",
         "title": "Disk Concepts — دیسک، Partition، Filesystem، Mount",
-        "slug": "disk-concepts-partition-filesystem-mount"
+        "slug": "disk-concepts-partition-filesystem-mount",
+        "seoTitle": "دیسک، پارتیشن، فایل سیستم و Mount در لینوکس",
+        "description": "رابطه دیسک و پارتیشن را یاد بگیرید و نحوه اتصال فایل سیستم به درخت پوشه ها را بررسی کنید."
       },
       {
         "id": "ch3-fdisk",
         "title": "fdisk — پارتیشن‌بندی دیسک",
-        "slug": "fdisk"
+        "slug": "fdisk",
+        "seoTitle": "پارتیشن بندی دیسک با fdisk در لینوکس",
+        "description": "جدول پارتیشن را با fdisk بررسی کنید و مراحل کار با پارتیشن ها را یاد بگیرید."
       },
       {
         "id": "ch3-lvm-concepts",
         "title": "LVM — مفاهیم و ساختار",
-        "slug": "lvm"
+        "slug": "lvm",
+        "seoTitle": "مفاهیم و ساختار LVM در لینوکس",
+        "description": "تفاوت حجم فیزیکی، گروه حجم و حجم منطقی را در مدیریت ذخیره سازی LVM یاد بگیرید."
       },
       {
         "id": "ch3-lvm-practice",
         "title": "LVM — پیاده‌سازی عملی و مدیریت",
-        "slug": "ch3-lvm-practice"
+        "slug": "lvm-practice",
+        "seoTitle": "تمرین ساخت و مدیریت LVM در لینوکس",
+        "description": "کار با حجم های فیزیکی، گروه حجم و حجم منطقی را در یک تمرین عملی دنبال کنید.",
+        "previousSlug": "ch3-lvm-practice"
       },
       {
         "id": "ch3-raid-concepts",
         "title": "RAID — مفاهیم و Levelها",
-        "slug": "raid-level"
+        "slug": "raid-levels",
+        "seoTitle": "مفاهیم RAID و تفاوت سطح های آن",
+        "description": "تفاوت سطح های RAID را از نظر ظرفیت، کارایی و تحمل خرابی بررسی کنید.",
+        "previousSlug": "raid-level"
       },
       {
         "id": "ch3-raid-practice",
         "title": "RAID — پیاده‌سازی و مدیریت",
-        "slug": "raid"
+        "slug": "raid",
+        "seoTitle": "پیاده سازی و مدیریت RAID در لینوکس",
+        "description": "مراحل راه اندازی و بررسی وضعیت آرایه RAID را در تمرین لینوکس دنبال کنید."
       },
       {
         "id": "ch3-df-du",
         "title": "df و du — مدیریت و بررسی فضای دیسک",
-        "slug": "df-du"
+        "slug": "df-du",
+        "seoTitle": "بررسی فضای دیسک با دستورهای df و du",
+        "description": "فضای فایل سیستم و حجم مصرفی پوشه ها را اندازه بگیرید و تفاوت خروجی دو دستور را ببینید."
       }
     ],
-    "slug": "hardware-storage"
+    "slug": "hardware-storage",
+    "description": "شناسایی سخت افزار، پارتیشن و فایل سیستم و کار با LVM و RAID را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch4",
@@ -219,40 +298,55 @@
       {
         "id": "ch4-1",
         "title": "Intro + File & Directory Management",
-        "slug": "intro-file-directory-management"
+        "slug": "intro-file-directory-management",
+        "seoTitle": "مدیریت فایل و پوشه در لینوکس",
+        "description": "عملیات معمول روی فایل ها و پوشه ها را از خط فرمان مرور و تمرین کنید."
       },
       {
         "id": "ch4-2",
         "title": "Compression & Archive",
-        "slug": "compression-archive"
+        "slug": "compression-archive",
+        "seoTitle": "فشرده سازی و آرشیو فایل در لینوکس",
+        "description": "تفاوت فشرده سازی و آرشیو را یاد بگیرید و ساخت و استخراج آرشیو را بررسی کنید."
       },
       {
         "id": "ch4-3",
         "title": "Backup & dd",
-        "slug": "backup-dd"
+        "slug": "backup-dd",
+        "seoTitle": "پشتیبان گیری با دستور dd در لینوکس",
+        "description": "کاربرد dd برای کپی داده و تهیه نسخه پشتیبان را در مثال های درس دنبال کنید."
       },
       {
         "id": "ch4-4",
         "title": "Hard Link & Symbolic Link",
-        "slug": "hard-link-symbolic-link"
+        "slug": "hard-link-symbolic-link",
+        "seoTitle": "تفاوت Hard Link و Symbolic Link در لینوکس",
+        "description": "رفتار لینک سخت و نمادین را هنگام جابه جایی یا حذف فایل اصلی مقایسه کنید."
       },
       {
         "id": "ch4-5",
         "title": "File Permissions & Ownership",
-        "slug": "file-permissions-ownership"
+        "slug": "file-permissions-ownership",
+        "seoTitle": "مجوزها و مالکیت فایل در لینوکس",
+        "description": "مالک و گروه فایل را بررسی کنید و مجوز خواندن، نوشتن و اجرا را مدیریت کنید."
       },
       {
         "id": "ch4-6",
         "title": "ACL — Access Control Lists",
-        "slug": "acl-access-control-lists"
+        "slug": "acl-access-control-lists",
+        "seoTitle": "مدیریت دسترسی به فایل با ACL در لینوکس",
+        "description": "مجوزهای دقیق کاربران و گروه ها را با فهرست کنترل دسترسی تنظیم و بررسی کنید."
       },
       {
         "id": "ch4-7",
         "title": "File Search",
-        "slug": "file-search"
+        "slug": "file-search",
+        "seoTitle": "جستجوی فایل و پوشه در لینوکس",
+        "description": "فایل ها و پوشه ها را از طریق خط فرمان بر اساس معیارهای مختلف پیدا کنید."
       }
     ],
-    "slug": "files-permissions"
+    "slug": "files-permissions",
+    "description": "کار با فایل و پوشه، آرشیو و پشتیبان گیری، لینک ها، مجوزها و ACL را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch5",
@@ -263,45 +357,63 @@
       {
         "id": "ch5-1",
         "title": "Intro + Boot Linux",
-        "slug": "intro-boot-linux"
+        "slug": "intro-boot-linux",
+        "seoTitle": "آشنایی با فرایند بوت لینوکس",
+        "description": "مسیر راه اندازی سیستم از روشن شدن تا بارگذاری لینوکس را مرحله به مرحله مرور کنید."
       },
       {
         "id": "ch5-2",
         "title": "Boot Loader",
-        "slug": "boot-loader"
+        "slug": "boot-loader",
+        "seoTitle": "بوت لودر لینوکس و نقش GRUB",
+        "description": "کار بوت لودر در راه اندازی سیستم و انتخاب گزینه های بوت را بررسی کنید."
       },
       {
         "id": "ch5-3",
         "title": "Manual Boot Linux",
-        "slug": "manual-boot-linux"
+        "slug": "manual-boot-linux",
+        "seoTitle": "بوت دستی لینوکس",
+        "description": "مراحل راه اندازی دستی لینوکس را دنبال کنید و نقش گزینه های بوت را بهتر بشناسید."
       },
       {
         "id": "ch5-4",
         "title": "Single User Mode AlmaLinux 9 + Reset Root Password AlmaLinux 10",
-        "slug": "single-user-mode-almalinux-9-reset-root-password-almalinux-10"
+        "slug": "single-user-mode-root-password",
+        "seoTitle": "حالت تک کاربره و بازیابی رمز در AlmaLinux",
+        "description": "حالت تک کاربره در AlmaLinux 9 و فرایند بازیابی رمز ریشه در AlmaLinux 10 را مرور کنید.",
+        "previousSlug": "single-user-mode-almalinux-9-reset-root-password-almalinux-10"
       },
       {
         "id": "ch5-5",
         "title": "Systemd + Send Message",
-        "slug": "systemd-send-message"
+        "slug": "systemd-send-message",
+        "seoTitle": "مدیریت سرویس ها با systemd در لینوکس",
+        "description": "کنترل سرویس ها و ارسال پیام به کاربران سیستم را در مثال های خط فرمان تمرین کنید."
       },
       {
         "id": "ch5-6",
         "title": "Virtualisation",
-        "slug": "virtualisation"
+        "slug": "virtualisation",
+        "seoTitle": "مبانی مجازی سازی در لینوکس",
+        "description": "نقش میزبان و مهمان و مفاهیم پایه راه اندازی ماشین مجازی را یاد بگیرید."
       },
       {
         "id": "ch5-7",
         "title": "Docker + KVM",
-        "slug": "docker-kvm"
+        "slug": "docker-kvm",
+        "seoTitle": "تفاوت Docker و KVM در لینوکس",
+        "description": "کانتینر و ماشین مجازی را مقایسه کنید و کاربرد Docker و KVM را بشناسید."
       },
       {
         "id": "ch5-8",
         "title": "Proxmox",
-        "slug": "proxmox"
+        "slug": "proxmox",
+        "seoTitle": "آشنایی با Proxmox برای مجازی سازی",
+        "description": "با محیط و کاربرد Proxmox در مدیریت ماشین های مجازی و کانتینرها آشنا شوید."
       }
     ],
-    "slug": "boot-virtualization"
+    "slug": "boot-virtualization",
+    "description": "مراحل بوت لینوکس، مدیریت سرویس با systemd و فناوری های مجازی سازی را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch6",
@@ -312,30 +424,42 @@
       {
         "id": "ch6-1",
         "title": "Intro + GUI Concepts + Install GUI",
-        "slug": "intro-gui-concepts-install-gui"
+        "slug": "intro-gui-concepts-install-gui",
+        "seoTitle": "نصب و آشنایی با محیط گرافیکی لینوکس",
+        "description": "اجزای رابط گرافیکی و روند نصب و آماده سازی یک محیط دسکتاپ را بررسی کنید."
       },
       {
         "id": "ch6-2",
         "title": "GUI + Accessibility",
-        "slug": "gui-accessibility"
+        "slug": "gui-accessibility",
+        "seoTitle": "دسترس پذیری در محیط گرافیکی لینوکس",
+        "description": "گزینه های دسترس پذیری دسکتاپ و کاربرد آنها را در تنظیم محیط گرافیکی مرور کنید."
       },
       {
         "id": "ch6-3",
         "title": "Remote Desktop + Local Access",
-        "slug": "remote-desktop-local-access"
+        "slug": "remote-desktop-local-access",
+        "seoTitle": "دسترسی محلی و دسکتاپ راه دور در لینوکس",
+        "description": "روش های دسترسی به نشست گرافیکی را در حالت محلی و راه دور مقایسه کنید."
       },
       {
         "id": "ch6-4",
         "title": "Time Management + Printer Management",
-        "slug": "time-management-printer-management"
+        "slug": "time-management-printer-management",
+        "seoTitle": "مدیریت زمان و چاپگر در لینوکس",
+        "description": "تنظیم ساعت و منطقه زمانی و اصول مدیریت چاپگر را در محیط لینوکس بررسی کنید."
       },
       {
         "id": "ch6-5",
         "title": "مرور و جمع‌بندی فصل ۶",
-        "slug": "ch6-5"
+        "slug": "review",
+        "seoTitle": "مرور محیط گرافیکی و دسترسی راه دور در لینوکس",
+        "description": "نکات نصب دسکتاپ، دسترس پذیری، اتصال راه دور، زمان و چاپ را جمع بندی کنید.",
+        "previousSlug": "ch6-5"
       }
     ],
-    "slug": "desktop-remote-access"
+    "slug": "desktop-remote-access",
+    "description": "نصب محیط گرافیکی، امکانات دسترس پذیری، دسکتاپ راه دور و مدیریت چاپ را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch7",
@@ -346,25 +470,34 @@
       {
         "id": "ch7-1",
         "title": "Linux Users & User Management — کاربران و ایجاد User",
-        "slug": "linux-users-user-management-user"
+        "slug": "linux-users-user-management-user",
+        "seoTitle": "ساخت و مدیریت کاربران لینوکس",
+        "description": "ایجاد حساب کاربری و مدیریت ویژگی های کاربران را در خط فرمان بررسی کنید."
       },
       {
         "id": "ch7-2",
         "title": "Privilege Management — مدیریت دسترسی با sudo",
-        "slug": "privilege-management-sudo"
+        "slug": "privilege-management-sudo",
+        "seoTitle": "مدیریت سطح دسترسی با sudo در لینوکس",
+        "description": "نحوه واگذاری دسترسی و اجرای دستورها با سطح دسترسی مشخص را با sudo یاد بگیرید."
       },
       {
         "id": "ch7-3",
         "title": "Mail & Log Management — Mail Server و مدیریت Logها",
-        "slug": "mail-log-management-mail-server-log"
+        "slug": "mail-log-management-mail-server-log",
+        "seoTitle": "مدیریت سرویس ایمیل و لاگ در لینوکس",
+        "description": "کارکرد سرویس ایمیل و روش پیدا کردن و خواندن گزارش های سیستم را بررسی کنید."
       },
       {
         "id": "ch7-4",
         "title": "Time Management — مدیریت زمان و Time Server",
-        "slug": "time-management-time-server"
+        "slug": "time-management-time-server",
+        "seoTitle": "تنظیم زمان و سرور زمان در لینوکس",
+        "description": "زمان سیستم را بررسی کنید و با نقش سرور زمان در همگام سازی ساعت آشنا شوید."
       }
     ],
-    "slug": "users-logs-time"
+    "slug": "users-logs-time",
+    "description": "مدیریت حساب های کاربری، دسترسی sudo، سرویس ایمیل، لاگ و همگام سازی زمان را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch8",
@@ -375,20 +508,28 @@
       {
         "id": "ch8-1",
         "title": "Network Fundamentals — مفاهیم پایه شبکه",
-        "slug": "network-fundamentals"
+        "slug": "network-fundamentals",
+        "seoTitle": "مبانی شبکه برای کاربران لینوکس",
+        "description": "مفاهیم پایه ارتباط شبکه را مرور کنید و برای پیکربندی شبکه در لینوکس آماده شوید."
       },
       {
         "id": "ch8-2",
         "title": "Network Configuration — پیکربندی شبکه",
-        "slug": "network-configuration"
+        "slug": "network-configuration",
+        "seoTitle": "پیکربندی شبکه در لینوکس",
+        "description": "تنظیمات رابط شبکه و مشخصات اتصال را در محیط لینوکس بررسی کنید."
       },
       {
         "id": "ch8-3",
         "title": "Network Tools & DNS — ابزارهای شبکه و DNS",
-        "slug": "network-tools-dns-dns"
+        "slug": "dns-tools",
+        "seoTitle": "ابزارهای شبکه و بررسی DNS در لینوکس",
+        "description": "با ابزارهای بررسی اتصال و روش پرس و جو و عیب یابی نام دامنه آشنا شوید.",
+        "previousSlug": "network-tools-dns-dns"
       }
     ],
-    "slug": "linux-networking"
+    "slug": "linux-networking",
+    "description": "مبانی شبکه، پیکربندی اتصال و بررسی DNS در لینوکس را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch9",
@@ -399,40 +540,56 @@
       {
         "id": "ch9-1",
         "title": "Shell Fundamentals — Shellها و مبانی Shell Scripting",
-        "slug": "shell-fundamentals-shell-shell-scripting"
+        "slug": "shell-fundamentals-shell-shell-scripting",
+        "seoTitle": "مبانی اسکریپت نویسی شل در لینوکس",
+        "description": "با نقش شل و ساختار پایه یک اسکریپت آشنا شوید و اجرای اسکریپت را مرور کنید."
       },
       {
         "id": "ch9-2",
         "title": "Variables & I/O — متغیرها، echo و read",
-        "slug": "variables-i-o-echo-read"
+        "slug": "variables-i-o-echo-read",
+        "seoTitle": "متغیرها و ورودی و خروجی در اسکریپت شل",
+        "description": "از متغیرها برای نگهداری داده استفاده کنید و ورودی و خروجی را با read و echo تمرین کنید."
       },
       {
         "id": "ch9-3",
         "title": "Operators & Exit Status — عملگرها و Exit Status",
-        "slug": "operators-exit-status-exit-status"
+        "slug": "operators-exit-status",
+        "seoTitle": "عملگرها و کد خروج در اسکریپت شل",
+        "description": "وضعیت خروج دستورها را بخوانید و کاربرد عملگرها را در تصمیم گیری اسکریپت بررسی کنید.",
+        "previousSlug": "operators-exit-status-exit-status"
       },
       {
         "id": "ch9-4",
         "title": "Conditions — test و ساختار if",
-        "slug": "conditions-test-if"
+        "slug": "conditions-test-if",
+        "seoTitle": "شرط گذاری با test و if در اسکریپت شل",
+        "description": "شرط های شل را با test بررسی کنید و اجرای شاخه های مختلف را با if تمرین کنید."
       },
       {
         "id": "ch9-5",
         "title": "Loops & User Interaction — حلقه for و select",
-        "slug": "loops-user-interaction-for-select"
+        "slug": "loops-user-interaction-for-select",
+        "seoTitle": "حلقه for و منوی select در اسکریپت شل",
+        "description": "تکرار کارها با for و ساخت منوی تعاملی با select را در اسکریپت تمرین کنید."
       },
       {
         "id": "ch9-6",
         "title": "Shell Utilities & Process Execution — bc و nohup",
-        "slug": "shell-utilities-process-execution-bc-nohup"
+        "slug": "shell-utilities-process-execution-bc-nohup",
+        "seoTitle": "ابزارهای bc و nohup در اسکریپت شل",
+        "description": "محاسبه با bc و ادامه اجرای یک فرایند پس از خروج از نشست با nohup را مرور کنید."
       },
       {
         "id": "ch9-7",
         "title": "Job Scheduling & Login History — at، cron و last",
-        "slug": "job-scheduling-login-history-at-cron-last"
+        "slug": "job-scheduling-login-history-at-cron-last",
+        "seoTitle": "زمان بندی کار با cron و at و بررسی ورود با last",
+        "description": "اجرای یک باره و تکرارشونده دستورها را زمان بندی کنید و تاریخچه ورود را با last بخوانید."
       }
     ],
-    "slug": "shell-scripting"
+    "slug": "shell-scripting",
+    "description": "ساخت اسکریپت شل، شرط و حلقه، اجرای فرایند و زمان بندی کارها را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   },
   {
     "id": "ch10",
@@ -443,24 +600,34 @@
       {
         "id": "ch10-1",
         "title": "Security Fundamentals — مبانی امنیت و Variables",
-        "slug": "security-fundamentals-variables"
+        "slug": "security-fundamentals-variables",
+        "seoTitle": "مبانی امنیت لینوکس و متغیرهای محیطی",
+        "description": "اصول پایه امنیت سیستم و نقش تنظیمات و متغیرهای محیطی را مرور کنید."
       },
       {
         "id": "ch10-2",
         "title": "Privilege & Host Scanning — su، sudo و Host Scanning",
-        "slug": "privilege-host-scanning-su-sudo-host-scanning"
+        "slug": "privilege-host-scanning-su-sudo-host-scanning",
+        "seoTitle": "مدیریت دسترسی و بررسی میزبان ها در لینوکس",
+        "description": "تفاوت su و sudo و مفاهیم بررسی میزبان ها را در چارچوب مدیریت سیستم مرور کنید."
       },
       {
         "id": "ch10-3",
         "title": "SSH Security — امن‌سازی SSH",
-        "slug": "ssh-security-ssh"
+        "slug": "ssh-security",
+        "seoTitle": "امن سازی SSH در لینوکس",
+        "description": "تنظیمات اتصال و روش های احراز هویت SSH را برای کاهش ریسک دسترسی راه دور بررسی کنید.",
+        "previousSlug": "ssh-security-ssh"
       },
       {
         "id": "ch10-4",
         "title": "GPG — رمزنگاری و مدیریت کلیدها",
-        "slug": "gpg"
+        "slug": "gpg",
+        "seoTitle": "آموزش GPG و مدیریت کلید در لینوکس",
+        "description": "با کاربرد GPG در امضا و رمزنگاری و اصول مدیریت کلیدها آشنا شوید."
       }
     ],
-    "slug": "security"
+    "slug": "security",
+    "description": "مبانی امنیت لینوکس، مدیریت سطح دسترسی، امن سازی SSH و کار با کلیدهای GPG را در این فصل از جزوه لینوکس LPIC-1 بررسی می کنید."
   }
 ]

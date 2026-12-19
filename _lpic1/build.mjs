@@ -8,8 +8,8 @@ const schema = JSON.parse(read('schema.json'));
 const template = read('template.html.inc');
 const base = schema['@graph'][2].url;
 const index = { path: '', id: 'index' };
-const chapters = course.map(chapter => ({
-    ...chapter, path: chapter.slug + '/',
+const chapters = course.map((chapter, number) => ({
+    ...chapter, number, path: chapter.slug + '/',
     sections: chapter.sections.map(lesson => ({
         ...lesson, chapter, path: chapter.slug + '/' + lesson.slug + '/'
     }))
@@ -18,7 +18,7 @@ const lessons = chapters.flatMap(chapter => chapter.sections);
 const pages = [index, ...chapters, ...lessons];
 if (new Set(pages.map(page => page.path)).size !== pages.length) throw Error('Duplicate route');
 
-const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 for (const page of pages) {
@@ -32,7 +32,8 @@ for (const page of pages) {
         escape(chapter.badge) + '</span><span>' + escape(chapter.title) + '</span></summary>' +
         '<ul class="toc-sections"><li>' + link(chapter, 'فهرست جلسه های این فصل') + '</li>' +
         chapter.sections.map(lesson => '<li><a data-reader data-lesson="' + lesson.id +
-            '" data-chapter-index="' + chapterIndex + '" data-chapter-title="' + escape(chapter.title) +
+            '" data-chapter-index="' + chapterIndex + '" data-chapter-number="' + chapter.number +
+            '" data-chapter-title="' + escape(chapter.title) +
             '" href="' + href(lesson) + '">' + escape(lesson.title) + '</a></li>').join('') +
         '</ul></details>').join('\n');
 
@@ -51,7 +52,7 @@ for (const page of pages) {
         body = '<div class="section-header"><div><h1>' +
             (isIndex ? 'جزوه لینوکس <bdi dir="ltr">LPIC-1</bdi>' : escape(page.title)) +
             '</h1><p>' + (isIndex ? 'یک فصل را برای دیدن جلسه های آن انتخاب کنید.' :
-                'جلسه های این فصل به ترتیب مطالعه آمده اند.') + '</p></div></div>' +
+                escape(page.description)) + '</p></div></div>' +
             '<ul class="lesson-index">' +
             (isIndex ? chapters : page.sections).map(item =>
                 '<li>' + link(item, escape(item.title)) + '</li>').join('') + '</ul>' +
@@ -62,12 +63,10 @@ for (const page of pages) {
     const [, , info, trail, courseInfo] = graph['@graph'];
     const url = base + page.path;
     if (page !== index) {
-        const name = page.title.replaceAll('\u200c', ' ');
+        const name = (page.seoTitle || page.title).replaceAll('\u200c', ' ');
         const type = page.chapter ? 'LearningResource' : 'CollectionPage';
         const parent = page.chapter ? base + chapters.find(ch => ch.id === page.chapter.id).path : base;
-        const description = page.chapter
-            ? 'درس «' + name + '» از فصل «' + page.chapter.title.replaceAll('\u200c', ' ') + '» در جزوه فارسی لینوکس LPIC-1.'
-            : 'فهرست جلسه های فصل «' + name + '» در جزوه فارسی لینوکس LPIC-1.';
+        const { description } = page;
         Object.assign(info, {
             '@id': url + '#page', '@type': page.chapter ? 'WebPage' : type,
             url, name: name + ' | لینوکس LPIC-1 نویدیار', description,
@@ -94,6 +93,24 @@ for (const page of pages) {
     const dir = '../lpic1/' + page.path;
     mkdirSync(dir, { recursive: true });
     writeFileSync(dir + 'index.html', template.replace(/\{\{(\w+)\}\}/g, (_, field) => fields[field]));
+}
+
+for (const lesson of lessons.filter(lesson => lesson.previousSlug)) {
+    const dir = '../lpic1/' + lesson.chapter.slug + '/' + lesson.previousSlug + '/';
+    const target = '../' + lesson.slug + '/';
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(dir + 'index.html', `<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(lesson.seoTitle)}</title>
+<link rel="canonical" href="${base + lesson.path}">
+<meta http-equiv="refresh" content="0; url=${target}">
+</head>
+<body><a href="${target}">باز کردن جلسه</a></body>
+</html>
+`);
 }
 
 const sitemapFile = '../sitemap.xml';

@@ -113,6 +113,7 @@ const allSections = entries.filter(link => link.dataset.lesson).map(link => ({
     id: link.dataset.lesson,
     title: link.textContent,
     chapterIndex: Number(link.dataset.chapterIndex),
+    chapterNumber: Number(link.dataset.chapterNumber),
     chapterTitle: link.dataset.chapterTitle,
     url: link.href
 }));
@@ -138,7 +139,10 @@ function syncReader() {
         if (link === active) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     }
-    syncNavigation(allSections[currentIndex], { overviewLabel: overview ? active?.textContent || 'فهرست فصل ها' : '' });
+    syncNavigation(allSections[currentIndex], {
+        isOverview: overview,
+        overviewLabel: main.dataset.page === 'index' ? 'فهرست فصل ها' : undefined
+    });
 }
 
 function showSection(index) {

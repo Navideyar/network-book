@@ -44,7 +44,7 @@
   <url><loc>https://navidyar.ir/lpic1/introduction/lab-almalinux-debian/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/introduction/repository-mirror-vm-ssh/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/command-line/terminal-shell-command/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/command-line/addressing-in-linux-cd-ls/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/command-line/paths-cd-ls/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/command-line/show-file-make-file/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/command-line/variable-history/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/command-line/man/</loc></url>
@@ -56,7 +56,7 @@
   <url><loc>https://navidyar.ir/lpic1/command-line/pipe-tr/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/command-line/sed/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/command-line/xargs/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/command-line/ch1-14/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/command-line/review/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/software-processes/basic-installations/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/software-processes/install-tmux-from-source-rpm-and-deb/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/software-processes/install-in-debian-install-in-redhat/</loc></url>
@@ -64,15 +64,15 @@
   <url><loc>https://navidyar.ir/lpic1/software-processes/ldd-top-and-ps/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/software-processes/tmux/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/software-processes/kill-process/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/software-processes/process/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/software-processes/review/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/hardware-storage/intro-hardware-storage-concepts/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/hardware-storage/lshw/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/hardware-storage/linux-kernel-kernel-modules/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/hardware-storage/disk-concepts-partition-filesystem-mount/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/hardware-storage/fdisk/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/hardware-storage/lvm/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/hardware-storage/ch3-lvm-practice/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/hardware-storage/raid-level/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/hardware-storage/lvm-practice/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/hardware-storage/raid-levels/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/hardware-storage/raid/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/hardware-storage/df-du/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/files-permissions/intro-file-directory-management/</loc></url>
@@ -85,7 +85,7 @@
   <url><loc>https://navidyar.ir/lpic1/boot-virtualization/intro-boot-linux/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/boot-virtualization/boot-loader/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/boot-virtualization/manual-boot-linux/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/boot-virtualization/single-user-mode-almalinux-9-reset-root-password-almalinux-10/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/boot-virtualization/single-user-mode-root-password/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/boot-virtualization/systemd-send-message/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/boot-virtualization/virtualisation/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/boot-virtualization/docker-kvm/</loc></url>
@@ -94,24 +94,24 @@
   <url><loc>https://navidyar.ir/lpic1/desktop-remote-access/gui-accessibility/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/desktop-remote-access/remote-desktop-local-access/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/desktop-remote-access/time-management-printer-management/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/desktop-remote-access/ch6-5/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/desktop-remote-access/review/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/users-logs-time/linux-users-user-management-user/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/users-logs-time/privilege-management-sudo/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/users-logs-time/mail-log-management-mail-server-log/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/users-logs-time/time-management-time-server/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/linux-networking/network-fundamentals/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/linux-networking/network-configuration/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/linux-networking/network-tools-dns-dns/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/linux-networking/dns-tools/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/shell-scripting/shell-fundamentals-shell-shell-scripting/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/shell-scripting/variables-i-o-echo-read/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/shell-scripting/operators-exit-status-exit-status/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/shell-scripting/operators-exit-status/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/shell-scripting/conditions-test-if/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/shell-scripting/loops-user-interaction-for-select/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/shell-scripting/shell-utilities-process-execution-bc-nohup/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/shell-scripting/job-scheduling-login-history-at-cron-last/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/security/security-fundamentals-variables/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/security/privilege-host-scanning-su-sudo-host-scanning/</loc></url>
-  <url><loc>https://navidyar.ir/lpic1/security/ssh-security-ssh/</loc></url>
+  <url><loc>https://navidyar.ir/lpic1/security/ssh-security/</loc></url>
   <url><loc>https://navidyar.ir/lpic1/security/gpg/</loc></url>
   <url><loc>https://navidyar.ir/lpic1-exercises/</loc></url>
   <url><loc>https://navidyar.ir/lpic1-review/</loc></url>
