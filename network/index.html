@@ -518,14 +518,102 @@
             .nav-buttons-desktop { display: none; }
         }
 
+        .network-toc-tab { display: none; }
+        html:has(.network-toc[open]) { overflow: hidden; }
+
+        .network-toc {
+            position: fixed;
+            inset: 0 0 0 auto;
+            width: min(320px, 88vw);
+            max-width: none;
+            height: 100dvh;
+            max-height: none;
+            padding: 0;
+            border: 0;
+            border-inline-end: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            overscroll-behavior: contain;
+        }
+
+        .network-toc[open] { animation: network-toc-slide-in .2s ease-out; }
+        .network-toc::backdrop { background: rgb(0 0 0 / 48%); }
+
+        @keyframes network-toc-slide-in {
+            from { transform: translateX(100%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .network-toc[open] { animation: none; }
+        }
+
+        .network-toc-header {
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-heading);
+        }
+
+        .network-toc-header button,
+        .network-toc-list button {
+            min-height: 44px;
+            border: 0;
+            border-radius: 9px;
+            color: inherit;
+            background: transparent;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .network-toc-header button {
+            min-width: 44px;
+            font-size: 1.25rem;
+        }
+
+        .network-toc-list { padding: 6px 12px 12px; }
+
+        .network-toc-list button {
+            display: block;
+            width: 100%;
+            padding: 8px 10px;
+            text-align: start;
+            font-size: .85rem;
+        }
+
+        .network-toc button:hover,
+        .network-toc-list [aria-current="location"] {
+            background: var(--primary-soft);
+        }
+
+        .network-toc-list [aria-current="location"] {
+            box-shadow: inset -3px 0 var(--primary);
+            font-weight: 700;
+        }
+
+        .network-toc button:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -2px;
+        }
+
+        @media print {
+            .network-toc { display: none; }
+        }
+
         @media (max-width: 480px) {
             .chapter { padding: 16px 10px; }
             table { font-size: 0.68rem; }
             th, td { padding: 5px 6px; }
         }
     </style>
+    <link rel="stylesheet" href="../assets/course-reader-nav.css">
 </head>
-<body>
+<body class="network-reader">
 
     <!-- نوار بالا (navbar) -->
     <nav class="navbar" aria-label="درسنامه و بخش های دوره شبکه">
@@ -12824,6 +12912,20 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
 
     </div>
 
+    <button type="button" class="reader-toc-tab network-toc-tab" id="networkTocToggle"
+        aria-label="فهرست فصل ها" aria-controls="networkToc" aria-expanded="false">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+    <dialog class="network-toc" id="networkToc" aria-labelledby="networkTocTitle">
+        <header class="network-toc-header">
+            <strong id="networkTocTitle">فهرست فصل های Network+</strong>
+            <form method="dialog">
+                <button type="submit" aria-label="بستن فهرست" autofocus>×</button>
+            </form>
+        </header>
+        <div class="network-toc-list" id="networkTocList"></div>
+    </dialog>
+
     <!-- ===== نوار پایین موبایل (Bottom Navigation) ===== -->
     <nav class="bottom-nav" aria-label="ناوبری موبایل دوره شبکه">
         <button type="button" class="bottom-nav-btn" id="mobilePrevBtn" onclick="navigateChapter(-1)" aria-label="فصل قبلی" disabled></button>
@@ -12852,19 +12954,51 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
         // ----- ساخت لینک‌های نوار بالا -----
         const desktopChapterSelect = document.getElementById('desktopChapterSelect');
         const mobileChapterSelect = document.getElementById('mobileChapterSelect');
+        const networkToc = document.getElementById('networkToc');
+        const networkTocList = document.getElementById('networkTocList');
+        const networkTocToggle = document.getElementById('networkTocToggle');
         for (let i = 1; i <= totalChapters; i++) {
             const label = 'فصل ' + i.toLocaleString('fa-IR');
             const heading = document.querySelector('#chap' + i + ' h1')?.textContent || '';
             const title = heading.slice(heading.indexOf(':') + 1).split('(')[0].trim();
-            desktopChapterSelect.add(new Option(title ? label + ' · ' + title : label, i));
+            const chapterLabel = title ? label + ' · ' + title : label;
+            desktopChapterSelect.add(new Option(chapterLabel, i));
             mobileChapterSelect.add(new Option(label, i));
+            const chapterButton = document.createElement('button');
+            chapterButton.type = 'button';
+            chapterButton.textContent = chapterLabel;
+            chapterButton.addEventListener('click', () => {
+                networkToc.close();
+                showChapter(i);
+            });
+            networkTocList.append(chapterButton);
         }
+        networkTocToggle.addEventListener('click', () => {
+            networkToc.showModal();
+            networkTocToggle.setAttribute('aria-expanded', 'true');
+            networkTocList.children[currentChapter - 1].scrollIntoView({ block: 'nearest' });
+        });
+        networkToc.addEventListener('close', () => {
+            networkTocToggle.setAttribute('aria-expanded', 'false');
+            networkTocToggle.focus({ preventScroll: true });
+        });
+        networkToc.addEventListener('click', event => {
+            if (event.target === networkToc) {
+                const bounds = networkToc.getBoundingClientRect();
+                if (event.clientX < bounds.left) networkToc.close();
+            }
+        });
+        window.matchMedia('(max-width: 768px)').addEventListener('change', event => {
+            if (!event.matches && networkToc.open) networkToc.close();
+        });
         for (const picker of [desktopChapterSelect, mobileChapterSelect]) {
             picker.addEventListener('change', () => showChapter(Number(picker.value)));
         }
         const chapterPosition = document.querySelector('.chapter-position');
         const chapterMeter = document.querySelector('.chapter-meter');
         function updateChapterPicker(chapter) {
+            networkTocList.querySelector('[aria-current]')?.removeAttribute('aria-current');
+            networkTocList.children[chapter - 1].setAttribute('aria-current', 'location');
             desktopChapterSelect.value = chapter;
             mobileChapterSelect.value = chapter;
             chapterPosition.textContent = 'فصل ' + chapter.toLocaleString('fa-IR') + ' از ' + totalChapters.toLocaleString('fa-IR');

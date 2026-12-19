@@ -260,7 +260,7 @@
         display: none;
     }
 
-    .reader-nav-ready .reader-toc-tab {
+    :is(.reader-nav-ready, .network-reader) .reader-toc-tab {
         position: fixed;
         top: auto;
         right: 0;
@@ -279,7 +279,7 @@
         transform: none;
     }
 
-    .reader-nav-ready .reader-toc-tab::before {
+    :is(.reader-nav-ready, .network-reader) .reader-toc-tab::before {
         content: "";
         position: absolute;
         inset: 5px 0 5px 10px;
@@ -293,23 +293,23 @@
         pointer-events: none;
     }
 
-    .reader-nav-ready .reader-toc-tab i {
+    :is(.reader-nav-ready, .network-reader) .reader-toc-tab i {
         position: relative;
         margin-left: 10px;
     }
 
-    .reader-nav-ready .reader-toc-tab:hover {
+    :is(.reader-nav-ready, .network-reader) .reader-toc-tab:hover {
         background: transparent;
         color: var(--primary);
         transform: none;
     }
 
-    .reader-nav-ready .reader-toc-tab:focus-visible {
+    :is(.reader-nav-ready, .network-reader) .reader-toc-tab:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: -3px;
     }
 
-    .reader-nav-ready .reader-toc-tab[aria-expanded="true"] { visibility: hidden; }
+    :is(.reader-nav-ready, .network-reader) .reader-toc-tab[aria-expanded="true"] { visibility: hidden; }
 
     .reader-nav-ready .progress-track { top: 0; }
     .reader-nav-ready .main { padding-bottom: 84px; }
