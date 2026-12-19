@@ -116,9 +116,59 @@
     }
 
     .reader-nav-ready .navbar,
-    .reader-nav-ready .sidebar-toggle {
+    .reader-nav-ready .sidebar-toggle:not(.reader-toc-tab) {
         display: none;
     }
+
+    .reader-nav-ready .reader-toc-tab {
+        position: fixed;
+        top: auto;
+        right: 0;
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+        left: auto;
+        z-index: 840;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--primary);
+        font-size: .85rem;
+        transform: none;
+    }
+
+    .reader-nav-ready .reader-toc-tab::before {
+        content: "";
+        position: absolute;
+        inset: 5px 0 5px 10px;
+        border: 1px solid var(--border);
+        border-right: 0;
+        border-radius: 10px 0 0 10px;
+        background: var(--bg-navbar, var(--bg-card));
+        box-shadow: -2px 3px 12px rgb(0 0 0 / 14%);
+        backdrop-filter: blur(14px);
+        pointer-events: none;
+    }
+
+    .reader-nav-ready .reader-toc-tab i {
+        position: relative;
+        margin-left: 10px;
+    }
+
+    .reader-nav-ready .reader-toc-tab:hover {
+        background: transparent;
+        color: var(--primary);
+        transform: none;
+    }
+
+    .reader-nav-ready .reader-toc-tab:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -3px;
+    }
+
+    .reader-nav-ready .reader-toc-tab[aria-expanded="true"] { visibility: hidden; }
 
     .reader-nav-ready .progress-track { top: 0; }
     .reader-nav-ready .main { padding-bottom: 84px; }
@@ -254,6 +304,7 @@
 }
 
 @media print {
+    .reader-toc-tab,
     .reader-assessment-header,
     .reader-mobile-nav,
     .reader-desktop-controls,

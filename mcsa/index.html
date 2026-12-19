@@ -363,8 +363,8 @@ details.content-details[open] summary{margin-bottom:12px;padding-bottom:10px;bor
     </div>
 
     <!-- دکمه سایدبار -->
-    <button class="sidebar-toggle" id="sidebarToggle" aria-label="فهرست مطالب">
-        <i class="fas fa-list-ul"></i>
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
     </button>
 
     <!-- اوورلی -->
@@ -397,7 +397,6 @@ details.content-details[open] summary{margin-bottom:12px;padding-bottom:10px;bor
         <details>
             <summary aria-label="گزینه های بیشتر">•••</summary>
             <div class="reader-mobile-menu">
-                <button type="button" data-reader-toc onclick="openSidebar()">فهرست مطالب</button>
                 <a href="../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>نقشه راه</a>
                 <button type="button" onclick="toggleTheme()">تغییر تم</button>
             </div>
@@ -5594,16 +5593,27 @@ Forwarder / Upstream DNS
             sidebar.classList.add('open');
             overlay.classList.add('open');
             document.body.style.overflow = 'hidden';
+            toggleBtn.setAttribute('aria-expanded', 'true');
+            closeBtn.focus();
         }
 
         function closeSidebar() {
+            const restoreFocus = sidebar.contains(document.activeElement);
             sidebar.classList.remove('open');
             overlay.classList.remove('open');
             document.body.style.overflow = '';
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) toggleBtn.focus();
         }
 
         toggleBtn.addEventListener('click', openSidebar);
         closeBtn.addEventListener('click', closeSidebar);
+        sidebar.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+                event.preventDefault();
+                closeSidebar();
+            }
+        });
         overlay.addEventListener('click', closeSidebar);
 
         // ============================================================
