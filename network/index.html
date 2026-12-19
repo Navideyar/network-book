@@ -143,12 +143,16 @@
         .chapter-controls {
             display: flex;
             align-items: center;
-            margin-inline: auto;
+            flex: 1 1 0;
+            min-inline-size: 0;
             background: var(--bg-body);
             border-radius: 12px;
         }
+        .chapter-controls > button { flex: none; }
         .chapter-controls select {
-            width: clamp(155px, 26vw, 260px);
+            flex: 1 1 0;
+            width: 0;
+            min-inline-size: 0;
             text-overflow: ellipsis;
             font-weight: 600;
         }
@@ -390,12 +394,11 @@
                 color: inherit;
                 cursor: pointer;
             }
-            .bottom-nav button.bottom-nav-btn { background-color: var(--primary-soft); }
-            .bottom-nav #mobileNextBtn:enabled {
-                background-color: var(--primary);
-                color: white;
-                box-shadow: 0 3px 10px var(--primary-glow);
+            .bottom-nav button.bottom-nav-btn {
+                background-color: var(--back-btn-bg);
+                color: var(--back-btn-color);
             }
+            .bottom-nav button.bottom-nav-btn:enabled:active { background-color: var(--back-btn-hover); }
             .bottom-nav-btn:disabled { opacity: .35; cursor: default; }
             .bottom-nav-btn:enabled:active { transform: scale(.94); }
             .bottom-nav button.bottom-nav-btn::before {
@@ -625,6 +628,7 @@
             <button type="button" id="desktopNextBtn" onclick="navigateChapter(1)" aria-label="فصل بعدی">←</button>
         </div>
         <a href="../network-exercises/">تمرین</a>
+        <a href="../network-protocols/">پروتکل ها</a>
         <a href="../finall-quiz-network/">آزمون نهایی</a>
         <button type="button" class="icon-btn" onclick="toggleTheme()" aria-label="تغییر حالت شب و روز">
             <i class="fas fa-moon theme-icon" aria-hidden="true"></i>
@@ -12940,6 +12944,7 @@ nmap -oA scan_result 192.168.1.1            # ذخیره در هر سه فرمت
             <div class="mobile-course-links">
                 <a href="../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
                 <a href="../network-exercises/"><i class="fas fa-pen" aria-hidden="true"></i>تمرین شبکه</a>
+                <a href="../network-protocols/"><i class="fas fa-diagram-project" aria-hidden="true"></i>پروتکل ها</a>
                 <a href="../finall-quiz-network/"><i class="fas fa-list-check" aria-hidden="true"></i>آزمون نهایی</a>
                 <button type="button" onclick="toggleTheme()"><i class="fas fa-moon theme-icon" aria-hidden="true"></i>تغییر تم</button>
             </div>

@@ -26,6 +26,20 @@
     background: transparent;
 }
 
+.network-assessment .reader-desktop-controls {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    margin-inline: 0;
+}
+
+.network-assessment .reader-desktop-controls > button { flex: none; }
+
+.network-assessment .reader-desktop-controls select {
+    flex: 1 1 0;
+    width: 0;
+    min-inline-size: 0;
+}
+
 .reader-chapter-controls button,
 .reader-chapter-controls select,
 .reader-mobile-nav summary,

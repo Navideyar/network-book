@@ -128,13 +128,41 @@
             color: var(--text-main);
         }
 
+        .protocol-reader .reader-desktop-controls {
+            flex: 1 1 0;
+            min-inline-size: 0;
+            margin-inline: 0;
+        }
+
         .protocol-reader .reader-desktop-controls select {
+            flex: 1 1 0;
+            width: 0;
+            min-inline-size: 0;
             min-height: 36px;
+        }
+
+        .protocol-reader .reader-desktop-controls > button {
+            flex: none;
         }
 
         .protocol-reader .reader-assessment-header > [aria-current] {
             color: var(--text-heading);
             padding-inline: 5px;
+        }
+
+        @media (769px <= width <= 900px) {
+            .protocol-reader .reader-assessment-header {
+                gap: 5px;
+                padding-inline: 8px;
+            }
+
+            .protocol-reader .reader-course-links {
+                gap: 2px;
+            }
+
+            .protocol-reader .reader-course-links a {
+                padding-inline: 6px;
+            }
         }
 
         .progress-track {
