@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>آموزش import، ماژول و بسته در پایتون | دوره پایتون نویدیار</title>
+    <meta name="description" content="آموزش import، ماژول و بسته در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.">
+    <link rel="canonical" href="https://navidyar.ir/python/modules-packages/imports/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/python/modules-packages/imports/">
+    <meta property="og:title" content="آموزش import، ماژول و بسته در پایتون | دوره پایتون نویدیار">
+    <meta property="og:description" content="آموزش import، ماژول و بسته در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/python/modules-packages/imports/#page","url":"https://navidyar.ir/python/modules-packages/imports/","name":"آموزش import، ماژول و بسته در پایتون | دوره پایتون نویدیار","description":"آموزش import، ماژول و بسته در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/python/modules-packages/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/python/modules-packages/imports/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/python/modules-packages/imports/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/python/modules-packages/imports/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه پایتون و آموزش گام به گام Python","item":"https://navidyar.ir/python/"},{"@type":"ListItem","position":3,"name":"Modules & Packages","item":"https://navidyar.ir/python/modules-packages/"},{"@type":"ListItem","position":4,"name":"آموزش import، ماژول و بسته در پایتون","item":"https://navidyar.ir/python/modules-packages/imports/"}]},{"@type":"Course","@id":"https://navidyar.ir/python/#course","name":"آموزش برنامه نویسی پایتون","description":"جزوه فارسی دوره پایتون برای یادگیری مفاهیم برنامه نویسی، اجرای اولین برنامه و مرور مثال های کد.","url":"https://navidyar.ir/python/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/python/modules-packages/imports/#lesson","name":"آموزش import، ماژول و بسته در پایتون","url":"https://navidyar.ir/python/modules-packages/imports/","description":"آموزش import، ماژول و بسته در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/python/#course"}}]}</script>
+
+    <!-- فونت‌ها -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- CodeMirror (editor) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+
+
+
+
+    <!-- Highlight.js (syntax highlighting for lesson code blocks) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+
+
+
+
+    <link rel="stylesheet" href="../../../python/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display:block; overflow-x:auto } .sidebar-toggle, .reader-chapter-controls { display:none !important }</style></noscript>
+</head>
+
+<body>
+
+    <!-- نوار بالا -->
+    <nav class="navbar" aria-label="ناوبری درسنامه Python">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-python"></i></div>
+            <span>دوره Python · ZeroDay</span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../python-exercises/">تمرین</a>
+            <a href="../../../finall-quiz-python/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- نوار پیشرفت -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- دکمه باز کردن سایدبار -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- اوورلی -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- سایدبار -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../python/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>Introduction &amp; Install</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch1-1" data-chapter-index="0" data-chapter-number="1" data-chapter-title="Introduction &amp; Install" href="../../../python/introduction/install-python/">آشنایی با Python، کاربردها، نصب Python، Interpreter، اجرای کد و REPL، VS Code، افزونه Python و اجرای اولین برنامه</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch1" data-chapter-index="0" data-chapter-number="1" data-chapter-title="Introduction &amp; Install" href="../../../python/introduction/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>Variables &amp; Data Types</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch2-1" data-chapter-index="1" data-chapter-number="2" data-chapter-title="Variables &amp; Data Types" href="../../../python/variables-types/variables-data-types/">Variables، قوانین نام‌گذاری و Data Types — int، float، str، bool و None</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch2" data-chapter-index="1" data-chapter-number="2" data-chapter-title="Variables &amp; Data Types" href="../../../python/variables-types/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>Type Casting</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch3-1" data-chapter-index="2" data-chapter-number="3" data-chapter-title="Type Casting" href="../../../python/type-casting/convert-types/">Type Casting و تبدیل انواع داده + ترکیب Variables و Type Casting در برنامه‌های ساده</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch3" data-chapter-index="2" data-chapter-number="3" data-chapter-title="Type Casting" href="../../../python/type-casting/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>Operators</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch4-1" data-chapter-index="3" data-chapter-number="4" data-chapter-title="Operators" href="../../../python/operators/operator-types/">Arithmetic، Assignment، Comparison، Logical، Membership و Identity Operators</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch4" data-chapter-index="3" data-chapter-number="4" data-chapter-title="Operators" href="../../../python/operators/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>Input &amp; Output</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch5-1" data-chapter-index="4" data-chapter-number="5" data-chapter-title="Input &amp; Output" href="../../../python/input-output/input-print/">print()، input()، sep، end و ترکیب Input، Output و Type Casting</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch5" data-chapter-index="4" data-chapter-number="5" data-chapter-title="Input &amp; Output" href="../../../python/input-output/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>Strings</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch6-1" data-chapter-index="5" data-chapter-number="6" data-chapter-title="Strings" href="../../../python/strings/string-methods/">String، Indexing، Slicing، String Methods و String Formatting با f-string</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch6" data-chapter-index="5" data-chapter-number="6" data-chapter-title="Strings" href="../../../python/strings/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>Data Structures</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch7-1" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/lists/">List — ساخت، دسترسی، تغییر و متدهای مهم</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/tuples-sets/">Tuple، Set و Unpacking + مقایسه کاربردهای Tuple، Set و List</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/dictionaries/">Dictionary — ساخت، دسترسی، تغییر و متدهای مهم + Nested Data Structures</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/review/">جمع‌بندی Data Structures — انتخاب و کار با List، Tuple، Set و Dictionary</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch7" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>Control Flow: Conditionals</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch8-1" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/if-elif-else/">if، elif، else، شرط‌های ترکیبی و Nested Conditions</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/conditional-problems/">حل مسئله با شرط‌ها و تمرین‌های ترکیبی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch8" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>Control Flow: Loops</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch9-1" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/while/">while و کاربردهای آن</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/for-range/">for، range() و enumerate()</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/loop-control/">break، continue، pass، Nested Loops و zip()</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch9" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>Functions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch10-1" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/define-functions/">تعریف Function، Parameters، Arguments و return</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/arguments-scope/">انواع Arguments، Variable Scope — Local و Global و طراحی توابع کاربردی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch10" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۱</span><span>Lambda &amp; Comprehensions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch11-1" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/comprehensions/">List، Set و Dictionary Comprehension</a></li><li><a data-reader data-lesson="ch11-2" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/lambda/">Lambda، map()، filter() و sorted()</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch11" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۲</span><span>Modules &amp; Packages</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch12-1" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/imports/">Module، import و استفاده از ماژول‌ها + Package، ساختار پروژه و __name__ == '__main__'</a></li><li><a data-reader data-lesson="ch12-2" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/pip-venv/">pip، Virtual Environment (venv) و requirements.txt</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch12" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۳</span><span>Work With Files</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch13-1" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/read-write/">باز کردن، بستن، خواندن و نوشتن فایل + with</a></li><li><a data-reader data-lesson="ch13-2" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/paths/">کار با مسیر فایل‌ها، pathlib و آشنایی با os</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch13" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۴</span><span>Error Handling</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch14-1" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/try-except/">Error و Exception، try، except، finally و raise</a></li><li><a data-reader data-lesson="ch14-2" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/practical-errors/">مدیریت خطا در برنامه‌های واقعی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch14" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۵</span><span>OOP</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch15-1" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/classes-objects/">Class، Object، Attribute و Method</a></li><li><a data-reader data-lesson="ch15-2" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/constructors/">Constructor، __init__() و Instance/Class Attributes</a></li><li><a data-reader data-lesson="ch15-3" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/inheritance/">Inheritance، super() و Method Overriding</a></li><li><a data-reader data-lesson="ch15-4" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/encapsulation/">Encapsulation و طراحی کلاس</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch15" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۶</span><span>Regular Expressions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch16-1" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/patterns/">آشنایی با Regular Expression، الگوهای پایه و Regex با re</a></li><li><a data-reader data-lesson="ch16-2" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/practical-regex/">کاربردهای عملی Regex</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch16" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details></nav>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="main" id="mainContent" data-page="ch12-1"><div class="section active" id="ch12-1"><div class="section-header"> <div class="section-badge">۱۲</div> <div> <h1>Module، import و Package</h1> <div class="meta">فصل ۱۲ · بخش ۱ از ۲</div> </div>
+
+</div>
+
+<blockquote class="lesson-goal">
+<strong class="goal-title">هدف جلسه</strong>
+<p>در پایان این جلسه می‌توانی:</p>
+<ol>
+<li>مفهوم <strong>Module</strong> را درک کنی.</li>
+<li>با <code>import</code> از کدهای موجود در یک فایل دیگر استفاده کنی.</li>
+<li>روش‌های ساده وارد کردن Function و Variable را بشناسی.</li>
+<li>مفهوم <strong>Package</strong> و ساختار ساده آن را درک کنی.</li>
+<li>کد پروژه را به فایل‌ها و بخش‌های مرتب تقسیم کنی.</li>
+<li>کاربرد <code>__name__ == "__main__"</code> را بفهمی.</li>
+</ol>
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">معرفی جلسه</h2>
+
+<p>
+تا اینجا بیشتر برنامه‌ها را در یک فایل Python نوشته‌ایم.
+اما وقتی یک پروژه بزرگ‌تر می‌شود، قرار دادن همه کدها در یک فایل باعث می‌شود
+کد شلوغ و مدیریت آن سخت شود.
+</p>
+
+<p>
+فرض کن برنامه‌ای داری که شامل Functionهای مربوط به محاسبات، اطلاعات کاربران و
+بخش اصلی اجرای برنامه است. بهتر است این قسمت‌ها را در فایل‌های جدا قرار دهیم.
+</p>
+
+<div class="code-container">
+<span class="code-label">ایده اصلی</span>
+<div class="code-block no-prompt">یک فایل بزرگ
+      ↓
+تقسیم به چند فایل
+      ↓
+هر فایل = یک بخش مشخص
+      ↓
+import
+      ↓
+استفاده مجدد از کد</div>
+</div>
+
+<p>
+در Python، یکی از ابزارهای اصلی برای این کار <strong>Module</strong> است.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">1. Module چیست؟</h2>
+
+<p>
+یک فایل Python با پسوند <code>.py</code> می‌تواند یک <strong>Module</strong> باشد.
+درون این فایل می‌توانیم Variable، Function و Class داشته باشیم و در فایل دیگری
+از آن‌ها استفاده کنیم.
+</p>
+
+<p>
+مثلاً یک فایل به نام <code>calculator.py</code> می‌سازیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">calculator.py</span>
+<div class="code-block no-prompt">def add(a, b):
+    return a + b
+
+def multiply(a, b):
+return a * b</div>
+
+</div>
+
+<p>
+حالا این فایل یک Module است و می‌توانیم Functionهای آن را در فایل دیگری استفاده کنیم.
+</p>
+
+<div class="lesson-important">
+<strong>نکته:</strong>
+در ساده‌ترین تعریف، <code>.py</code> یعنی یک فایل Python که می‌تواند به‌عنوان Module استفاده شود.
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">2. چرا از Module استفاده می‌کنیم؟</h2>
+
+<p>
+مهم‌ترین دلیل استفاده از Module این است که کد را <strong>مرتب، قابل استفاده مجدد و قابل مدیریت</strong> کنیم.
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>بدون Module</th>
+<th>با Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>کدهای زیاد در یک فایل</td>
+<td>تقسیم کد بین چند فایل</td>
+</tr>
+<tr>
+<td>مدیریت سخت‌تر</td>
+<td>مدیریت ساده‌تر</td>
+</tr>
+<tr>
+<td>استفاده مجدد سخت‌تر</td>
+<td>استفاده مجدد از Functionها</td>
+</tr>
+<tr>
+<td>ساختار نامرتب</td>
+<td>ساختار منظم‌تر</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+مثلاً می‌توانیم Functionهای مربوط به محاسبات را در <code>calculator.py</code>
+و منطق اصلی برنامه را در <code>main.py</code> قرار دهیم.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">3. import چیست؟</h2>
+
+<p>
+برای استفاده از یک Module در فایل دیگر، معمولاً از <code>import</code> استفاده می‌کنیم.
+</p>
+
+<p>
+فرض کنیم دو فایل زیر را داریم:
+</p>
+
+<div class="code-container">
+<span class="code-label">calculator.py</span>
+<div class="code-block no-prompt">def add(a, b):
+    return a + b</div>
+</div>
+
+<p>
+حالا در <code>main.py</code> می‌توانیم آن را وارد کنیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">main.py</span>
+<div class="code-block no-prompt">import calculator
+
+result = calculator.add(10, 5)
+
+print(result)</div>
+
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">15</div>
+</div>
+
+<p>
+در اینجا:
+</p>
+
+<ul>
+<li><code>import calculator</code> → Module را وارد می‌کند.</li>
+<li><code>calculator.add()</code> → Function مربوط به آن Module را اجرا می‌کند.</li>
+</ul>
+
+<div class="lesson-important">
+<strong>ذهنیت ساده:</strong>
+<code>import</code> یعنی «این Module را وارد کن تا بتوانم از کدهای داخل آن استفاده کنم».
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">4. چند Function در یک Module</h2>
+
+<p>
+یک Module می‌تواند چندین Function داشته باشد.
+</p>
+
+<div class="code-container">
+<span class="code-label">calculator.py</span>
+<div class="code-block no-prompt">def add(a, b):
+    return a + b
+
+def subtract(a, b):
+return a - b
+
+def multiply(a, b):
+return a * b</div>
+
+</div>
+
+<p>
+در فایل اصلی می‌توانیم از همه آن‌ها استفاده کنیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">main.py</span>
+<div class="code-block no-prompt">import calculator
+
+print(calculator.add(10, 5))
+print(calculator.subtract(10, 5))
+print(calculator.multiply(10, 5))</div>
+
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">15
+5
+50</div>
+</div>
+
+<p>
+پس یک Module می‌تواند مثل یک جعبه باشد که چند ابزار مرتبط را در خودش قرار داده است.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">5. import کردن یک Function به صورت مستقیم</h2>
+
+<p>
+گاهی فقط به یک Function خاص نیاز داریم.
+در این حالت می‌توانیم Function را مستقیماً import کنیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">main.py</span>
+<div class="code-block no-prompt">from calculator import add
+
+print(add(10, 5))</div>
+
+</div>
+
+<p>
+در این روش دیگر لازم نیست بنویسیم:
+<code>calculator.add()</code>
+و مستقیماً از نام Function استفاده می‌کنیم.
+</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>روش</th>
+<th>نحوه استفاده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import calculator</code></td>
+<td><code>calculator.add()</code></td>
+</tr>
+<tr>
+<td><code>from calculator import add</code></td>
+<td><code>add()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">6. import کردن چند Function</h2>
+
+<p>
+اگر به چند Function نیاز داشته باشیم، می‌توانیم آن‌ها را با کاما جدا کنیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">from calculator import add, multiply
+
+print(add(2, 3))
+print(multiply(2, 3))</div>
+
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">5
+6</div>
+</div>
+
+<div class="lesson-important">
+<strong>نکته:</strong>
+در پروژه‌های ساده، فقط چیزهایی را import کن که واقعاً به آن‌ها نیاز داری.
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">7. import کردن Variable</h2>
+
+<p>
+داخل Module فقط Function نداریم؛ می‌توانیم Variable هم داشته باشیم.
+</p>
+
+<div class="code-container">
+<span class="code-label">config.py</span>
+<div class="code-block no-prompt">app_name = "My Python App"
+version = 1</div>
+</div>
+
+<p>
+در فایل دیگر:
+</p>
+
+<div class="code-container">
+<span class="code-label">main.py</span>
+<div class="code-block no-prompt">import config
+
+print(config.app_name)
+print(config.version)</div>
+
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">My Python App
+1</div>
+</div>
+
+<p>
+بنابراین Module می‌تواند شامل Function، Variable و حتی Class باشد.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">8. Moduleهای آماده Python</h2>
+
+<p>
+لازم نیست همیشه خودمان Module بسازیم.
+Python تعداد زیادی Module آماده دارد که می‌توانیم از آن‌ها استفاده کنیم.
+</p>
+
+<p>
+مثلاً برای کارهای ریاضی می‌توانیم از Module به نام <code>math</code> استفاده کنیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">import math
+
+print(math.sqrt(25))</div>
+
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">5.0</div>
+</div>
+
+<p>
+اینجا:
+</p>
+
+<div class="code-container">
+<span class="code-label">ذهنیت</span>
+<div class="code-block no-prompt">import math
+     ↓
+دسترسی به ابزارهای math
+     ↓
+math.sqrt(25)</div>
+</div>
+
+<p>
+در جلسات بعدی با Moduleهای کاربردی بیشتری کار خواهیم کرد.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">9. Module و ساختار پروژه</h2>
+
+<p>
+حالا فرض کنیم یک پروژه ساده برای مدیریت دانش‌آموزان داریم.
+به جای اینکه همه چیز را در یک فایل قرار دهیم، می‌توانیم آن را تقسیم کنیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">ساختار ساده</span>
+<div class="code-block no-prompt">school_project/
+│
+├── main.py
+├── students.py
+└── calculator.py</div>
+</div>
+
+<p>
+مثلاً:
+</p>
+
+<ul>
+<li><code>main.py</code> → اجرای اصلی برنامه</li>
+<li><code>students.py</code> → Functionهای مربوط به دانش‌آموزان</li>
+<li><code>calculator.py</code> → Functionهای محاسباتی</li>
+</ul>
+
+<p>
+این تقسیم‌بندی باعث می‌شود هر فایل یک مسئولیت مشخص داشته باشد.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">10. Package چیست؟</h2>
+
+<p>
+وقتی تعداد Moduleها زیاد شود، می‌توانیم آن‌ها را در یک پوشه مرتبط قرار دهیم.
+این مفهوم را در سطح مقدماتی به صورت <strong>Package</strong> می‌شناسیم.
+</p>
+
+<p>
+مثلاً:
+</p>
+
+<div class="code-container">
+<span class="code-label">ساختار پروژه</span>
+<div class="code-block no-prompt">my_project/
+│
+├── main.py
+│
+└── tools/
+    ├── calculator.py
+    └── text_tools.py</div>
+</div>
+
+<p>
+در این مثال پوشه <code>tools</code> محل قرار گرفتن Moduleهای مرتبط است.
+</p>
+
+<div class="lesson-important">
+<strong>به زبان ساده:</strong>
+Module معمولاً یک فایل Python است؛ Package مجموعه‌ای سازمان‌یافته از Moduleهای مرتبط است.
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">11. استفاده از Module داخل Package</h2>
+
+<p>
+فرض کنیم فایل زیر را داریم:
+</p>
+
+<div class="code-container">
+<span class="code-label">tools/calculator.py</span>
+<div class="code-block no-prompt">def add(a, b):
+    return a + b</div>
+</div>
+
+<p>
+در <code>main.py</code> می‌توانیم از آن استفاده کنیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">main.py</span>
+<div class="code-block no-prompt">from tools.calculator import add
+
+print(add(10, 20))</div>
+
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">30</div>
+</div>
+
+<p>
+قسمت‌های این دستور را جدا کنیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">ساختار</span>
+<div class="code-block no-prompt">from tools.calculator import add
+     │        │             │
+     │        │             └── چیزی که می‌خواهیم
+     │        └── Module
+     └── Package</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">12. چرا پروژه را به Module و Package تقسیم کنیم؟</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>مفهوم</th>
+<th>نقش</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File</td>
+<td>محل قرارگیری کد</td>
+<td><code>main.py</code></td>
+</tr>
+<tr>
+<td>Module</td>
+<td>یک فایل Python قابل استفاده مجدد</td>
+<td><code>calculator.py</code></td>
+</tr>
+<tr>
+<td>Package</td>
+<td>گروه‌بندی Moduleهای مرتبط</td>
+<td><code>tools/</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>
+هدف اصلی این ساختار، <strong>سازمان‌دهی بهتر کد</strong> است؛ نه اینکه پروژه را بی‌دلیل پیچیده کنیم.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">13. <code>__name__</code> چیست؟</h2>
+
+<p>
+حالا به یک مفهوم مهم در Moduleها می‌رسیم:
+<strong><code>__name__</code></strong>.
+</p>
+
+<p>
+Python برای هر فایل Module یک Variable داخلی به نام <code>__name__</code> دارد.
+مقدار آن به این بستگی دارد که فایل چگونه اجرا شده است.
+</p>
+
+<p>
+اگر یک فایل را مستقیماً اجرا کنیم، مقدار <code>__name__</code> برابر
+<strong><code>"__main__"</code></strong> می‌شود.
+</p>
+
+<div class="code-container">
+<span class="code-label">test.py</span>
+<div class="code-block no-prompt">print(__name__)</div>
+</div>
+
+<p>اگر خود فایل را اجرا کنیم:</p>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">__main__</div>
+</div>
+
+<p>
+اما اگر همین فایل را از یک فایل دیگر import کنیم، مقدار <code>__name__</code>
+دیگر <code>"__main__"</code> نخواهد بود و نام Module خواهد بود.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">14. چرا <code>__name__ == "__main__"</code> مهم است؟</h2>
+
+<p>
+فرض کنیم در <code>calculator.py</code> یک Function داریم و می‌خواهیم وقتی این فایل
+import شد، کدهای آزمایشی آن اجرا نشوند.
+</p>
+
+<div class="code-container">
+<span class="code-label">calculator.py</span>
+<div class="code-block no-prompt">def add(a, b):
+    return a + b
+
+print(add(2, 3))</div>
+
+</div>
+
+<p>
+اگر این Module را import کنیم، دستور <code>print()</code> هم اجرا می‌شود.
+برای جلوگیری از این رفتار، می‌توانیم کد اجرای مستقیم را داخل شرط قرار دهیم:
+</p>
+
+<div class="code-container">
+<span class="code-label">calculator.py</span>
+<div class="code-block no-prompt">def add(a, b):
+    return a + b
+
+if **name** == "**main**":
+print(add(2, 3))</div>
+
+</div>
+
+<p>
+حالا اگر <code>calculator.py</code> را مستقیماً اجرا کنیم، شرط درست است و کد اجرا می‌شود.
+اما اگر آن را import کنیم، شرط درست نیست و بخش داخل آن اجرا نمی‌شود.
+</p>
+
+<div class="code-container">
+<span class="code-label">ذهنیت ساده</span>
+<div class="code-block no-prompt">اجرای مستقیم فایل؟
+        │
+      بله
+        ↓
+کد داخل main اجرا شود
+
+import شدن فایل؟
+│
+خیر
+↓
+کد داخل main اجرا نشود</div>
+
+</div>
+
+<div class="lesson-important">
+<strong>حفظ کن:</strong>
+<code>if __name__ == "__main__":</code>
+یعنی «این بخش فقط وقتی اجرا شود که این فایل مستقیماً اجرا شده باشد.»
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">15. یک مثال کامل و ساده</h2>
+
+<p>
+دو فایل داریم:
+</p>
+
+<div class="code-container">
+<span class="code-label">calculator.py</span>
+<div class="code-block no-prompt">def add(a, b):
+    return a + b
+
+if **name** == "**main**":
+print(add(5, 3))</div>
+
+</div>
+
+<p>
+و فایل اصلی:
+</p>
+
+<div class="code-container">
+<span class="code-label">main.py</span>
+<div class="code-block no-prompt">from calculator import add
+
+result = add(10, 20)
+
+print(result)</div>
+
+</div>
+
+<div class="code-container">
+<span class="code-label">Output اجرای main.py</span>
+<div class="code-block no-prompt">30</div>
+</div>
+
+<p>
+وقتی <code>main.py</code> را اجرا می‌کنیم، Function مربوط به <code>add()</code> در دسترس است،
+اما <code>print(add(5, 3))</code> داخل <code>calculator.py</code> اجرا نمی‌شود؛
+چون <code>calculator.py</code> مستقیماً اجرا نشده است.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">16. جمع‌بندی مفاهیم Module و Package</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>مفهوم</th>
+<th>معنی ساده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Module</strong></td>
+<td>یک فایل Python برای نگهداری و استفاده مجدد از کد</td>
+</tr>
+<tr>
+<td><strong>import</strong></td>
+<td>وارد کردن Module</td>
+</tr>
+<tr>
+<td><strong>from ... import</strong></td>
+<td>وارد کردن بخش مشخصی از Module</td>
+</tr>
+<tr>
+<td><strong>Package</strong></td>
+<td>گروه‌بندی Moduleهای مرتبط</td>
+</tr>
+<tr>
+<td><strong>__name__</strong></td>
+<td>نامی که Python برای Module در اختیار برنامه قرار می‌دهد</td>
+</tr>
+<tr>
+<td><strong>__main__</strong></td>
+<td>مقدار <code>__name__</code> هنگام اجرای مستقیم فایل</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">🔄 Recall سریع</h2>
+
+<ol>
+<li>Module چیست؟</li>
+<li>چرا کد را به Moduleهای مختلف تقسیم می‌کنیم؟</li>
+<li>تفاوت <code>import module</code> و <code>from module import function</code> چیست؟</li>
+<li>Package چه تفاوتی با Module دارد؟</li>
+<li>چطور از یک Module داخل Package استفاده می‌کنیم؟</li>
+<li><code>__name__</code> چیست؟</li>
+<li>شرط <code>if __name__ == "__main__":</code> چه کاربردی دارد؟</li>
+</ol>
+
+<hr class="lesson-divider">
+
+<h1 class="lesson-title section-test">تست پایانی — ۷ سؤال</h1>
+
+<p>
+هر سؤال را ابتدا خودت حل کن، سپس گزینه را انتخاب کن تا پاسخ و توضیح نمایش داده شود.
+</p>
+
+<div class="quiz-card">
+<p>
+❓ سؤال ۱ — یک فایل Python با پسوند <code>.py</code> که بتوان از آن در فایل دیگر استفاده کرد، چه نام دارد؟
+</p>
+
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) Package</button>
+<button onclick="selectOption(this)">ب) Module</button>
+<button onclick="selectOption(this)">ج) Variable</button>
+<button onclick="selectOption(this)">د) Operator</button>
+</div>
+
+<div class="quiz-answer">
+<strong>✅ پاسخ: ب</strong>
+<br>
+یک فایل Python می‌تواند به‌عنوان یک Module استفاده شود.
+</div>
+</div>
+
+<div class="quiz-card">
+<p>
+❓ سؤال ۲ — برای وارد کردن Moduleای به نام <code>calculator</code> کدام گزینه صحیح است؟
+</p>
+
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>include calculator</code></button>
+<button onclick="selectOption(this)">ب) <code>use calculator</code></button>
+<button onclick="selectOption(this)">ج) <code>import calculator</code></button>
+<button onclick="selectOption(this)">د) <code>load calculator</code></button>
+</div>
+
+<div class="quiz-answer">
+<strong>✅ پاسخ: ج</strong>
+<br>
+برای وارد کردن Module از <code>import</code> استفاده می‌کنیم.
+</div>
+</div>
+
+<div class="quiz-card">
+<p>
+❓ سؤال ۳ — اگر بنویسیم <code>import calculator</code>، برای اجرای Functionای به نام <code>add</code> کدام گزینه صحیح است؟
+</p>
+
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>add()</code></button>
+<button onclick="selectOption(this)">ب) <code>calculator.add()</code></button>
+<button onclick="selectOption(this)">ج) <code>import.add()</code></button>
+<button onclick="selectOption(this)">د) <code>calculator()</code></button>
+</div>
+
+<div class="quiz-answer">
+<strong>✅ پاسخ: ب</strong>
+<br>
+وقتی کل Module را import می‌کنیم، از نام Module برای دسترسی به Function استفاده می‌کنیم.
+</div>
+</div>
+
+<div class="quiz-card">
+<p>
+❓ سؤال ۴ — کدام گزینه برای وارد کردن مستقیم Function <code>add</code> صحیح است؟
+</p>
+
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>import add from calculator</code></button>
+<button onclick="selectOption(this)">ب) <code>from calculator import add</code></button>
+<button onclick="selectOption(this)">ج) <code>calculator from import add</code></button>
+<button onclick="selectOption(this)">د) <code>get calculator.add</code></button>
+</div>
+
+<div class="quiz-answer">
+<strong>✅ پاسخ: ب</strong>
+<br>
+با <code>from ... import</code> می‌توانیم بخش مشخصی از Module را وارد کنیم.
+</div>
+</div>
+
+<div class="quiz-card">
+<p>
+❓ سؤال ۵ — Package در ساده‌ترین حالت چه کاربردی دارد؟
+</p>
+
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) اجرای Python</button>
+<button onclick="selectOption(this)">ب) گروه‌بندی Moduleهای مرتبط</button>
+<button onclick="selectOption(this)">ج) تبدیل List به Dictionary</button>
+<button onclick="selectOption(this)">د) تعریف Variable</button>
+</div>
+
+<div class="quiz-answer">
+<strong>✅ پاسخ: ب</strong>
+<br>
+Package برای سازمان‌دهی و گروه‌بندی Moduleهای مرتبط استفاده می‌شود.
+</div>
+</div>
+
+<div class="quiz-card">
+<p>
+❓ سؤال ۶ — مقدار <code>__name__</code> هنگام اجرای مستقیم یک فایل چیست؟
+</p>
+
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>"main"</code></button>
+<button onclick="selectOption(this)">ب) <code>"python"</code></button>
+<button onclick="selectOption(this)">ج) <code>"__main__"</code></button>
+<button onclick="selectOption(this)">د) <code>None</code></button>
+</div>
+
+<div class="quiz-answer">
+<strong>✅ پاسخ: ج</strong>
+<br>
+وقتی فایل مستقیماً اجرا شود، مقدار <code>__name__</code> برابر <code>"__main__"</code> است.
+</div>
+</div>
+
+<div class="quiz-card">
+<p>
+❓ سؤال ۷ — کاربرد اصلی <code>if __name__ == "__main__":</code> چیست؟
+</p>
+
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) تعریف یک Function</button>
+<button onclick="selectOption(this)">ب) اجرای یک بخش فقط هنگام اجرای مستقیم فایل</button>
+<button onclick="selectOption(this)">ج) ساخت Package</button>
+<button onclick="selectOption(this)">د) نصب Module</button>
+</div>
+
+<div class="quiz-answer">
+<strong>✅ پاسخ: ب</strong>
+<br>
+این شرط باعث می‌شود کد داخل آن هنگام اجرای مستقیم فایل اجرا شود، نه هنگام import شدن آن.
+</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">🎯 جمع‌بندی جلسه</h2>
+
+<p>
+در این جلسه یاد گرفتیم پروژه‌های Python را می‌توان به بخش‌های کوچک‌تر تقسیم کرد
+تا کدها مرتب‌تر و قابل استفاده مجدد باشند.
+</p>
+
+<div class="code-container">
+<span class="code-label">مدل ذهنی جلسه</span>
+<div class="code-block no-prompt">Project
+   ↓
+Package
+   ↓
+Module
+   ↓
+Function / Variable / Class
+   ↓
+import
+   ↓
+استفاده در فایل دیگر</div>
+</div>
+
+<p>
+مهم‌ترین نکته این جلسه این است:
+<strong>Module برای جدا کردن و استفاده مجدد از کد است و Package برای سازمان‌دهی چند Module مرتبط.</strong>
+</p>
+
+<p>
+همچنین یاد گرفتیم با:
+</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">if __name__ == "__main__":
+    ...</div>
+</div>
+
+<p>
+می‌توان مشخص کرد که یک بخش از کد فقط هنگام اجرای مستقیم فایل اجرا شود.
+</p>
+
+<p>
+در <strong>جلسه ۲۰ — pip، Virtual Environment و requirements.txt</strong>
+یاد می‌گیریم چگونه Packageهای خارجی را نصب کنیم و محیط پروژه را مدیریت کنیم.
+</p><div class="nav-buttons"><a data-reader href="../../../python/comprehensions-lambda/exercises/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../python/modules-packages/pip-venv/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل Python">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../python-exercises/">تمرین</a>
+                <a href="../../../finall-quiz-python/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+
+<script src="../../../python/playground.js"></script>
+<script src="../../../python/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>دریافت ورودی با input و نمایش خروجی با print | دوره پایتون نویدیار</title>
+    <meta name="description" content="دریافت ورودی با input و نمایش خروجی با print را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.">
+    <link rel="canonical" href="https://navidyar.ir/python/input-output/input-print/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/python/input-output/input-print/">
+    <meta property="og:title" content="دریافت ورودی با input و نمایش خروجی با print | دوره پایتون نویدیار">
+    <meta property="og:description" content="دریافت ورودی با input و نمایش خروجی با print را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/python/input-output/input-print/#page","url":"https://navidyar.ir/python/input-output/input-print/","name":"دریافت ورودی با input و نمایش خروجی با print | دوره پایتون نویدیار","description":"دریافت ورودی با input و نمایش خروجی با print را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/python/input-output/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/python/input-output/input-print/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/python/input-output/input-print/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/python/input-output/input-print/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه پایتون و آموزش گام به گام Python","item":"https://navidyar.ir/python/"},{"@type":"ListItem","position":3,"name":"Input & Output","item":"https://navidyar.ir/python/input-output/"},{"@type":"ListItem","position":4,"name":"دریافت ورودی با input و نمایش خروجی با print","item":"https://navidyar.ir/python/input-output/input-print/"}]},{"@type":"Course","@id":"https://navidyar.ir/python/#course","name":"آموزش برنامه نویسی پایتون","description":"جزوه فارسی دوره پایتون برای یادگیری مفاهیم برنامه نویسی، اجرای اولین برنامه و مرور مثال های کد.","url":"https://navidyar.ir/python/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/python/input-output/input-print/#lesson","name":"دریافت ورودی با input و نمایش خروجی با print","url":"https://navidyar.ir/python/input-output/input-print/","description":"دریافت ورودی با input و نمایش خروجی با print را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/python/#course"}}]}</script>
+
+    <!-- فونت‌ها -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- CodeMirror (editor) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+
+
+
+
+    <!-- Highlight.js (syntax highlighting for lesson code blocks) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+
+
+
+
+    <link rel="stylesheet" href="../../../python/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display:block; overflow-x:auto } .sidebar-toggle, .reader-chapter-controls { display:none !important }</style></noscript>
+</head>
+
+<body>
+
+    <!-- نوار بالا -->
+    <nav class="navbar" aria-label="ناوبری درسنامه Python">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-python"></i></div>
+            <span>دوره Python · ZeroDay</span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../python-exercises/">تمرین</a>
+            <a href="../../../finall-quiz-python/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- نوار پیشرفت -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- دکمه باز کردن سایدبار -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- اوورلی -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- سایدبار -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../python/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>Introduction &amp; Install</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch1-1" data-chapter-index="0" data-chapter-number="1" data-chapter-title="Introduction &amp; Install" href="../../../python/introduction/install-python/">آشنایی با Python، کاربردها، نصب Python، Interpreter، اجرای کد و REPL، VS Code، افزونه Python و اجرای اولین برنامه</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch1" data-chapter-index="0" data-chapter-number="1" data-chapter-title="Introduction &amp; Install" href="../../../python/introduction/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>Variables &amp; Data Types</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch2-1" data-chapter-index="1" data-chapter-number="2" data-chapter-title="Variables &amp; Data Types" href="../../../python/variables-types/variables-data-types/">Variables، قوانین نام‌گذاری و Data Types — int، float، str، bool و None</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch2" data-chapter-index="1" data-chapter-number="2" data-chapter-title="Variables &amp; Data Types" href="../../../python/variables-types/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>Type Casting</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch3-1" data-chapter-index="2" data-chapter-number="3" data-chapter-title="Type Casting" href="../../../python/type-casting/convert-types/">Type Casting و تبدیل انواع داده + ترکیب Variables و Type Casting در برنامه‌های ساده</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch3" data-chapter-index="2" data-chapter-number="3" data-chapter-title="Type Casting" href="../../../python/type-casting/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>Operators</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch4-1" data-chapter-index="3" data-chapter-number="4" data-chapter-title="Operators" href="../../../python/operators/operator-types/">Arithmetic، Assignment، Comparison، Logical، Membership و Identity Operators</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch4" data-chapter-index="3" data-chapter-number="4" data-chapter-title="Operators" href="../../../python/operators/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>Input &amp; Output</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch5-1" data-chapter-index="4" data-chapter-number="5" data-chapter-title="Input &amp; Output" href="../../../python/input-output/input-print/">print()، input()، sep، end و ترکیب Input، Output و Type Casting</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch5" data-chapter-index="4" data-chapter-number="5" data-chapter-title="Input &amp; Output" href="../../../python/input-output/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>Strings</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch6-1" data-chapter-index="5" data-chapter-number="6" data-chapter-title="Strings" href="../../../python/strings/string-methods/">String، Indexing، Slicing، String Methods و String Formatting با f-string</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch6" data-chapter-index="5" data-chapter-number="6" data-chapter-title="Strings" href="../../../python/strings/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>Data Structures</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch7-1" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/lists/">List — ساخت، دسترسی، تغییر و متدهای مهم</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/tuples-sets/">Tuple، Set و Unpacking + مقایسه کاربردهای Tuple، Set و List</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/dictionaries/">Dictionary — ساخت، دسترسی، تغییر و متدهای مهم + Nested Data Structures</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/review/">جمع‌بندی Data Structures — انتخاب و کار با List، Tuple، Set و Dictionary</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch7" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>Control Flow: Conditionals</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch8-1" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/if-elif-else/">if، elif، else، شرط‌های ترکیبی و Nested Conditions</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/conditional-problems/">حل مسئله با شرط‌ها و تمرین‌های ترکیبی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch8" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>Control Flow: Loops</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch9-1" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/while/">while و کاربردهای آن</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/for-range/">for، range() و enumerate()</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/loop-control/">break، continue، pass، Nested Loops و zip()</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch9" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>Functions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch10-1" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/define-functions/">تعریف Function، Parameters، Arguments و return</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/arguments-scope/">انواع Arguments، Variable Scope — Local و Global و طراحی توابع کاربردی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch10" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۱</span><span>Lambda &amp; Comprehensions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch11-1" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/comprehensions/">List، Set و Dictionary Comprehension</a></li><li><a data-reader data-lesson="ch11-2" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/lambda/">Lambda، map()، filter() و sorted()</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch11" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۲</span><span>Modules &amp; Packages</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch12-1" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/imports/">Module، import و استفاده از ماژول‌ها + Package، ساختار پروژه و __name__ == '__main__'</a></li><li><a data-reader data-lesson="ch12-2" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/pip-venv/">pip، Virtual Environment (venv) و requirements.txt</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch12" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۳</span><span>Work With Files</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch13-1" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/read-write/">باز کردن، بستن، خواندن و نوشتن فایل + with</a></li><li><a data-reader data-lesson="ch13-2" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/paths/">کار با مسیر فایل‌ها، pathlib و آشنایی با os</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch13" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۴</span><span>Error Handling</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch14-1" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/try-except/">Error و Exception، try، except، finally و raise</a></li><li><a data-reader data-lesson="ch14-2" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/practical-errors/">مدیریت خطا در برنامه‌های واقعی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch14" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۵</span><span>OOP</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch15-1" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/classes-objects/">Class، Object، Attribute و Method</a></li><li><a data-reader data-lesson="ch15-2" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/constructors/">Constructor، __init__() و Instance/Class Attributes</a></li><li><a data-reader data-lesson="ch15-3" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/inheritance/">Inheritance، super() و Method Overriding</a></li><li><a data-reader data-lesson="ch15-4" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/encapsulation/">Encapsulation و طراحی کلاس</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch15" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۶</span><span>Regular Expressions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch16-1" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/patterns/">آشنایی با Regular Expression، الگوهای پایه و Regex با re</a></li><li><a data-reader data-lesson="ch16-2" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/practical-regex/">کاربردهای عملی Regex</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch16" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details></nav>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="main" id="mainContent" data-page="ch5-1"><div class="section active" id="ch5-1"><div class="section-header">
+    <div class="section-badge">۵</div>
+    <div>
+        <h1>Input &amp; Output در Python</h1>
+        <div class="meta">فصل ۵ · بخش ۱ از ۱</div>
+    </div>
+</div>
+
+<blockquote class="lesson-goal">
+<strong class="goal-title">هدف جلسه</strong>
+<p>در پایان این جلسه باید بتوانی:</p>
+<ol>
+<li>مفهوم <strong>Input</strong> و <strong>Output</strong> را توضیح بدهی.</li>
+<li>با <code>print()</code> اطلاعات را نمایش بدهی.</li>
+<li>با <code>input()</code> اطلاعات را از کاربر دریافت کنی.</li>
+<li>بدانی <code>input()</code> همیشه مقدار را به صورت <code>str</code> برمی‌گرداند.</li>
+<li>از <code>sep</code> و <code>end</code> برای کنترل خروجی استفاده کنی.</li>
+<li><code>input()</code>، Type Casting و Operatorها را برای ساخت برنامه‌های ساده ترکیب کنی.</li>
+</ol>
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">1. Input و Output چیست؟</h2>
+
+<p>تقریباً هر برنامه‌ای با داده کار می‌کند. این داده می‌تواند از کاربر وارد برنامه شود، در برنامه پردازش شود و نتیجه دوباره به کاربر نمایش داده شود.</p>
+
+<div class="code-container">
+<span class="code-label">مدل ذهنی</span>
+<div class="code-block no-prompt">User
+  │
+  │ Input
+  ▼
+Program
+  │
+  │ Processing
+  ▼
+Output
+  │
+  ▼
+User</div>
+</div>
+
+<p>در Python دو ابزار اصلی این جلسه:</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>ابزار</th>
+<th>وظیفه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input()</code></td>
+<td>دریافت اطلاعات از کاربر</td>
+</tr>
+<tr>
+<td><code>print()</code></td>
+<td>نمایش اطلاعات به کاربر</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>پس یک برنامه ساده معمولاً این الگو را دارد:</p>
+
+<div class="code-container">
+<span class="code-label">الگوی اصلی</span>
+<div class="code-block no-prompt">Input
+  ↓
+Processing
+  ↓
+Output</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">2. <code>print()</code> — نمایش اطلاعات</h2>
+
+<p>تابع <code>print()</code> برای نمایش اطلاعات در خروجی استفاده می‌شود.</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">print("Hello Python")
+print(10)
+print(10 + 5)</div>
+</div>
+
+<p>خروجی:</p>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">Hello Python
+10
+15</div>
+</div>
+
+<p>نکته مهم: داخل <code>print()</code> فقط متن قرار نمی‌گیرد؛ می‌توانیم عدد، Variable یا حتی یک عبارت را نیز قرار دهیم.</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">name = "Ali"
+age = 20
+
+print(name)
+print(age)
+print(age + 5)</div>
+</div>
+
+<p>Python ابتدا عبارت را ارزیابی می‌کند و سپس نتیجه را نمایش می‌دهد.</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">3. چاپ چند مقدار</h2>
+
+<p>می‌توانیم چند مقدار را داخل یک <code>print()</code> قرار دهیم:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">name = "Ali"
+age = 20
+
+print(name, age)</div>
+</div>
+
+<p>خروجی:</p>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">Ali 20</div>
+</div>
+
+<p>به صورت پیش‌فرض، Python بین مقادیر یک فاصله قرار می‌دهد.</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">print("Python", "is", "easy")</div>
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">Python is easy</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">4. <code>sep</code> و <code>end</code></h2>
+
+<p>دو پارامتر مهم <code>print()</code> برای کنترل شکل خروجی، <code>sep</code> و <code>end</code> هستند.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>پارامتر</th>
+<th>وظیفه</th>
+<th>مقدار پیش‌فرض</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sep</code></td>
+<td>جداکننده بین چند مقدار</td>
+<td><code>" "</code></td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>چیزی که در انتهای <code>print()</code> قرار می‌گیرد</td>
+<td><code>"
+"</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3><code>sep</code> — جداکننده بین مقادیر</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">print("2026", "09", "07", sep="-")</div>
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">2026-09-07</div>
+</div>
+
+<p>یعنی:</p>
+
+<div class="code-container">
+<span class="code-label">مدل ذهنی</span>
+<div class="code-block no-prompt">A sep B sep C</div>
+</div>
+
+<h3><code>end</code> — پایان <code>print()</code></h3>
+
+<p>به صورت پیش‌فرض، <code>print()</code> در انتها یک <code>"
+"</code> قرار می‌دهد؛ یعنی به خط بعد می‌رود.</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">print("Hello")
+print("Python")</div>
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">Hello
+Python</div>
+</div>
+
+<p>می‌توانیم این رفتار را تغییر دهیم:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">print("Hello", end=" ")
+print("Python")</div>
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">Hello Python</div>
+</div>
+
+<p>پس خیلی ساده به خاطر بسپار:</p>
+
+<div class="code-container">
+<span class="code-label">یادآوری</span>
+<div class="code-block no-prompt">sep → بین چند مقدار
+end → بعد از print()</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">5. <code>input()</code> — دریافت اطلاعات از کاربر</h2>
+
+<p>برای دریافت اطلاعات از کاربر از <code>input()</code> استفاده می‌کنیم.</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">name = input()</div>
+</div>
+
+<p>برنامه در اینجا منتظر می‌ماند تا کاربر چیزی وارد کند. مقدار واردشده در Variable قرار می‌گیرد.</p>
+
+<p>معمولاً بهتر است سؤال را نیز به کاربر نمایش دهیم:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">name = input("What is your name? ")
+
+print(name)</div>
+</div>
+
+<p>اگر کاربر <code>Ali</code> وارد کند، مقدار <code>name</code> برابر <code>"Ali"</code> خواهد بود.</p>
+
+<p>در نتیجه می‌توانیم اولین برنامه تعاملی خود را این‌طور بنویسیم:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">name = input("What is your name? ")
+
+print("Hello", name)</div>
+</div>
+
+<p>جریان برنامه:</p>
+
+<div class="code-container">
+<span class="code-label">Flow</span>
+<div class="code-block no-prompt">input()
+   ↓
+دریافت اطلاعات
+   ↓
+Variable
+   ↓
+print()
+   ↓
+نمایش نتیجه</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">6. نکته بسیار مهم: <code>input()</code> همیشه <code>str</code> برمی‌گرداند</h2>
+
+<p>این مهم‌ترین نکته این جلسه است:</p>
+
+<blockquote>
+<strong>مقدار برگشتی <code>input()</code> همیشه از نوع <code>str</code> است.</strong>
+</blockquote>
+
+<p>حتی اگر کاربر یک عدد وارد کند:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">age = input("Age: ")
+
+print(type(age))</div>
+</div>
+
+<p>اگر کاربر <code>20</code> وارد کند، مقدار واقعی:</p>
+
+<div class="code-container">
+<span class="code-label">Code</span>
+<div class="code-block no-prompt">"20"</div>
+</div>
+
+<p>است، نه:</p>
+
+<div class="code-container">
+<span class="code-label">Code</span>
+<div class="code-block no-prompt">20</div>
+</div>
+
+<p>بنابراین:</p>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">&lt;class 'str'&gt;</div>
+</div>
+
+<p>این موضوع زمانی مهم می‌شود که بخواهیم روی ورودی عملیات عددی انجام دهیم.</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">7. Input + Type Casting</h2>
+
+<p>در جلسه ۳ یاد گرفتیم که با Type Casting می‌توانیم نوع داده را تغییر دهیم.</p>
+
+<p>پس اگر ورودی ما باید عدد باشد، آن را هنگام دریافت تبدیل می‌کنیم.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>نوع داده موردنیاز</th>
+<th>روش دریافت</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>متن</td>
+<td><code>input()</code></td>
+</tr>
+<tr>
+<td>عدد صحیح</td>
+<td><code>int(input())</code></td>
+</tr>
+<tr>
+<td>عدد اعشاری</td>
+<td><code>float(input())</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>عدد صحیح</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">age = int(input("Age: "))
+
+print(age + 5)</div>
+</div>
+
+<p>اگر کاربر <code>20</code> وارد کند، ابتدا <code>input()</code> مقدار <code>"20"</code> را می‌دهد و سپس <code>int()</code> آن را به <code>20</code> تبدیل می‌کند.</p>
+
+<div class="code-container">
+<span class="code-label">Flow</span>
+<div class="code-block no-prompt">input()
+   ↓
+"20"
+   ↓
+int()
+   ↓
+20
+   ↓
+age + 5
+   ↓
+25</div>
+</div>
+
+<h3>عدد اعشاری</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">price = float(input("Price: "))
+
+print(price)</div>
+</div>
+
+<p>اگر کاربر <code>19.5</code> وارد کند، مقدار <code>price</code> از نوع <code>float</code> خواهد بود.</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">8. چرا Type Casting مهم است؟</h2>
+
+<p>فرض کن دو عدد از کاربر دریافت می‌کنیم:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">a = input()
+b = input()
+
+print(a + b)</div>
+</div>
+
+<p>اگر ورودی‌ها <code>10</code> و <code>20</code> باشند، خروجی:</p>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">1020</div>
+</div>
+
+<p>چون Python در واقع این عملیات را انجام داده است:</p>
+
+<div class="code-container">
+<span class="code-label">Concept</span>
+<div class="code-block no-prompt">"10" + "20"
+     ↓
+"1020"</div>
+</div>
+
+<p>این <strong>جمع عددی نیست</strong>؛ اتصال دو String است.</p>
+
+<p>اگر جمع عددی می‌خواهیم:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">a = int(input())
+b = int(input())
+
+print(a + b)</div>
+</div>
+
+<p>حالا:</p>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">30</div>
+</div>
+
+<div class="code-container">
+<span class="code-label">نکته کلیدی</span>
+<div class="code-block no-prompt">input() → String
+
+برای محاسبه عددی:
+int(input())
+یا
+float(input())</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">9. ترکیب Input + Casting + Operators</h2>
+
+<p>اینجا مطالب چند جلسه به یکدیگر متصل می‌شوند:</p>
+
+<div class="code-container">
+<span class="code-label">Connection</span>
+<div class="code-block no-prompt">Variables + Data Types
+        ↓
+Type Casting
+        ↓
+Operators
+        ↓
+Input / Output</div>
+</div>
+
+<p>مثلاً برنامه‌ای که یک عدد دریافت کرده و دو برابر آن را نمایش دهد:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">number = int(input("Enter a number: "))
+
+result = number * 2
+
+print(result)</div>
+</div>
+
+<p>اگر ورودی <code>7</code> باشد:</p>
+
+<div class="code-container">
+<span class="code-label">Flow</span>
+<div class="code-block no-prompt">"7"
+ ↓
+int()
+ ↓
+7
+ ↓
+7 * 2
+ ↓
+14
+ ↓
+print()</div>
+</div>
+
+<p>این الگو یکی از مهم‌ترین الگوهای برنامه‌های ساده Python است:</p>
+
+<div class="code-container">
+<span class="code-label">Pattern</span>
+<div class="code-block no-prompt">Input
+  ↓
+Convert
+  ↓
+Process
+  ↓
+Output</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">10. دریافت چند ورودی</h2>
+
+<p>یک برنامه می‌تواند چند ورودی از کاربر دریافت کند.</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">name = input("Name: ")
+age = int(input("Age: "))
+
+print("Name:", name)
+print("Age:", age)</div>
+</div>
+
+<p>در این مثال:</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>ورودی</th>
+<th>نوع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>نام</td>
+<td><code>str</code></td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td>سن</td>
+<td><code>int</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>نکته مهم این است که نوع داده را بر اساس <strong>نوع اطلاعاتی که می‌خواهیم پردازش کنیم</strong> انتخاب می‌کنیم.</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">11. ساخت خروجی خوانا</h2>
+
+<p>خروجی برنامه بهتر است برای کاربر واضح باشد.</p>
+
+<p>مثلاً:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">age = 20
+
+print(age)</div>
+</div>
+
+<p>کار می‌کند، اما مشخص نیست این عدد مربوط به چیست.</p>
+
+<p>بهتر:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">print("Your age is:", age)</div>
+</div>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">Your age is: 20</div>
+</div>
+
+<p>همچنین می‌توانیم چند مقدار را با <code>print()</code> ترکیب کنیم:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">name = "Ali"
+score = 18
+
+print("Name:", name, "Score:", score)</div>
+</div>
+
+<p>پس هدف فقط «چاپ کردن» نیست؛ خروجی باید <strong>خوانا و قابل‌فهم</strong> باشد.</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">🔄 Recall سریع</h2>
+
+<p>بدون نگاه کردن به درس جواب بده:</p>
+
+<ol>
+<li><code>input()</code> و <code>print()</code> چه کاری انجام می‌دهند؟</li>
+<li><code>input()</code> چه نوع داده‌ای برمی‌گرداند؟</li>
+<li>اگر کاربر <code>25</code> وارد کند، آیا مقدار آن <code>25</code> است یا <code>"25"</code>؟</li>
+<li>برای دریافت عدد صحیح چه می‌نویسیم؟</li>
+<li>برای دریافت عدد اعشاری چه می‌نویسیم؟</li>
+<li><code>sep</code> چه چیزی را کنترل می‌کند؟</li>
+<li><code>end</code> چه چیزی را کنترل می‌کند؟</li>
+<li>چرا <code>"5" + "3"</code> برابر <code>"53"</code> است؟</li>
+<li>الگوی کلی یک برنامه تعاملی ساده چیست؟</li>
+</ol>
+
+<p>اگر بتوانی این موارد را توضیح بدهی، هسته جلسه ۵ را یاد گرفته‌ای.</p>
+
+<hr class="lesson-divider">
+
+<h1 class="lesson-title section-scenario">سناریوی ترکیبی — فاکتور ساده فروشگاه</h1>
+
+<p>حالا تمام مطالب جلسه را در یک برنامه کوچک ترکیب کنیم.</p>
+
+<p>فروشگاه می‌خواهد:</p>
+
+<ul>
+<li>نام محصول را دریافت کند.</li>
+<li>قیمت محصول را دریافت کند.</li>
+<li>تعداد را دریافت کند.</li>
+<li>قیمت کل را محاسبه کند.</li>
+<li>نتیجه را نمایش دهد.</li>
+</ul>
+
+<h3>مرحله ۱ — دریافت نام محصول</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">product = input("Product name: ")</div>
+</div>
+
+<p>نام یک متن است، پس نیازی به Type Casting ندارد.</p>
+
+<h3>مرحله ۲ — دریافت قیمت</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">price = float(input("Price: "))</div>
+</div>
+
+<p>قیمت می‌تواند اعشاری باشد، بنابراین از <code>float()</code> استفاده می‌کنیم.</p>
+
+<h3>مرحله ۳ — دریافت تعداد</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">quantity = int(input("Quantity: "))</div>
+</div>
+
+<p>تعداد معمولاً یک عدد صحیح است.</p>
+
+<h3>مرحله ۴ — محاسبه</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">total = price * quantity</div>
+</div>
+
+<h3>مرحله ۵ — نمایش نتیجه</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">print("Product:", product)
+print("Total:", total)</div>
+</div>
+
+<h3>برنامه کامل</h3>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">product = input("Product name: ")
+price = float(input("Price: "))
+quantity = int(input("Quantity: "))
+
+total = price * quantity
+
+print("Product:", product)
+print("Total:", total)</div>
+</div>
+
+<p>اگر کاربر وارد کند:</p>
+
+<div class="code-container">
+<span class="code-label">Input</span>
+<div class="code-block no-prompt">Mouse
+15.5
+3</div>
+</div>
+
+<p>نتیجه:</p>
+
+<div class="code-container">
+<span class="code-label">Output</span>
+<div class="code-block no-prompt">Product: Mouse
+Total: 46.5</div>
+</div>
+
+<p>در این برنامه تمام مسیر جلسه را می‌بینیم:</p>
+
+<div class="code-container">
+<span class="code-label">Final Flow</span>
+<div class="code-block no-prompt">User Input
+    ↓
+input()
+    ↓
+Type Casting
+    ↓
+Variables
+    ↓
+Operator (*)
+    ↓
+Result
+    ↓
+print()
+    ↓
+User Output</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h1 class="lesson-title section-test">تست پایانی — ۷ سؤال</h1>
+
+<p>هر سؤال را ابتدا خودت حل کن، سپس گزینه را انتخاب کن تا پاسخ و توضیح نمایش داده شود.</p>
+
+<div class="quiz-card">
+<p>❓ سؤال ۱ — اگر کاربر در کد زیر مقدار <code>25</code> را وارد کند، نوع <code>age</code> چیست؟<br><code>age = input("Age: ")</code></p>
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>int</code></button>
+<button onclick="selectOption(this)">ب) <code>float</code></button>
+<button onclick="selectOption(this)">ج) <code>str</code></button>
+<button onclick="selectOption(this)">د) <code>bool</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>input()</code> همیشه مقدار ورودی را به صورت <code>str</code> برمی‌گرداند؛ بنابراین مقدار واقعی <code>"25"</code> است.</div>
+</div>
+
+<div class="quiz-card">
+<p>❓ سؤال ۲ — کدام گزینه برای دریافت یک عدد صحیح صحیح است؟</p>
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>age = input(int())</code></button>
+<button onclick="selectOption(this)">ب) <code>age = int(input())</code></button>
+<button onclick="selectOption(this)">ج) <code>age = str(input())</code></button>
+<button onclick="selectOption(this)">د) <code>age = input(int)</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br><code>input()</code> ابتدا مقدار را به صورت String دریافت می‌کند و <code>int()</code> آن را به عدد صحیح تبدیل می‌کند.</div>
+</div>
+
+<div class="quiz-card">
+<p>❓ سؤال ۳ — خروجی کد زیر چیست؟<br><code>print("A", "B", "C", sep="-")</code></p>
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>A B C</code></button>
+<button onclick="selectOption(this)">ب) <code>ABC</code></button>
+<button onclick="selectOption(this)">ج) <code>A-B-C</code></button>
+<button onclick="selectOption(this)">د) <code>A-B-C-</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>sep</code> جداکننده‌ای است که بین مقادیر <code>print()</code> قرار می‌گیرد.</div>
+</div>
+
+<div class="quiz-card">
+<p>❓ سؤال ۴ — خروجی کد زیر چیست؟<br><code>print("Hello", end=" ")<br>print("Python")</code></p>
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>Hello</code> و <code>Python</code> در دو خط</button>
+<button onclick="selectOption(this)">ب) <code>Hello Python</code></button>
+<button onclick="selectOption(this)">ج) <code>HelloPython</code></button>
+<button onclick="selectOption(this)">د) Error</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br><code>end=" "</code> باعث می‌شود بعد از <code>Hello</code> به خط بعد نرویم و یک فاصله قرار گیرد.</div>
+</div>
+
+<div class="quiz-card">
+<p>❓ سؤال ۵ — خروجی کد زیر چیست؟ اگر ورودی‌ها <code>10</code> و <code>20</code> باشند:<br><code>a = input()<br>b = input()<br>print(a + b)</code></p>
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>30</code></button>
+<button onclick="selectOption(this)">ب) <code>1020</code></button>
+<button onclick="selectOption(this)">ج) <code>10 20</code></button>
+<button onclick="selectOption(this)">د) Error</button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ب</strong><br>هر دو مقدار String هستند؛ بنابراین <code>"10" + "20"</code> برابر <code>"1020"</code> می‌شود.</div>
+</div>
+
+<div class="quiz-card">
+<p>❓ سؤال ۶ — اگر ورودی‌ها <code>12.5</code> و <code>4</code> باشند، خروجی چیست؟<br><code>price = float(input())<br>quantity = int(input())<br>total = price * quantity<br>print(total)</code></p>
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>16.5</code></button>
+<button onclick="selectOption(this)">ب) <code>50</code></button>
+<button onclick="selectOption(this)">ج) <code>50.0</code></button>
+<button onclick="selectOption(this)">د) <code>12.54</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br><code>12.5 × 4 = 50.0</code> و چون <code>price</code> از نوع <code>float</code> است، نتیجه نیز <code>50.0</code> است.</div>
+</div>
+
+<div class="quiz-card">
+<p>❓ سؤال ۷ — کدام کد سن کاربر را دریافت کرده و سن او را ۱۰ سال بعد نمایش می‌دهد؟</p>
+<div class="quiz-options">
+<button onclick="selectOption(this)">الف) <code>age = input("Age: ")<br>print(age + 10)</code></button>
+<button onclick="selectOption(this)">ب) <code>age = str(input("Age: "))<br>print(age + 10)</code></button>
+<button onclick="selectOption(this)">ج) <code>age = int(input("Age: "))<br>print(age + 10)</code></button>
+<button onclick="selectOption(this)">د) <code>age = float<br>print(age + 10)</code></button>
+</div>
+<div class="quiz-answer"><strong>✅ پاسخ: ج</strong><br>چون <code>input()</code> مقدار را به صورت String برمی‌گرداند، برای جمع عددی باید آن را به <code>int</code> تبدیل کنیم.</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">🎯 جمع‌بندی جلسه</h2>
+
+<p>در این جلسه یاد گرفتیم چگونه برنامه را از حالت کاملاً ثابت خارج کنیم و با کاربر تعامل داشته باشیم.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>مفهوم</th>
+<th>نکته اصلی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input()</code></td>
+<td>دریافت اطلاعات از کاربر</td>
+</tr>
+<tr>
+<td><code>print()</code></td>
+<td>نمایش اطلاعات</td>
+</tr>
+<tr>
+<td><code>input()</code></td>
+<td>همیشه <code>str</code> برمی‌گرداند</td>
+</tr>
+<tr>
+<td><code>int(input())</code></td>
+<td>دریافت عدد صحیح</td>
+</tr>
+<tr>
+<td><code>float(input())</code></td>
+<td>دریافت عدد اعشاری</td>
+</tr>
+<tr>
+<td><code>sep</code></td>
+<td>جداکننده بین مقادیر <code>print()</code></td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>مقدار قرارگرفته در انتهای <code>print()</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>مهم‌ترین الگوی این جلسه را حفظ کن:</p>
+
+<div class="code-container">
+<span class="code-label">Core Pattern</span>
+<div class="code-block no-prompt">Input
+  ↓
+Type Casting
+  ↓
+Variable
+  ↓
+Operator / Processing
+  ↓
+Result
+  ↓
+print()</div>
+</div>
+
+<p>مثلاً:</p>
+
+<div class="code-container">
+<span class="code-label">Python</span>
+<div class="code-block no-prompt">number = int(input("Number: "))
+result = number * 2
+print(result)</div>
+</div>
+
+<p>تا اینجا ابزارهای اصلی لازم برای ساخت برنامه‌های ساده را داریم. در <strong>جلسه ۶ — Strings</strong> وارد یکی از مهم‌ترین Data Typeهای Python می‌شویم و یاد می‌گیریم با متن‌ها کار کنیم: <strong>Indexing، Slicing، Methods و f-string</strong>.</p><div class="nav-buttons"><a data-reader href="../../../python/operators/exercises/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../python/input-output/exercises/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل Python">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../python-exercises/">تمرین</a>
+                <a href="../../../finall-quiz-python/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+
+<script src="../../../python/playground.js"></script>
+<script src="../../../python/reader.js"></script>
+</body>
+</html>

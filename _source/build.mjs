@@ -3,7 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const site = new URL('../', import.meta.url);
 const courses = {
     network: new URL('../_network/pages.mjs', import.meta.url),
-    lpic1: new URL('../_lpic1/pages.mjs', import.meta.url)
+    lpic1: new URL('../_lpic1/pages.mjs', import.meta.url),
+    python: new URL('../_python/pages.mjs', import.meta.url)
 };
 
 function renderTemplate(template, fields) {

@@ -1,0 +1,1369 @@
+
+        /* ===== متغیرهای CSS ===== */
+        :root {
+            --primary: #306998;
+            --primary-hover: #1d4b6e;
+            --primary-soft: #d1e0f0;
+            --primary-glow: rgba(48, 105, 152, 0.25);
+            --link: #245f96;
+            --link-hover: #17466f;
+
+            --bg-body: #f5f7fa;
+            --bg-card: #ffffff;
+            --bg-navbar: rgba(255, 255, 255, 0.92);
+            --bg-code: #1e293b;
+            --bg-toc-hover: #eef4fb;
+
+            --text-main: #2d3748;
+            --text-heading: #1a202c;
+            --text-muted: #4a5568;
+
+            --border: #e2e8f0;
+            --shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+            --radius: 14px;
+            --radius-sm: 10px;
+
+            --note-bg: #e6ffed;
+            --note-border: #2b8a3e;
+            --important-bg: #e3f2fd;
+            --important-border: #1976d2;
+            --warning-bg: #fff8e1;
+            --warning-border: #f57c00;
+
+            --code-text: #e2e8f0;
+            --terminal-green: #8ae234;
+            --sidebar-width: 300px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #4d8dc7;
+            --primary-hover: #5fa3d9;
+            --primary-soft: rgba(77, 141, 199, 0.15);
+            --primary-glow: rgba(77, 141, 199, 0.25);
+            --link: #7fc4ff;
+            --link-hover: #a9d9ff;
+
+            --bg-body: #1a1e26;
+            --bg-card: #242a36;
+            --bg-navbar: rgba(30, 34, 44, 0.95);
+            --bg-code: #0f131a;
+            --bg-toc-hover: rgba(77, 141, 199, 0.12);
+
+            --text-main: #e2e8f0;
+            --text-heading: #f0f4fa;
+            --text-muted: #a0aec0;
+
+            --border: #3a4050;
+            --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+
+            --note-bg: rgba(43, 138, 62, 0.15);
+            --note-border: #5fbf7a;
+            --important-bg: rgba(25, 118, 210, 0.15);
+            --important-border: #64b5f6;
+            --warning-bg: rgba(245, 124, 0, 0.15);
+            --warning-border: #ffb74d;
+
+            --code-text: #e2e8f0;
+        }
+
+        /* ===== ریست و پایه ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 16.5px;
+            padding-top: 64px;
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+            max-width: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== نوار بالا ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--bg-navbar);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+            z-index: 1000;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+        .nav-spacer {
+            flex: 1;
+        }
+        .theme-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+        .theme-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ===== نوار پیشرفت ===== */
+        .progress-track {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: transparent;
+            z-index: 999;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #7ab7e0);
+            width: 0%;
+            transition: width 0.15s;
+        }
+
+        /* ===== سایدبار ===== */
+        .sidebar {
+            position: fixed;
+            top: 60px;
+            right: 0;
+            width: var(--sidebar-width);
+            height: calc(100vh - 60px);
+            background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            overflow-y: auto;
+            z-index: 900;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s, border-color 0.3s;
+            box-shadow: -4px 0 24px rgba(0, 0, 0, 0.04);
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg-card);
+            z-index: 2;
+        }
+        .sidebar-header h3 {
+            font-size: 1rem;
+            color: var(--text-heading);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sidebar-header h3 i {
+            color: var(--primary);
+        }
+        .sidebar-close {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .sidebar-close:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        /* ===== فهرست مطالب ===== */
+        .toc {
+            padding: 8px 0 30px;
+        }
+        .toc-chapter {
+            border-bottom: 1px solid var(--border);
+        }
+        .toc-chapter:last-child {
+            border-bottom: none;
+        }
+        .toc-chapter summary {
+            padding: 12px 14px;
+            font-weight: 600;
+            color: var(--text-heading);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: background 0.15s;
+            user-select: none;
+            font-size: 0.92rem;
+            line-height: 1.4;
+            border-radius: 0;
+        }
+        .toc-chapter summary::-webkit-details-marker {
+            display: none;
+        }
+        .toc-chapter summary::after {
+            content: '\f107';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            margin-right: auto;
+            margin-top: 2px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: transform 0.25s;
+            flex-shrink: 0;
+        }
+        .toc-chapter[open] summary::after {
+            transform: rotate(180deg);
+        }
+        .toc-chapter summary:hover {
+            background: var(--bg-toc-hover);
+        }
+        .toc-chapter[open]>summary {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+        .chapter-num {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .toc-sections {
+            list-style: none;
+            padding: 0 0 8px 0;
+            margin: 0;
+            background: var(--bg-body);
+        }
+        .toc-sections li a {
+            display: block;
+            padding: 8px 14px 8px 48px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.15s;
+            border-right: 3px solid transparent;
+            line-height: 1.45;
+        }
+        .toc-sections li a:hover {
+            color: var(--primary);
+            background: var(--bg-toc-hover);
+        }
+        .toc-sections li a.active {
+            color: var(--primary);
+            background: var(--primary-soft);
+            border-right-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .toc-practice {
+            display: block;
+            padding: 0;
+            margin-top: 2px;
+            font-size: 0.83rem;
+            line-height: 1.45;
+        }
+
+        .toc-practice a {
+            display: block;
+            padding: 8px 14px 10px 48px;
+            color: var(--link);
+            text-decoration: none;
+            border-right: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .toc-practice a:hover {
+            color: var(--link-hover);
+            background: var(--primary-soft);
+            border-right-color: var(--primary);
+        }
+
+        .toc-practice i {
+            color: inherit;
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+
+        /* ===== دکمه باز کردن سایدبار ===== */
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            font-size: 1.25rem;
+            box-shadow: 0 6px 20px var(--primary-glow);
+            z-index: 950;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .sidebar-toggle:hover {
+            background: var(--primary-hover);
+            transform: scale(1.05);
+        }
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 850;
+            backdrop-filter: blur(2px);
+        }
+        .sidebar-overlay.open {
+            display: block;
+        }
+
+        /* ===== محتوای اصلی ===== */
+        .main {
+            max-width: 820px;
+            margin: 0 auto;
+            margin-right: calc(var(--sidebar-width) + 24px);
+            padding: 32px 24px 80px;
+            transition: margin 0.3s;
+            min-width: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+        .section {
+            display: none;
+            animation: fadeIn 0.35s ease;
+            max-width: 100%;
+            min-width: 0;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== هدر بخش ===== */
+        .section-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+        }
+        .section-badge {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+        .section-header h1 {
+            font-size: 1.3rem;
+            color: var(--text-heading);
+            margin-bottom: 3px;
+            line-height: 1.4;
+        }
+        .section-header .meta {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        /* ===== تایپوگرافی ===== */
+        h2 {
+            color: var(--text-heading);
+            font-size: 1.25rem;
+            margin: 32px 0 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        h3 {
+            color: var(--text-heading);
+            font-size: 1.05rem;
+            margin: 20px 0 8px;
+        }
+
+        .lesson-title {
+            color: var(--text-heading);
+            margin-top: 30px;
+        }
+        p {
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+        strong {
+            color: var(--text-heading);
+        }
+
+        /* ===== تمرینات فصل ===== */
+        .exercise-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.65);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+
+        .exercise-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .exercise-modal-content {
+            position: relative;
+            width: min(420px, 100%);
+            padding: 32px 24px;
+            text-align: center;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .exercise-modal-close {
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .exercise-modal-icon {
+            color: var(--primary);
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .exercise-modal-content h2 {
+            margin: 0 0 8px;
+            color: var(--text-heading);
+        }
+
+        .exercise-modal-chapter {
+            margin: 0 0 18px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .exercise-modal-message {
+            margin: 0;
+            color: var(--link);
+            font-weight: 600;
+        }
+
+        /* ===== لینک‌ها ===== */
+        a {
+            color: var(--link);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 2px;
+            transition: color 0.15s, background 0.15s;
+        }
+
+        a:hover {
+            color: var(--link-hover);
+        }
+
+        /* لینک‌های فهرست ظاهر اختصاصی خودشان را حفظ می‌کنند */
+        .toc-sections li a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .toc-sections li a:hover,
+        .toc-sections li a.active {
+            color: var(--primary);
+        }
+        ul,
+        ol {
+            margin: 10px 0 18px;
+            padding-right: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        blockquote {
+            background: var(--primary-soft);
+            border-right: 4px solid var(--primary);
+            padding: 14px 18px;
+            margin: 20px 0;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            color: var(--text-heading);
+            font-style: italic;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        /* ===== جعبه‌های اطلاعاتی ===== */
+        .box {
+            display: flex;
+            gap: 14px;
+            padding: 16px 18px;
+            border-radius: var(--radius-sm);
+            margin: 22px 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            max-width: 100%;
+            min-width: 0;
+            overflow-wrap: break-word;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .box>div {
+            min-width: 0;
+            flex: 1;
+            overflow-wrap: break-word;
+        }
+        .box i {
+            font-size: 1.3rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .box strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+        .box.note {
+            background: var(--note-bg);
+            border-color: var(--note-border);
+        }
+        .box.note i,
+        .box.note strong {
+            color: var(--note-border);
+        }
+        .box.important {
+            background: var(--important-bg);
+            border-color: var(--important-border);
+        }
+        .box.important i,
+        .box.important strong {
+            color: var(--important-border);
+        }
+        .box.warning {
+            background: var(--warning-bg);
+            border-color: var(--warning-border);
+        }
+        .box.warning i,
+        .box.warning strong {
+            color: var(--warning-border);
+        }
+
+        /* ===== کد ===== */
+        .code-container {
+            position: relative;
+            margin: 24px 0;
+            max-width: 100%;
+            min-width: 0;
+            width: 100%;
+        }
+        .code-label {
+            position: absolute;
+            top: -11px;
+            left: 14px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 14px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            z-index: 1;
+            letter-spacing: 0.3px;
+        }
+        .code-block {
+            background: var(--bg-code);
+            color: var(--code-text);
+            padding: 28px 18px 18px;
+            border-radius: var(--radius-sm);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            white-space: pre;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            max-width: 100%;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            -webkit-overflow-scrolling: touch;
+            transition: background 0.3s, border-color 0.3s;
+            line-height: 1.6;
+        }
+        .code-block::before {
+            content: '>>> ';
+            color: var(--terminal-green);
+        }
+        .code-block.no-prompt::before {
+            content: none;
+        }
+
+        /* ===== جدول ===== */
+        .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 22px 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+            font-size: 0.93rem;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            min-width: 0;
+        }
+        th,
+        td {
+            border: 1px solid var(--border);
+            padding: 11px 14px;
+            text-align: right;
+            vertical-align: top;
+        }
+        th {
+            background: var(--primary-soft);
+            color: var(--text-heading);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        tr:hover td {
+            background: var(--bg-body);
+        }
+        td code {
+            white-space: nowrap;
+        }
+
+        /* ===== جمع‌بندی ===== */
+        .summary-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            margin: 24px 0;
+            box-shadow: var(--shadow);
+            max-width: 100%;
+            min-width: 0;
+            overflow-wrap: break-word;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .summary-box h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        /* ===== کوئیز ===== */
+        .quiz-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            margin: 28px 0 16px;
+            box-shadow: var(--shadow);
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .quiz-card>p {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-heading);
+            margin-bottom: 16px;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .quiz-options button {
+            background: var(--bg-body);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            text-align: right;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .quiz-options button:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+        }
+        .quiz-options button.selected {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 600;
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+        .quiz-answer {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: var(--note-bg);
+            border-radius: var(--radius-sm);
+            border-right: 4px solid var(--note-border);
+            color: var(--text-heading);
+            font-size: 0.95rem;
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .quiz-answer.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        /* ===== ویرایشگر پایتون (Playground) ===== */
+        .python-playground {
+            margin: 24px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+            background: #1e1e2e;
+            border: 1px solid #313244;
+            direction: ltr;
+            max-width: 100%;
+        }
+        .playground-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #181825;
+            padding: 10px 14px;
+            border-bottom: 1px solid #313244;
+            flex-wrap: wrap;
+        }
+        .playground-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cdd6f4;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .playground-title i {
+            color: #89b4fa;
+        }
+        .playground-status {
+            font-size: 12px;
+            color: #a6adc8;
+            font-family: 'JetBrains Mono', monospace;
+            margin-right: auto;
+            margin-left: 8px;
+        }
+        .playground-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .playground-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            border-radius: 7px;
+            padding: 6px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.18s;
+            line-height: 1.3;
+        }
+        .playground-btn.run {
+            background: #89b4fa;
+            color: #1e1e2e;
+        }
+        .playground-btn.run:hover {
+            background: #b4befe;
+        }
+        .playground-btn.run:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .playground-btn.clear {
+            background: #313244;
+            color: #cdd6f4;
+        }
+        .playground-btn.clear:hover {
+            background: #45475a;
+        }
+        .playground-editor-wrap {
+            position: relative;
+            min-height: 180px;
+            max-height: 360px;
+            overflow: auto;
+        }
+        .python-playground .CodeMirror {
+            height: 220px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            line-height: 1.55;
+            direction: ltr;
+            text-align: left;
+            background: #1e1e2e !important;
+        }
+        .python-playground .CodeMirror-scroll {
+            min-height: 180px;
+        }
+        .python-playground .CodeMirror-gutters {
+            background: #181825 !important;
+            border-right: 1px solid #313244;
+        }
+        .python-playground .CodeMirror-linenumber {
+            color: #6c7086;
+        }
+        .playground-output {
+            background: #11111b;
+            color: #a6adc8;
+            padding: 12px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13.5px;
+            min-height: 72px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            border-top: 1px solid #313244;
+            direction: ltr;
+            text-align: left;
+            line-height: 1.5;
+        }
+        .playground-output.error {
+            color: #f38ba8;
+        }
+        .playground-output.success {
+            color: #a6e3a1;
+        }
+        .playground-output.loading {
+            color: #f9e2af;
+        }
+        .playground-hint {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+
+        /* ===== تمرین‌های تعاملی ===== */
+        .exercise-card {
+            margin: 26px 0;
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        .exercise-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+        .exercise-head small { display:block; color:var(--text-muted); font-size:.86rem; margin-top:2px; }
+        .exercise-num { width:34px; height:34px; border-radius:10px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0; }
+        .solution-toggle { border:1px solid var(--border); background:var(--primary-soft); color:var(--primary); padding:9px 14px; border-radius:9px; font-family:inherit; cursor:pointer; font-weight:600; }
+        .solution-toggle:hover { background:var(--primary); color:#fff; }
+        .exercise-solution { display:none; margin-top:12px; padding:14px 16px; border-right:4px solid var(--note-border); background:var(--note-bg); border-radius:var(--radius-sm); }
+        .exercise-solution.show { display:block; animation:fadeIn .25s ease; }
+        .exercise-solution pre { margin:10px 0 0; direction:ltr; text-align:left; white-space:pre-wrap; font-family:'JetBrains Mono',monospace; font-size:.9rem; }
+        .lesson-divider { border:0; border-top:1px solid var(--border); margin:32px 0; }
+
+        /* ===== placeholder ===== */
+        .placeholder {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 48px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px dashed var(--border);
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .placeholder i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+            opacity: 0.7;
+            display: block;
+        }
+
+        /* ===== دکمه‌های ناوبری ===== */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            gap: 12px;
+        }
+        .nav-btn {
+            padding: 11px 22px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 4px 14px var(--primary-glow);
+        }
+        .nav-btn:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--primary-glow);
+        }
+        .nav-btn:disabled {
+            background: var(--border);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* ===== ریسپانسیو ===== */
+        @media (max-width: 1000px) {
+            .sidebar {
+                transform: translateX(100%);
+                top: 0;
+                height: 100vh;
+                width: 310px;
+                max-width: 88vw;
+                border-left: none;
+                box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+                -webkit-overflow-scrolling: touch;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .sidebar-close {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .sidebar-toggle {
+                display: flex;
+            }
+            .sidebar-overlay.open {
+                display: block;
+            }
+            .main {
+                margin-right: 0 !important;
+                padding: 20px 14px 100px;
+                max-width: 100%;
+                width: 100%;
+                overflow-x: hidden;
+            }
+            body {
+                padding-top: 56px;
+                font-size: 15.5px;
+                line-height: 1.8;
+            }
+            .navbar {
+                height: 56px;
+                padding: 0 14px;
+                gap: 10px;
+            }
+            .progress-track {
+                top: 56px;
+            }
+            .brand span {
+                display: none;
+            }
+            .section-header {
+                padding: 14px 14px;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+            .section-badge {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+            .section-header h1 {
+                font-size: 1.1rem;
+                line-height: 1.45;
+                word-break: break-word;
+            }
+            .section-header .meta {
+                font-size: 0.8rem;
+            }
+            h2 {
+                font-size: 1.08rem;
+            }
+            h3 {
+                font-size: 0.98rem;
+            }
+            .code-block {
+                font-size: 0.78rem;
+                padding: 24px 12px 14px;
+                white-space: pre;
+                overflow-x: auto;
+                overflow-y: hidden;
+                max-width: 100%;
+                min-width: 0;
+                -webkit-overflow-scrolling: touch;
+            }
+            .code-label {
+                font-size: 0.68rem;
+                left: 10px;
+            }
+            .table-wrap {
+                margin: 16px -4px;
+                border-radius: 8px;
+            }
+            table {
+                font-size: 0.82rem;
+                min-width: 420px;
+            }
+            th,
+            td {
+                padding: 8px 10px;
+            }
+            .box {
+                padding: 12px 12px;
+                gap: 10px;
+            }
+            .box i {
+                font-size: 1.15rem;
+            }
+            .quiz-card {
+                padding: 16px;
+            }
+            .quiz-options button {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            .nav-buttons {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.88rem;
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            .summary-box {
+                padding: 14px 14px;
+            }
+            blockquote {
+                padding: 12px 14px;
+            }
+            .code-container {
+                max-width: 100%;
+            }
+            .python-playground {
+                margin: 18px 0;
+                border-radius: 10px;
+            }
+            .playground-header {
+                padding: 8px 10px;
+                gap: 8px;
+            }
+            .playground-title {
+                font-size: 12px;
+            }
+            .playground-status {
+                font-size: 11px;
+                width: 100%;
+                margin: 4px 0 0;
+                order: 3;
+            }
+            .playground-btn {
+                padding: 5px 11px;
+                font-size: 12px;
+            }
+            .python-playground .CodeMirror {
+                height: 190px;
+                font-size: 13px;
+            }
+            .playground-output {
+                font-size: 12.5px;
+                padding: 10px 12px;
+                min-height: 60px;
+                max-height: 160px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar-toggle {
+                bottom: 18px;
+                left: 18px;
+                width: 48px;
+                height: 48px;
+            }
+            .main {
+                padding: 14px 10px 100px;
+            }
+            body {
+                font-size: 15px;
+            }
+            .section-header h1 {
+                font-size: 1.02rem;
+            }
+            .python-playground .CodeMirror {
+                height: 170px;
+                font-size: 12.5px;
+            }
+            .playground-btn {
+                padding: 5px 9px;
+                font-size: 11.5px;
+            }
+            .playground-title span {
+                display: none;
+            }
+            .code-block {
+                font-size: 0.72rem;
+                padding: 22px 10px 12px;
+            }
+            table {
+                font-size: 0.78rem;
+                min-width: 360px;
+            }
+            th,
+            td {
+                padding: 7px 8px;
+            }
+            .nav-btn {
+                font-size: 0.84rem;
+                padding: 9px 12px;
+            }
+        }
+
+
+.lesson-goal{margin:1.25rem 0 1.75rem;padding:1rem 1.25rem;border-right:4px solid var(--primary,#6366f1);border-radius:10px;background:rgba(99,102,241,.06)}
+.lesson-goal .goal-title{display:block;margin-bottom:.55rem;font-size:1.08rem}
+.lesson-goal p{margin:0 0 .55rem}.lesson-goal ol{margin:.25rem 0 0;padding-right:1.35rem}.lesson-goal li{margin:.35rem 0}
+.section-model,.section-practice,.section-troubleshoot,.section-scenario,.section-test{padding:.7rem .9rem;margin-top:1.8rem;border-radius:9px;border-right:4px solid currentColor;background:rgba(127,127,127,.06)}
+
+
+/* ===== Syntax Highlighting for static lesson code blocks (Highlight.js) ===== */
+.code-block.hljs-processed {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    overflow: visible !important;
+    color: inherit;
+}
+.code-block.hljs-processed::before {
+    content: none !important;
+}
+.code-block.hljs-processed > pre.hljs,
+.code-container pre.hljs {
+    margin: 0;
+    padding: 28px 18px 18px;
+    background: #1e1e2e !important; /* match atom-one-dark / VS Code dark */
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+    white-space: pre;
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    line-height: 1.6;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+}
+.code-block.hljs-processed > pre.hljs code,
+.code-container pre.hljs code {
+    background: transparent !important;
+    padding: 0 !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    white-space: pre;
+    direction: ltr;
+}
+@media (max-width: 1000px) {
+    .code-block.hljs-processed > pre.hljs,
+    .code-container pre.hljs {
+        font-size: 0.78rem;
+        padding: 24px 12px 14px;
+    }
+}
+@media (max-width: 480px) {
+    .code-block.hljs-processed > pre.hljs,
+    .code-container pre.hljs {
+        font-size: 0.72rem;
+        padding: 22px 10px 12px;
+    }
+}
+
+a.nav-btn { text-decoration: none; }
+.course-index-link { display: block; padding: 10px 14px; color: var(--text-main); }
+.chapter-list { display: grid; gap: 9px; }
+.chapter-row, .lesson-index {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+}
+.chapter-row { position: relative; }
+.chapter-start, .lesson-index a, .chapter-row summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    min-height: 48px;
+    color: var(--text-heading);
+    text-decoration: none;
+    font-size: .9rem;
+    border-radius: 10px;
+}
+.chapter-start { margin-inline-end: 6rem; font-weight: 600; min-height: 56px; }
+.chapter-row summary {
+    position: absolute;
+    inset-inline-end: 4px;
+    top: 4px;
+    width: calc(6rem - 4px);
+    justify-content: center;
+    cursor: pointer;
+    list-style: none;
+    font-size: .8rem;
+    padding: 4px;
+    color: var(--text-muted);
+}
+.chapter-row summary::-webkit-details-marker { display: none; }
+.chapter-row summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 0 2px 2px;
+    transform: translateY(-2px) rotate(-45deg);
+}
+.chapter-row details[open] summary::after { transform: translateY(2px) rotate(135deg); }
+.chapter-row details[open] summary, .chapter-row summary:hover,
+.chapter-start:hover, .lesson-index a:hover { background: var(--primary-soft); }
+.lesson-index { list-style: none; padding: 0; margin: 0; }
+.chapter-row .lesson-index { border: 0; border-top: 1px solid var(--border); border-radius: 0; }
+.lesson-index li { margin: 0; }
+.lesson-index li + li { border-top: 1px solid var(--border); }
+.lesson-index span { color: var(--text-muted); min-width: 1.5rem; text-align: center; }
+.lesson-index bdi { overflow-wrap: anywhere; }
+.chapter-about { display: block; padding: 10px 16px; color: var(--text-muted); font-size: .85rem; }
+@media (max-width: 480px) {
+    .chapter-start { font-size: .83rem; gap: 7px; padding-inline: 8px; }
+}

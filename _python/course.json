@@ -1,0 +1,523 @@
+[
+  {
+    "id": "ch1",
+    "title": "Introduction & Install",
+    "en": "Intro & Install",
+    "badge": "۱",
+    "sections": [
+      {
+        "id": "ch1-1",
+        "title": "آشنایی با Python، کاربردها، نصب Python، Interpreter، اجرای کد و REPL، VS Code، افزونه Python و اجرای اولین برنامه",
+        "slug": "install-python",
+        "seoTitle": "نصب پایتون و اجرای اولین برنامه با VS Code",
+        "description": "نصب پایتون و اجرای اولین برنامه با VS Code را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch1",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ شروع برنامه نویسی پایتون",
+        "description": "تمرین های فصل شروع برنامه نویسی پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "introduction",
+    "seoTitle": "شروع برنامه نویسی پایتون",
+    "description": "در این فصل از جزوه پایتون با نصب پایتون، آماده سازی VS Code و اجرای اولین برنامه آشنا می شوید."
+  },
+  {
+    "id": "ch2",
+    "title": "Variables & Data Types",
+    "en": "Variables & Data Types",
+    "badge": "۲",
+    "sections": [
+      {
+        "id": "ch2-1",
+        "title": "Variables، قوانین نام‌گذاری و Data Types — int، float، str، bool و None",
+        "slug": "variables-data-types",
+        "seoTitle": "متغیرها و انواع داده int، float، str و bool در پایتون",
+        "description": "متغیرها و انواع داده int، float، str و bool در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch2",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ متغیرها و انواع داده در پایتون",
+        "description": "تمرین های فصل متغیرها و انواع داده در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "variables-types",
+    "seoTitle": "متغیرها و انواع داده در پایتون",
+    "description": "در این فصل از جزوه پایتون با تعریف متغیر، نام گذاری و انواع داده پایه آشنا می شوید."
+  },
+  {
+    "id": "ch3",
+    "title": "Type Casting",
+    "en": "Type Casting",
+    "badge": "۳",
+    "sections": [
+      {
+        "id": "ch3-1",
+        "title": "Type Casting و تبدیل انواع داده + ترکیب Variables و Type Casting در برنامه‌های ساده",
+        "slug": "convert-types",
+        "seoTitle": "تبدیل نوع داده با int، float و str در پایتون",
+        "description": "تبدیل نوع داده با int، float و str در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch3",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ تبدیل نوع داده در پایتون",
+        "description": "تمرین های فصل تبدیل نوع داده در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "type-casting",
+    "seoTitle": "تبدیل نوع داده در پایتون",
+    "description": "در این فصل از جزوه پایتون با تبدیل رشته و عدد و استفاده از تبدیل نوع در برنامه های ساده آشنا می شوید."
+  },
+  {
+    "id": "ch4",
+    "title": "Operators",
+    "en": "Operators",
+    "badge": "۴",
+    "sections": [
+      {
+        "id": "ch4-1",
+        "title": "Arithmetic، Assignment، Comparison، Logical، Membership و Identity Operators",
+        "slug": "operator-types",
+        "seoTitle": "انواع عملگرهای محاسباتی، مقایسه ای و منطقی در پایتون",
+        "description": "انواع عملگرهای محاسباتی، مقایسه ای و منطقی در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch4",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ عملگرهای پایتون",
+        "description": "تمرین های فصل عملگرهای پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "operators",
+    "seoTitle": "عملگرهای پایتون",
+    "description": "در این فصل از جزوه پایتون با عملگرهای محاسباتی، مقایسه ای، منطقی و عضویت آشنا می شوید."
+  },
+  {
+    "id": "ch5",
+    "title": "Input & Output",
+    "en": "Input & Output",
+    "badge": "۵",
+    "sections": [
+      {
+        "id": "ch5-1",
+        "title": "print()، input()، sep، end و ترکیب Input، Output و Type Casting",
+        "slug": "input-print",
+        "seoTitle": "دریافت ورودی با input و نمایش خروجی با print",
+        "description": "دریافت ورودی با input و نمایش خروجی با print را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch5",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ ورودی و خروجی پایتون",
+        "description": "تمرین های فصل ورودی و خروجی پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "input-output",
+    "seoTitle": "ورودی و خروجی پایتون",
+    "description": "در این فصل از جزوه پایتون با خواندن ورودی کاربر، چاپ و قالب بندی خروجی آشنا می شوید."
+  },
+  {
+    "id": "ch6",
+    "title": "Strings",
+    "en": "Strings",
+    "badge": "۶",
+    "sections": [
+      {
+        "id": "ch6-1",
+        "title": "String، Indexing، Slicing، String Methods و String Formatting با f-string",
+        "slug": "string-methods",
+        "seoTitle": "آموزش رشته، برش و متدهای رشته در پایتون",
+        "description": "آموزش رشته، برش و متدهای رشته در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch6",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ رشته ها در پایتون",
+        "description": "تمرین های فصل رشته ها در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "strings",
+    "seoTitle": "رشته ها در پایتون",
+    "description": "در این فصل از جزوه پایتون با برش رشته، متدهای متنی و قالب بندی آشنا می شوید."
+  },
+  {
+    "id": "ch7",
+    "title": "Data Structures",
+    "en": "Data Structures",
+    "badge": "۷",
+    "sections": [
+      {
+        "id": "ch7-1",
+        "title": "List — ساخت، دسترسی، تغییر و متدهای مهم",
+        "slug": "lists",
+        "seoTitle": "آموزش لیست و متدهای آن در پایتون",
+        "description": "آموزش لیست و متدهای آن در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch7-2",
+        "title": "Tuple، Set و Unpacking + مقایسه کاربردهای Tuple، Set و List",
+        "slug": "tuples-sets",
+        "seoTitle": "تاپل، مجموعه و باز کردن مقادیر در پایتون",
+        "description": "تاپل، مجموعه و باز کردن مقادیر در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch7-3",
+        "title": "Dictionary — ساخت، دسترسی، تغییر و متدهای مهم + Nested Data Structures",
+        "slug": "dictionaries",
+        "seoTitle": "دیکشنری و ساختمان داده تودرتو در پایتون",
+        "description": "دیکشنری و ساختمان داده تودرتو در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch7-4",
+        "title": "جمع‌بندی Data Structures — انتخاب و کار با List، Tuple، Set و Dictionary",
+        "slug": "review",
+        "seoTitle": "مرور و مقایسه ساختمان داده های پایتون",
+        "description": "مرور و مقایسه ساختمان داده های پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch7",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ ساختمان داده در پایتون",
+        "description": "تمرین های فصل ساختمان داده در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "data-structures",
+    "seoTitle": "ساختمان داده در پایتون",
+    "description": "در این فصل از جزوه پایتون با کار با لیست، تاپل، مجموعه و دیکشنری آشنا می شوید."
+  },
+  {
+    "id": "ch8",
+    "title": "Control Flow: Conditionals",
+    "en": "Conditionals",
+    "badge": "۸",
+    "sections": [
+      {
+        "id": "ch8-1",
+        "title": "if، elif، else، شرط‌های ترکیبی و Nested Conditions",
+        "slug": "if-elif-else",
+        "seoTitle": "شرط گذاری با if، elif و else در پایتون",
+        "description": "شرط گذاری با if، elif و else در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch8-2",
+        "title": "حل مسئله با شرط‌ها و تمرین‌های ترکیبی",
+        "slug": "conditional-problems",
+        "seoTitle": "حل مسئله با شرط های ترکیبی در پایتون",
+        "description": "حل مسئله با شرط های ترکیبی در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch8",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ شرط ها و تصمیم گیری در پایتون",
+        "description": "تمرین های فصل شرط ها و تصمیم گیری در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "conditionals",
+    "seoTitle": "شرط ها و تصمیم گیری در پایتون",
+    "description": "در این فصل از جزوه پایتون با ساختار if، شرط های چند شاخه و حل مسئله آشنا می شوید."
+  },
+  {
+    "id": "ch9",
+    "title": "Control Flow: Loops",
+    "en": "Loops",
+    "badge": "۹",
+    "sections": [
+      {
+        "id": "ch9-1",
+        "title": "while و کاربردهای آن",
+        "slug": "while",
+        "seoTitle": "آموزش حلقه while در پایتون",
+        "description": "آموزش حلقه while در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch9-2",
+        "title": "for، range() و enumerate()",
+        "slug": "for-range",
+        "seoTitle": "حلقه for و توابع range و enumerate در پایتون",
+        "description": "حلقه for و توابع range و enumerate در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch9-3",
+        "title": "break، continue، pass، Nested Loops و zip()",
+        "slug": "loop-control",
+        "seoTitle": "کنترل حلقه با break و continue و پیمایش با zip",
+        "description": "کنترل حلقه با break و continue و پیمایش با zip را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch9",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ حلقه ها در پایتون",
+        "description": "تمرین های فصل حلقه ها در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "loops",
+    "seoTitle": "حلقه ها در پایتون",
+    "description": "در این فصل از جزوه پایتون با تکرار با while و for و کنترل اجرای حلقه آشنا می شوید."
+  },
+  {
+    "id": "ch10",
+    "title": "Functions",
+    "en": "Functions",
+    "badge": "۱۰",
+    "sections": [
+      {
+        "id": "ch10-1",
+        "title": "تعریف Function، Parameters، Arguments و return",
+        "slug": "define-functions",
+        "seoTitle": "تعریف تابع، پارامتر و return در پایتون",
+        "description": "تعریف تابع، پارامتر و return در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch10-2",
+        "title": "انواع Arguments، Variable Scope — Local و Global و طراحی توابع کاربردی",
+        "slug": "arguments-scope",
+        "seoTitle": "آرگومان ها و محدوده متغیرها در توابع پایتون",
+        "description": "آرگومان ها و محدوده متغیرها در توابع پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch10",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ توابع در پایتون",
+        "description": "تمرین های فصل توابع در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "functions",
+    "seoTitle": "توابع در پایتون",
+    "description": "در این فصل از جزوه پایتون با تعریف تابع، آرگومان، مقدار بازگشتی و محدوده متغیر آشنا می شوید."
+  },
+  {
+    "id": "ch11",
+    "title": "Lambda & Comprehensions",
+    "en": "Lambda & Comprehensions",
+    "badge": "۱۱",
+    "sections": [
+      {
+        "id": "ch11-1",
+        "title": "List، Set و Dictionary Comprehension",
+        "slug": "comprehensions",
+        "seoTitle": "ساخت لیست، مجموعه و دیکشنری با کامپرهنشن",
+        "description": "ساخت لیست، مجموعه و دیکشنری با کامپرهنشن را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch11-2",
+        "title": "Lambda، map()، filter() و sorted()",
+        "slug": "lambda",
+        "seoTitle": "تابع lambda و توابع map، filter و sorted در پایتون",
+        "description": "تابع lambda و توابع map، filter و sorted در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch11",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ کامپرهنشن و لامبدا در پایتون",
+        "description": "تمرین های فصل کامپرهنشن و لامبدا در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "comprehensions-lambda",
+    "seoTitle": "کامپرهنشن و لامبدا در پایتون",
+    "description": "در این فصل از جزوه پایتون با ساخت مجموعه ها با کامپرهنشن و کار با تابع لامبدا آشنا می شوید."
+  },
+  {
+    "id": "ch12",
+    "title": "Modules & Packages",
+    "en": "Modules & Packages",
+    "badge": "۱۲",
+    "sections": [
+      {
+        "id": "ch12-1",
+        "title": "Module، import و استفاده از ماژول‌ها + Package، ساختار پروژه و __name__ == '__main__'",
+        "slug": "imports",
+        "seoTitle": "آموزش import، ماژول و بسته در پایتون",
+        "description": "آموزش import، ماژول و بسته در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch12-2",
+        "title": "pip، Virtual Environment (venv) و requirements.txt",
+        "slug": "pip-venv",
+        "seoTitle": "نصب بسته با pip و ساخت محیط مجازی venv",
+        "description": "نصب بسته با pip و ساخت محیط مجازی venv را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch12",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ ماژول و بسته در پایتون",
+        "description": "تمرین های فصل ماژول و بسته در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "modules-packages",
+    "seoTitle": "ماژول و بسته در پایتون",
+    "description": "در این فصل از جزوه پایتون با وارد کردن ماژول، نصب بسته و مدیریت محیط مجازی آشنا می شوید."
+  },
+  {
+    "id": "ch13",
+    "title": "Work With Files",
+    "en": "Files",
+    "badge": "۱۳",
+    "sections": [
+      {
+        "id": "ch13-1",
+        "title": "باز کردن، بستن، خواندن و نوشتن فایل + with",
+        "slug": "read-write",
+        "seoTitle": "خواندن و نوشتن فایل با پایتون",
+        "description": "خواندن و نوشتن فایل با پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch13-2",
+        "title": "کار با مسیر فایل‌ها، pathlib و آشنایی با os",
+        "slug": "paths",
+        "seoTitle": "مدیریت مسیر فایل با pathlib و os",
+        "description": "مدیریت مسیر فایل با pathlib و os را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch13",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ کار با فایل در پایتون",
+        "description": "تمرین های فصل کار با فایل در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "files",
+    "seoTitle": "کار با فایل در پایتون",
+    "description": "در این فصل از جزوه پایتون با خواندن و نوشتن فایل و مدیریت مسیرها آشنا می شوید."
+  },
+  {
+    "id": "ch14",
+    "title": "Error Handling",
+    "en": "Error Handling",
+    "badge": "۱۴",
+    "sections": [
+      {
+        "id": "ch14-1",
+        "title": "Error و Exception، try، except، finally و raise",
+        "slug": "try-except",
+        "seoTitle": "مدیریت استثنا با try، except، finally و raise",
+        "description": "مدیریت استثنا با try، except، finally و raise را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch14-2",
+        "title": "مدیریت خطا در برنامه‌های واقعی",
+        "slug": "practical-errors",
+        "seoTitle": "مدیریت خطا در برنامه های واقعی پایتون",
+        "description": "مدیریت خطا در برنامه های واقعی پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch14",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ مدیریت خطا در پایتون",
+        "description": "تمرین های فصل مدیریت خطا در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "exceptions",
+    "seoTitle": "مدیریت خطا در پایتون",
+    "description": "در این فصل از جزوه پایتون با استثناها، مدیریت خطا و ساخت برنامه های مقاوم آشنا می شوید."
+  },
+  {
+    "id": "ch15",
+    "title": "OOP",
+    "en": "OOP",
+    "badge": "۱۵",
+    "sections": [
+      {
+        "id": "ch15-1",
+        "title": "Class، Object، Attribute و Method",
+        "slug": "classes-objects",
+        "seoTitle": "تعریف کلاس، شی، ویژگی و متد در پایتون",
+        "description": "تعریف کلاس، شی، ویژگی و متد در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch15-2",
+        "title": "Constructor، __init__() و Instance/Class Attributes",
+        "slug": "constructors",
+        "seoTitle": "سازنده init و ویژگی های کلاس و نمونه",
+        "description": "سازنده init و ویژگی های کلاس و نمونه را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch15-3",
+        "title": "Inheritance، super() و Method Overriding",
+        "slug": "inheritance",
+        "seoTitle": "ارث بری، super و بازنویسی متدها در پایتون",
+        "description": "ارث بری، super و بازنویسی متدها در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch15-4",
+        "title": "Encapsulation و طراحی کلاس",
+        "slug": "encapsulation",
+        "seoTitle": "کپسوله سازی و طراحی کلاس در پایتون",
+        "description": "کپسوله سازی و طراحی کلاس در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch15",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ برنامه نویسی شی گرا در پایتون",
+        "description": "تمرین های فصل برنامه نویسی شی گرا در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "oop",
+    "seoTitle": "برنامه نویسی شی گرا در پایتون",
+    "description": "در این فصل از جزوه پایتون با کلاس و شی، سازنده، ارث بری و کپسوله سازی آشنا می شوید."
+  },
+  {
+    "id": "ch16",
+    "title": "Regular Expressions",
+    "en": "Regex",
+    "badge": "۱۶",
+    "sections": [
+      {
+        "id": "ch16-1",
+        "title": "آشنایی با Regular Expression، الگوهای پایه و Regex با re",
+        "slug": "patterns",
+        "seoTitle": "آشنایی با Regex و الگوهای متنی در پایتون",
+        "description": "آشنایی با Regex و الگوهای متنی در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "ch16-2",
+        "title": "کاربردهای عملی Regex",
+        "slug": "practical-regex",
+        "seoTitle": "کاربرد Regex برای جستجو و پردازش متن در پایتون",
+        "description": "کاربرد Regex برای جستجو و پردازش متن در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید."
+      },
+      {
+        "id": "chapter-exercises-ch16",
+        "title": "تمرینات فصل",
+        "exercise": true,
+        "slug": "exercises",
+        "seoTitle": "تمرین و پاسخ عبارت های منظم در پایتون",
+        "description": "تمرین های فصل عبارت های منظم در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید."
+      }
+    ],
+    "slug": "regex",
+    "seoTitle": "عبارت های منظم در پایتون",
+    "description": "در این فصل از جزوه پایتون با الگوهای متنی و کاربردهای ماژول re آشنا می شوید."
+  }
+]

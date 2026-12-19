@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>تاپل، مجموعه و باز کردن مقادیر در پایتون | دوره پایتون نویدیار</title>
+    <meta name="description" content="تاپل، مجموعه و باز کردن مقادیر در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.">
+    <link rel="canonical" href="https://navidyar.ir/python/data-structures/tuples-sets/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/python/data-structures/tuples-sets/">
+    <meta property="og:title" content="تاپل، مجموعه و باز کردن مقادیر در پایتون | دوره پایتون نویدیار">
+    <meta property="og:description" content="تاپل، مجموعه و باز کردن مقادیر در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/python/data-structures/tuples-sets/#page","url":"https://navidyar.ir/python/data-structures/tuples-sets/","name":"تاپل، مجموعه و باز کردن مقادیر در پایتون | دوره پایتون نویدیار","description":"تاپل، مجموعه و باز کردن مقادیر در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/python/data-structures/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/python/data-structures/tuples-sets/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/python/data-structures/tuples-sets/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/python/data-structures/tuples-sets/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه پایتون و آموزش گام به گام Python","item":"https://navidyar.ir/python/"},{"@type":"ListItem","position":3,"name":"Data Structures","item":"https://navidyar.ir/python/data-structures/"},{"@type":"ListItem","position":4,"name":"تاپل، مجموعه و باز کردن مقادیر در پایتون","item":"https://navidyar.ir/python/data-structures/tuples-sets/"}]},{"@type":"Course","@id":"https://navidyar.ir/python/#course","name":"آموزش برنامه نویسی پایتون","description":"جزوه فارسی دوره پایتون برای یادگیری مفاهیم برنامه نویسی، اجرای اولین برنامه و مرور مثال های کد.","url":"https://navidyar.ir/python/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/python/data-structures/tuples-sets/#lesson","name":"تاپل، مجموعه و باز کردن مقادیر در پایتون","url":"https://navidyar.ir/python/data-structures/tuples-sets/","description":"تاپل، مجموعه و باز کردن مقادیر در پایتون را با توضیح، مثال و نمونه کدهای این جلسه از جزوه فارسی پایتون دنبال کنید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/python/#course"}}]}</script>
+
+    <!-- فونت‌ها -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- CodeMirror (editor) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+
+
+
+
+    <!-- Highlight.js (syntax highlighting for lesson code blocks) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+
+
+
+
+    <link rel="stylesheet" href="../../../python/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display:block; overflow-x:auto } .sidebar-toggle, .reader-chapter-controls { display:none !important }</style></noscript>
+</head>
+
+<body>
+
+    <!-- نوار بالا -->
+    <nav class="navbar" aria-label="ناوبری درسنامه Python">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-python"></i></div>
+            <span>دوره Python · ZeroDay</span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../python-exercises/">تمرین</a>
+            <a href="../../../finall-quiz-python/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- نوار پیشرفت -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- دکمه باز کردن سایدبار -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- اوورلی -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- سایدبار -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../python/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>Introduction &amp; Install</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch1-1" data-chapter-index="0" data-chapter-number="1" data-chapter-title="Introduction &amp; Install" href="../../../python/introduction/install-python/">آشنایی با Python، کاربردها، نصب Python، Interpreter، اجرای کد و REPL، VS Code، افزونه Python و اجرای اولین برنامه</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch1" data-chapter-index="0" data-chapter-number="1" data-chapter-title="Introduction &amp; Install" href="../../../python/introduction/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>Variables &amp; Data Types</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch2-1" data-chapter-index="1" data-chapter-number="2" data-chapter-title="Variables &amp; Data Types" href="../../../python/variables-types/variables-data-types/">Variables، قوانین نام‌گذاری و Data Types — int، float، str، bool و None</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch2" data-chapter-index="1" data-chapter-number="2" data-chapter-title="Variables &amp; Data Types" href="../../../python/variables-types/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>Type Casting</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch3-1" data-chapter-index="2" data-chapter-number="3" data-chapter-title="Type Casting" href="../../../python/type-casting/convert-types/">Type Casting و تبدیل انواع داده + ترکیب Variables و Type Casting در برنامه‌های ساده</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch3" data-chapter-index="2" data-chapter-number="3" data-chapter-title="Type Casting" href="../../../python/type-casting/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>Operators</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch4-1" data-chapter-index="3" data-chapter-number="4" data-chapter-title="Operators" href="../../../python/operators/operator-types/">Arithmetic، Assignment، Comparison، Logical، Membership و Identity Operators</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch4" data-chapter-index="3" data-chapter-number="4" data-chapter-title="Operators" href="../../../python/operators/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>Input &amp; Output</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch5-1" data-chapter-index="4" data-chapter-number="5" data-chapter-title="Input &amp; Output" href="../../../python/input-output/input-print/">print()، input()، sep، end و ترکیب Input، Output و Type Casting</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch5" data-chapter-index="4" data-chapter-number="5" data-chapter-title="Input &amp; Output" href="../../../python/input-output/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>Strings</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch6-1" data-chapter-index="5" data-chapter-number="6" data-chapter-title="Strings" href="../../../python/strings/string-methods/">String، Indexing، Slicing، String Methods و String Formatting با f-string</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch6" data-chapter-index="5" data-chapter-number="6" data-chapter-title="Strings" href="../../../python/strings/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>Data Structures</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch7-1" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/lists/">List — ساخت، دسترسی، تغییر و متدهای مهم</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/tuples-sets/">Tuple، Set و Unpacking + مقایسه کاربردهای Tuple، Set و List</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/dictionaries/">Dictionary — ساخت، دسترسی، تغییر و متدهای مهم + Nested Data Structures</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/review/">جمع‌بندی Data Structures — انتخاب و کار با List، Tuple، Set و Dictionary</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch7" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>Control Flow: Conditionals</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch8-1" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/if-elif-else/">if، elif، else، شرط‌های ترکیبی و Nested Conditions</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/conditional-problems/">حل مسئله با شرط‌ها و تمرین‌های ترکیبی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch8" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>Control Flow: Loops</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch9-1" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/while/">while و کاربردهای آن</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/for-range/">for، range() و enumerate()</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/loop-control/">break، continue، pass، Nested Loops و zip()</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch9" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>Functions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch10-1" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/define-functions/">تعریف Function، Parameters، Arguments و return</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/arguments-scope/">انواع Arguments، Variable Scope — Local و Global و طراحی توابع کاربردی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch10" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۱</span><span>Lambda &amp; Comprehensions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch11-1" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/comprehensions/">List، Set و Dictionary Comprehension</a></li><li><a data-reader data-lesson="ch11-2" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/lambda/">Lambda، map()، filter() و sorted()</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch11" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۲</span><span>Modules &amp; Packages</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch12-1" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/imports/">Module، import و استفاده از ماژول‌ها + Package، ساختار پروژه و __name__ == '__main__'</a></li><li><a data-reader data-lesson="ch12-2" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/pip-venv/">pip، Virtual Environment (venv) و requirements.txt</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch12" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۳</span><span>Work With Files</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch13-1" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/read-write/">باز کردن، بستن، خواندن و نوشتن فایل + with</a></li><li><a data-reader data-lesson="ch13-2" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/paths/">کار با مسیر فایل‌ها، pathlib و آشنایی با os</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch13" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۴</span><span>Error Handling</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch14-1" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/try-except/">Error و Exception، try، except، finally و raise</a></li><li><a data-reader data-lesson="ch14-2" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/practical-errors/">مدیریت خطا در برنامه‌های واقعی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch14" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۵</span><span>OOP</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch15-1" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/classes-objects/">Class، Object، Attribute و Method</a></li><li><a data-reader data-lesson="ch15-2" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/constructors/">Constructor، __init__() و Instance/Class Attributes</a></li><li><a data-reader data-lesson="ch15-3" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/inheritance/">Inheritance، super() و Method Overriding</a></li><li><a data-reader data-lesson="ch15-4" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/encapsulation/">Encapsulation و طراحی کلاس</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch15" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۶</span><span>Regular Expressions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch16-1" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/patterns/">آشنایی با Regular Expression، الگوهای پایه و Regex با re</a></li><li><a data-reader data-lesson="ch16-2" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/practical-regex/">کاربردهای عملی Regex</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch16" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details></nav>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="main" id="mainContent" data-page="ch7-2"><div class="section active" id="ch7-2"><div class="section-header">
+    <div class="section-badge">۷</div>
+    <div>
+        <h1>Tuple، Set و Unpacking در Python</h1>
+        <div class="meta">فصل ۷ · بخش ۲ از ۳</div>
+    </div>
+</div>
+
+<blockquote class="lesson-goal">
+    <strong class="goal-title">هدف جلسه</strong>
+    <p>در پایان این جلسه می‌توانی:</p>
+    <ul>
+        <li>Tuple و Set را بسازی و ویژگی‌های اصلی آن‌ها را بشناسی.</li>
+        <li>در Tuple از Indexing و Slicing استفاده کنی.</li>
+        <li>تفاوت List، Tuple و Set را تشخیص بدهی.</li>
+        <li>با عملیات پایه Set مانند <code>add()</code>، <code>remove()</code> و <code>in</code> کار کنی.</li>
+        <li>از Unpacking برای قرار دادن چند مقدار در چند متغیر استفاده کنی.</li>
+    </ul>
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">1. List، Tuple و Set چه تفاوتی دارند؟</h2>
+
+<p>
+    در جلسه قبل با <code>List</code> آشنا شدیم. حالا دو ساختار مهم دیگر یعنی
+    <code>Tuple</code> و <code>Set</code> را بررسی می‌کنیم.
+</p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>ویژگی</th>
+                <th>List</th>
+                <th>Tuple</th>
+                <th>Set</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Syntax</td>
+                <td><code>[]</code></td>
+                <td><code>()</code></td>
+                <td><code>{}</code> برای Set دارای مقدار</td>
+            </tr>
+            <tr>
+                <td>ترتیب</td>
+                <td>دارد</td>
+                <td>دارد</td>
+                <td>ترتیب قابل اتکا نیست</td>
+            </tr>
+            <tr>
+                <td>Indexing</td>
+                <td>دارد</td>
+                <td>دارد</td>
+                <td>ندارد</td>
+            </tr>
+            <tr>
+                <td>قابل تغییر</td>
+                <td>بله</td>
+                <td>خیر</td>
+                <td>بله</td>
+            </tr>
+            <tr>
+                <td>مقدار تکراری</td>
+                <td>بله</td>
+                <td>بله</td>
+                <td>خیر</td>
+            </tr>
+            <tr>
+                <td>کاربرد اصلی</td>
+                <td>داده‌های قابل تغییر</td>
+                <td>داده‌های ثابت</td>
+                <td>داده‌های یکتا</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<blockquote>
+    <strong>انتخاب سریع:</strong>
+    <code>List</code> → قابل تغییر |
+    <code>Tuple</code> → مرتب و غیرقابل تغییر |
+    <code>Set</code> → بدون مقدار تکراری
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">بخش اول — Tuple</h2>
+
+<h2 class="lesson-title">2. Tuple چیست؟</h2>
+
+<p>
+    <code>Tuple</code> شبیه <code>List</code> است، اما پس از ساخته شدن
+    <strong>قابل تغییر نیست</strong>.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">colors = ("red", "green", "blue")
+
+print(type(colors))</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">&lt;class 'tuple'&gt;</div>
+</div>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>ساختار</th>
+                <th>Syntax</th>
+                <th>قابل تغییر</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>List</td>
+                <td><code>[]</code></td>
+                <td>بله</td>
+            </tr>
+            <tr>
+                <td>Tuple</td>
+                <td><code>()</code></td>
+                <td>خیر</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">3. Indexing و Slicing در Tuple</h2>
+
+<p>
+    Tuple مانند List دارای Index است و Index از <code>0</code> شروع می‌شود.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = (10, 20, 30, 40)
+
+print(numbers[0])
+print(numbers[-1])</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">10
+40</div>
+</div>
+
+<p>
+    برای گرفتن بخشی از Tuple می‌توان از Slicing استفاده کرد:
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = (10, 20, 30, 40, 50)
+
+print(numbers[1:4])
+print(numbers[:3])
+print(numbers[2:])</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">(20, 30, 40)
+(10, 20, 30)
+(30, 40, 50)</div>
+</div>
+
+<blockquote>
+    <strong>نکته:</strong>
+    در Slicing، <code>start</code> شامل و <code>end</code> غیرشامل است.
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">4. تفاوت مهم Tuple و List</h2>
+
+<p>
+    List قابل تغییر است، اما Tuple قابل تغییر نیست.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = [10, 20, 30]
+numbers[0] = 100
+
+print(numbers)</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">[100, 20, 30]</div>
+</div>
+
+<p>اما همین کار روی Tuple خطا ایجاد می‌کند:</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = (10, 20, 30)
+numbers[0] = 100</div>
+</div>
+
+<blockquote>
+    <strong>نکته امتحانی:</strong>
+    <code>List = Mutable</code> و
+    <code>Tuple = Immutable</code>
+</blockquote>
+
+<p>
+    بنابراین اگر داده‌ها <strong>مرتب هستند و نباید تغییر کنند</strong>،
+    Tuple انتخاب مناسبی است.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">location = (35.7, 51.4)
+color = ("red", 255, 0, 0)</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">5. Tuple تک‌عضوی</h2>
+
+<p>
+    برای ساخت Tuple تک‌عضوی، وجود <strong>ویرگول</strong> ضروری است.
+</p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>کد</th>
+                <th>نوع</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>(10)</code></td>
+                <td><code>int</code></td>
+            </tr>
+            <tr>
+                <td><code>(10,)</code></td>
+                <td><code>tuple</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">x = (10,)
+print(type(x))</div>
+</div>
+
+<blockquote>
+    <strong>نکته امتحانی:</strong>
+    در Tuple تک‌عضوی، <code>,</code> مهم است.
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">6. متدهای مهم Tuple</h2>
+
+<p>
+    چون Tuple قابل تغییر نیست، متدهایی مانند
+    <code>append()</code>، <code>remove()</code> و <code>pop()</code>
+    ندارد.
+</p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>متد</th>
+                <th>کاربرد</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>count(x)</code></td>
+                <td>شمارش تعداد <code>x</code></td>
+            </tr>
+            <tr>
+                <td><code>index(x)</code></td>
+                <td>پیدا کردن Index اولین <code>x</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = (10, 20, 10, 30, 10)
+
+print(numbers.count(10))
+print(numbers.index(20))</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">3
+1</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">بخش دوم — Set</h2>
+
+<h2 class="lesson-title">7. Set چیست؟</h2>
+
+<p>
+    <code>Set</code> مجموعه‌ای از مقادیر <strong>بدون تکرار</strong> است.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = {10, 20, 30, 10, 20}
+
+print(numbers)</div>
+</div>
+
+<p>
+    هر مقدار فقط یک بار نگهداری می‌شود و نباید ترتیب نمایش Set را مبنای برنامه قرار داد.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Code</span>
+    <div class="code-block no-prompt">{10, 20, 30}</div>
+</div>
+
+<h3>تبدیل List به Set</h3>
+
+<p>
+    یکی از کاربردهای مهم Set، حذف مقادیر تکراری است:
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">codes = ["A", "B", "A", "C", "B"]
+
+unique_codes = set(codes)
+
+print(unique_codes)</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">8. Set و Indexing</h2>
+
+<p>
+    برخلاف List و Tuple، Set دارای Index نیست.
+</p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>ساختار</th>
+                <th>Indexing</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>List</td>
+                <td>دارد</td>
+            </tr>
+            <tr>
+                <td>Tuple</td>
+                <td>دارد</td>
+            </tr>
+            <tr>
+                <td>Set</td>
+                <td>ندارد</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p>بنابراین این کد صحیح نیست:</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = {10, 20, 30}
+
+print(numbers[0])</div>
+</div>
+
+<blockquote>
+    <strong>نکته امتحانی:</strong>
+    <code>Set → No Index</code>
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">9. ساخت Set خالی</h2>
+
+<p>
+    این نکته از موارد پرتکرار در سؤال‌هاست:
+</p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>کد</th>
+                <th>نتیجه</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>{}</code></td>
+                <td>Dictionary خالی</td>
+            </tr>
+            <tr>
+                <td><code>set()</code></td>
+                <td>Set خالی</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">items = set()
+
+print(type(items))</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">&lt;class 'set'&gt;</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">10. اضافه و حذف از Set</h2>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>دستور</th>
+                <th>کاربرد</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>add(x)</code></td>
+                <td>اضافه کردن مقدار <code>x</code></td>
+            </tr>
+            <tr>
+                <td><code>remove(x)</code></td>
+                <td>حذف <code>x</code>؛ اگر نباشد خطا می‌دهد</td>
+            </tr>
+            <tr>
+                <td><code>discard(x)</code></td>
+                <td>حذف <code>x</code>؛ اگر نباشد خطا نمی‌دهد</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = {10, 20}
+
+numbers.add(30)
+numbers.remove(20)
+
+print(numbers)</div>
+</div>
+
+<p>
+    اگر مقدار از قبل در Set وجود داشته باشد، <code>add()</code> مقدار تکراری ایجاد نمی‌کند.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">11. بررسی وجود و تعداد عناصر</h2>
+
+<h3><code>in</code></h3>
+
+<p>
+    برای بررسی وجود یک مقدار در Set از <code>in</code> استفاده می‌کنیم.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = {10, 20, 30}
+
+print(20 in numbers)
+print(50 in numbers)</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">True
+False</div>
+</div>
+
+<h3><code>len()</code></h3>
+
+<p>
+    <code>len()</code> تعداد عناصر Set را برمی‌گرداند.
+    مقادیر تکراری در تعداد نهایی حساب نمی‌شوند.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = {10, 20, 10, 30}
+
+print(len(numbers))</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">3</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">12. عملیات اصلی Set</h2>
+
+<p>
+    Set برای عملیات مجموعه‌ای نیز استفاده می‌شود.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">a = {1, 2, 3}
+b = {3, 4, 5}
+
+print(a & b)
+print(a | b)</div>
+</div>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>عملگر</th>
+                <th>نام</th>
+                <th>نتیجه</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>&amp;</code></td>
+                <td>Intersection</td>
+                <td>عناصر مشترک</td>
+            </tr>
+            <tr>
+                <td><code>|</code></td>
+                <td>Union</td>
+                <td>عناصر هر دو Set</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">{3}
+{1, 2, 3, 4, 5}</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">بخش سوم — Unpacking</h2>
+
+<h2 class="lesson-title">13. Unpacking چیست؟</h2>
+
+<p>
+    با Unpacking می‌توانیم چند مقدار را مستقیماً داخل چند متغیر قرار دهیم.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">person = ("Ali", 20, "Tehran")
+
+name, age, city = person
+
+print(name)
+print(age)
+print(city)</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">Ali
+20
+Tehran</div>
+</div>
+
+<blockquote>
+    <strong>مدل ذهنی:</strong>
+    چند مقدار → چند متغیر
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">14. قانون مهم Unpacking</h2>
+
+<p>
+    در Unpacking معمولی، تعداد متغیرها باید با تعداد مقادیر برابر باشد.
+</p>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>کد</th>
+                <th>نتیجه</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>a, b, c = (1, 2, 3)</code></td>
+                <td>صحیح</td>
+            </tr>
+            <tr>
+                <td><code>a, b = (1, 2, 3)</code></td>
+                <td>خطا</td>
+            </tr>
+            <tr>
+                <td><code>a, b, c, d = (1, 2, 3)</code></td>
+                <td>خطا</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<blockquote>
+    <strong>نکته امتحانی:</strong>
+    در Unpacking معمولی:
+    <code>تعداد متغیرها = تعداد مقادیر</code>
+</blockquote>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">15. Unpacking با List</h2>
+
+<p>
+    Unpacking فقط مخصوص Tuple نیست و با List نیز انجام می‌شود.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = [10, 20, 30]
+
+a, b, c = numbers
+
+print(a)
+print(b)
+print(c)</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">10
+20
+30</div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">16. Unpacking همراه با <code>input()</code></h2>
+
+<p>
+    می‌توان ورودی چندگانه را با <code>split()</code> دریافت و سپس Unpack کرد.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">data = input("Name Age City: ").split()
+
+name, age, city = data
+age = int(age)
+
+print(name)
+print(age)
+print(city)</div>
+</div>
+
+<p>
+    نکته: خروجی <code>split()</code> شامل Stringهاست؛ بنابراین برای محاسبات عددی باید
+    مقدار را با <code>int()</code> تبدیل کنیم.
+</p>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">17. Unpacking با <code>*</code></h2>
+
+<p>
+    با <code>*</code> می‌توان یک متغیر را برای دریافت چند مقدار باقی‌مانده استفاده کرد.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">numbers = [10, 20, 30, 40]
+
+first, *rest = numbers
+
+print(first)
+print(rest)</div>
+</div>
+
+<div class="code-container">
+    <span class="code-label">Output</span>
+    <div class="code-block no-prompt">10
+[20, 30, 40]</div>
+</div>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>متغیر</th>
+                <th>مقدار</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>first</code></td>
+                <td>اولین مقدار</td>
+            </tr>
+            <tr>
+                <td><code>rest</code></td>
+                <td>بقیه مقادیر به صورت List</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">18. مثال ترکیبی</h2>
+
+<p>
+    یکی از کاربردهای Set، حذف داده‌های تکراری و سپس بررسی تعداد و وجود داده‌هاست.
+</p>
+
+<div class="code-container">
+    <span class="code-label">Python</span>
+    <div class="code-block no-prompt">user_ids = [101, 102, 101, 103, 102]
+
+unique_ids = set(user_ids)
+
+print(f"Users: {unique_ids}")
+print(f"Count: {len(unique_ids)}")
+
+search_id = 102
+print(f"Exists: {search_id in unique_ids}")</div>
+</div>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>مرحله</th>
+                <th>دستور</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>داده اولیه</td>
+                <td><code>List</code></td>
+            </tr>
+            <tr>
+                <td>حذف تکراری‌ها</td>
+                <td><code>set()</code></td>
+            </tr>
+            <tr>
+                <td>تعداد کاربران یکتا</td>
+                <td><code>len()</code></td>
+            </tr>
+            <tr>
+                <td>بررسی وجود کاربر</td>
+                <td><code>in</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title section-test">تست پایانی — ۷ سؤال</h2>
+
+<p class="quiz-intro">
+    پاسخ هر سؤال را انتخاب کن؛ سپس پاسخ و توضیح همان سؤال نمایش داده می‌شود.
+</p>
+
+<div class="quiz-card">
+    <p><strong>سؤال ۱</strong> — کدام گزینه یک Tuple است؟</p>
+
+    <div class="quiz-options">
+        <button onclick="selectOption(this)">الف) <code>[1, 2, 3]</code></button>
+        <button onclick="selectOption(this)">ب) <code>(1, 2, 3)</code></button>
+        <button onclick="selectOption(this)">ج) <code>{1, 2, 3}</code></button>
+        <button onclick="selectOption(this)">د) <code>{}</code></button>
+    </div>
+
+    <div class="quiz-answer">
+        <strong>✅ پاسخ: ب</strong><br>
+        Tuple معمولاً با <code>()</code> ساخته می‌شود.
+    </div>
+</div>
+
+<div class="quiz-card">
+    <p>
+        <strong>سؤال ۲</strong> — خروجی چیست؟
+        <br>
+        <code>data = (10, 20, 30)</code><br>
+        <code>print(data[1])</code>
+    </p>
+
+    <div class="quiz-options">
+        <button onclick="selectOption(this)">الف) <code>10</code></button>
+        <button onclick="selectOption(this)">ب) <code>20</code></button>
+        <button onclick="selectOption(this)">ج) <code>30</code></button>
+        <button onclick="selectOption(this)">د) خطا</button>
+    </div>
+
+    <div class="quiz-answer">
+        <strong>✅ پاسخ: ب</strong><br>
+        Index از <code>0</code> شروع می‌شود؛ بنابراین Index <code>1</code> مقدار <code>20</code> است.
+    </div>
+</div>
+
+<div class="quiz-card">
+    <p><strong>سؤال ۳</strong> — کدام گزینه یک Set خالی می‌سازد؟</p>
+
+    <div class="quiz-options">
+        <button onclick="selectOption(this)">الف) <code>{}</code></button>
+        <button onclick="selectOption(this)">ب) <code>[]</code></button>
+        <button onclick="selectOption(this)">ج) <code>()</code></button>
+        <button onclick="selectOption(this)">د) <code>set()</code></button>
+    </div>
+
+    <div class="quiz-answer">
+        <strong>✅ پاسخ: د</strong><br>
+        <code>{}</code> یک Dictionary خالی است؛ برای Set خالی از <code>set()</code> استفاده می‌کنیم.
+    </div>
+</div>
+
+<div class="quiz-card">
+    <p>
+        <strong>سؤال ۴</strong> — خروجی چیست؟
+        <br>
+        <code>numbers = {10, 20, 10, 30}</code><br>
+        <code>print(len(numbers))</code>
+    </p>
+
+    <div class="quiz-options">
+        <button onclick="selectOption(this)">الف) <code>4</code></button>
+        <button onclick="selectOption(this)">ب) <code>3</code></button>
+        <button onclick="selectOption(this)">ج) <code>2</code></button>
+        <button onclick="selectOption(this)">د) <code>1</code></button>
+    </div>
+
+    <div class="quiz-answer">
+        <strong>✅ پاسخ: ب</strong><br>
+        Set مقدار تکراری را نگه نمی‌دارد؛ بنابراین فقط <code>10, 20, 30</code> باقی می‌ماند.
+    </div>
+</div>
+
+<div class="quiz-card">
+    <p>
+        <strong>سؤال ۵</strong> — کدام گزینه برای Unpacking صحیح است؟
+        <br>
+        <code>data = ("Ali", 20, "Tehran")</code>
+    </p>
+
+    <div class="quiz-options">
+        <button onclick="selectOption(this)">الف) <code>name = age = city = data</code></button>
+        <button onclick="selectOption(this)">ب) <code>name, age, city = data</code></button>
+        <button onclick="selectOption(this)">ج) <code>name + age + city = data</code></button>
+        <button onclick="selectOption(this)">د) <code>name, age = data</code></button>
+    </div>
+
+    <div class="quiz-answer">
+        <strong>✅ پاسخ: ب</strong><br>
+        سه مقدار داریم و سه متغیر برای دریافت آن‌ها تعریف شده است.
+    </div>
+</div>
+
+<div class="quiz-card">
+    <p>
+        <strong>سؤال ۶</strong> — خروجی چیست؟
+        <br>
+        <code>a = {1, 2, 3}</code><br>
+        <code>b = {3, 4, 5}</code><br>
+        <code>print(a &amp; b)</code>
+    </p>
+
+    <div class="quiz-options">
+        <button onclick="selectOption(this)">الف) <code>{1, 2, 3, 4, 5}</code></button>
+        <button onclick="selectOption(this)">ب) <code>{1, 2}</code></button>
+        <button onclick="selectOption(this)">ج) <code>{3}</code></button>
+        <button onclick="selectOption(this)">د) <code>{4, 5}</code></button>
+    </div>
+
+    <div class="quiz-answer">
+        <strong>✅ پاسخ: ج</strong><br>
+        <code>&amp;</code> برای Intersection یا اشتراک دو Set استفاده می‌شود.
+    </div>
+</div>
+
+<div class="quiz-card">
+    <p><strong>سؤال ۷</strong> — کدام جمله صحیح است؟</p>
+
+    <div class="quiz-options">
+        <button onclick="selectOption(this)">الف) Set دارای Index است.</button>
+        <button onclick="selectOption(this)">ب) Tuple قابل تغییر است.</button>
+        <button onclick="selectOption(this)">ج) List قابل تغییر است و می‌تواند مقدار تکراری داشته باشد.</button>
+        <button onclick="selectOption(this)">د) Tuple فقط شامل عدد است.</button>
+    </div>
+
+    <div class="quiz-answer">
+        <strong>✅ پاسخ: ج</strong><br>
+        List مرتب، قابل تغییر و قادر به نگهداری مقادیر تکراری است.
+    </div>
+</div>
+
+<hr class="lesson-divider">
+
+<h2 class="lesson-title">جمع‌بندی</h2>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>نیاز</th>
+                <th>انتخاب</th>
+                <th>نکته کلیدی</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>داده مرتب و قابل تغییر</td>
+                <td><code>List</code></td>
+                <td>Mutable + Index</td>
+            </tr>
+            <tr>
+                <td>داده مرتب و ثابت</td>
+                <td><code>Tuple</code></td>
+                <td>Immutable + Index</td>
+            </tr>
+            <tr>
+                <td>داده بدون تکرار</td>
+                <td><code>Set</code></td>
+                <td>Unique + No Index</td>
+            </tr>
+            <tr>
+                <td>توزیع چند مقدار بین چند متغیر</td>
+                <td><code>Unpacking</code></td>
+                <td><code>a, b, c = data</code></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<h3>دستورات کلیدی</h3>
+
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>دستور</th>
+                <th>کاربرد</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>data[0]</code></td>
+                <td>دسترسی به عنصر اول در List/Tuple</td>
+            </tr>
+            <tr>
+                <td><code>data[-1]</code></td>
+                <td>دسترسی به آخرین عنصر در List/Tuple</td>
+            </tr>
+            <tr>
+                <td><code>set(data)</code></td>
+                <td>تبدیل به Set و حذف تکراری‌ها</td>
+            </tr>
+            <tr>
+                <td><code>add()</code></td>
+                <td>اضافه کردن به Set</td>
+            </tr>
+            <tr>
+                <td><code>remove()</code></td>
+                <td>حذف مقدار از Set</td>
+            </tr>
+            <tr>
+                <td><code>discard()</code></td>
+                <td>حذف بدون خطا در صورت نبودن مقدار</td>
+            </tr>
+            <tr>
+                <td><code>in</code></td>
+                <td>بررسی وجود مقدار</td>
+            </tr>
+            <tr>
+                <td><code>&amp;</code></td>
+                <td>Intersection</td>
+            </tr>
+            <tr>
+                <td><code>|</code></td>
+                <td>Union</td>
+            </tr>
+            <tr>
+                <td><code>a, b, c = data</code></td>
+                <td>Unpacking</td>
+            </tr>
+            <tr>
+                <td><code>first, *rest = data</code></td>
+                <td>گرفتن اولین مقدار و بقیه مقادیر</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<blockquote>
+    <strong>نکات طلایی:</strong>
+    Tuple تغییرناپذیر است؛
+    Set تکراری نگه نمی‌دارد و Index ندارد؛
+    <code>{}</code> یک Dictionary خالی است؛
+    برای Set خالی از <code>set()</code> استفاده می‌کنیم؛
+    و در Unpacking معمولی تعداد متغیرها باید با تعداد مقادیر برابر باشد.
+</blockquote>
+
+<p>
+    در جلسه بعد سراغ <strong>Dictionary</strong> می‌رویم؛ ساختاری که داده‌ها را به صورت
+    <strong>Key → Value</strong> نگهداری می‌کند.
+</p><div class="nav-buttons"><a data-reader href="../../../python/data-structures/lists/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../python/data-structures/dictionaries/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل Python">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../python-exercises/">تمرین</a>
+                <a href="../../../finall-quiz-python/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+
+<script src="../../../python/playground.js"></script>
+<script src="../../../python/reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+    <link rel="icon" type="image/png" sizes="96x96" href="../../../assets/favicon.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>تمرین و پاسخ حلقه ها در پایتون | دوره پایتون نویدیار</title>
+    <meta name="description" content="تمرین های فصل حلقه ها در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید.">
+    <link rel="canonical" href="https://navidyar.ir/python/loops/exercises/">
+    <meta property="og:site_name" content="نویدیار">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://navidyar.ir/python/loops/exercises/">
+    <meta property="og:title" content="تمرین و پاسخ حلقه ها در پایتون | دوره پایتون نویدیار">
+    <meta property="og:description" content="تمرین های فصل حلقه ها در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید.">
+    <meta property="og:image" content="https://navidyar.ir/assets/favicon.png">
+    <meta property="og:image:alt" content="نشان نویدیار">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://navidyar.ir/#organization","name":"نویدیار","alternateName":["NavidYar","نوید یار"],"url":"https://navidyar.ir/","logo":"https://navidyar.ir/assets/favicon.png"},{"@type":"WebSite","@id":"https://navidyar.ir/#website","url":"https://navidyar.ir/","name":"نویدیار","alternateName":["NavidYar","نوید یار","navidyar.ir"],"inLanguage":"fa","publisher":{"@id":"https://navidyar.ir/#organization"}},{"@type":"WebPage","@id":"https://navidyar.ir/python/loops/exercises/#page","url":"https://navidyar.ir/python/loops/exercises/","name":"تمرین و پاسخ حلقه ها در پایتون | دوره پایتون نویدیار","description":"تمرین های فصل حلقه ها در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/python/loops/#page"},"publisher":{"@id":"https://navidyar.ir/#organization"},"breadcrumb":{"@id":"https://navidyar.ir/python/loops/exercises/#breadcrumb"},"mainEntity":{"@id":"https://navidyar.ir/python/loops/exercises/#lesson"}},{"@type":"BreadcrumbList","@id":"https://navidyar.ir/python/loops/exercises/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"نقشه راه امنیت سایبری","item":"https://navidyar.ir/roadmaps/cybersecurity/"},{"@type":"ListItem","position":2,"name":"جزوه پایتون و آموزش گام به گام Python","item":"https://navidyar.ir/python/"},{"@type":"ListItem","position":3,"name":"Control Flow: Loops","item":"https://navidyar.ir/python/loops/"},{"@type":"ListItem","position":4,"name":"تمرین و پاسخ حلقه ها در پایتون","item":"https://navidyar.ir/python/loops/exercises/"}]},{"@type":"Course","@id":"https://navidyar.ir/python/#course","name":"آموزش برنامه نویسی پایتون","description":"جزوه فارسی دوره پایتون برای یادگیری مفاهیم برنامه نویسی، اجرای اولین برنامه و مرور مثال های کد.","url":"https://navidyar.ir/python/","inLanguage":"fa","provider":{"@id":"https://navidyar.ir/#organization"}},{"@type":"LearningResource","@id":"https://navidyar.ir/python/loops/exercises/#lesson","name":"تمرین و پاسخ حلقه ها در پایتون","url":"https://navidyar.ir/python/loops/exercises/","description":"تمرین های فصل حلقه ها در پایتون را حل کنید و پاسخ ها و نمونه کدها را بررسی کنید.","inLanguage":"fa","isPartOf":{"@id":"https://navidyar.ir/python/#course"}}]}</script>
+
+    <!-- فونت‌ها -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- CodeMirror (editor) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+
+
+
+
+    <!-- Highlight.js (syntax highlighting for lesson code blocks) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+
+
+
+
+    <link rel="stylesheet" href="../../../python/reader.css">
+    <link rel="stylesheet" href="../../../assets/course-reader-nav.css">
+    <script src="../../../assets/course-reader-nav.js"></script>
+<noscript><style>.section table { display:block; overflow-x:auto } .sidebar-toggle, .reader-chapter-controls { display:none !important }</style></noscript>
+</head>
+
+<body>
+
+    <!-- نوار بالا -->
+    <nav class="navbar" aria-label="ناوبری درسنامه Python">
+        <div class="brand">
+            <div class="brand-icon"><i class="fab fa-python"></i></div>
+            <span>دوره Python · ZeroDay</span>
+        </div>
+        <div class="reader-chapter-controls reader-desktop-controls" aria-label="جابه جایی بین فصل ها" role="group">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <select aria-label="انتخاب فصل"></select>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <div class="reader-course-links">
+            <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+            <a href="../../../python-exercises/">تمرین</a>
+            <a href="../../../finall-quiz-python/">آزمون نهایی</a>
+        </div>
+        <button class="theme-btn" onclick="toggleTheme()" title="تغییر تم">
+            <i class="fas fa-moon theme-icon"></i>
+        </button>
+    </nav>
+
+    <!-- نوار پیشرفت -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <!-- دکمه باز کردن سایدبار -->
+    <button type="button" class="sidebar-toggle reader-toc-tab" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="فهرست مطالب">
+        <i class="fas fa-list-ul" aria-hidden="true"></i>
+    </button>
+
+    <!-- اوورلی -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- سایدبار -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-book-open"></i> فهرست مطالب</h3>
+            <button class="sidebar-close" id="sidebarClose" aria-label="بستن">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="toc" id="tocNav"><a data-reader href="../../../python/" class="course-index-link">فهرست فصل ها</a><details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱</span><span>Introduction &amp; Install</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch1-1" data-chapter-index="0" data-chapter-number="1" data-chapter-title="Introduction &amp; Install" href="../../../python/introduction/install-python/">آشنایی با Python، کاربردها، نصب Python، Interpreter، اجرای کد و REPL، VS Code، افزونه Python و اجرای اولین برنامه</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch1" data-chapter-index="0" data-chapter-number="1" data-chapter-title="Introduction &amp; Install" href="../../../python/introduction/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۲</span><span>Variables &amp; Data Types</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch2-1" data-chapter-index="1" data-chapter-number="2" data-chapter-title="Variables &amp; Data Types" href="../../../python/variables-types/variables-data-types/">Variables، قوانین نام‌گذاری و Data Types — int، float، str، bool و None</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch2" data-chapter-index="1" data-chapter-number="2" data-chapter-title="Variables &amp; Data Types" href="../../../python/variables-types/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۳</span><span>Type Casting</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch3-1" data-chapter-index="2" data-chapter-number="3" data-chapter-title="Type Casting" href="../../../python/type-casting/convert-types/">Type Casting و تبدیل انواع داده + ترکیب Variables و Type Casting در برنامه‌های ساده</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch3" data-chapter-index="2" data-chapter-number="3" data-chapter-title="Type Casting" href="../../../python/type-casting/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۴</span><span>Operators</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch4-1" data-chapter-index="3" data-chapter-number="4" data-chapter-title="Operators" href="../../../python/operators/operator-types/">Arithmetic، Assignment، Comparison، Logical، Membership و Identity Operators</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch4" data-chapter-index="3" data-chapter-number="4" data-chapter-title="Operators" href="../../../python/operators/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۵</span><span>Input &amp; Output</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch5-1" data-chapter-index="4" data-chapter-number="5" data-chapter-title="Input &amp; Output" href="../../../python/input-output/input-print/">print()، input()، sep، end و ترکیب Input، Output و Type Casting</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch5" data-chapter-index="4" data-chapter-number="5" data-chapter-title="Input &amp; Output" href="../../../python/input-output/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۶</span><span>Strings</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch6-1" data-chapter-index="5" data-chapter-number="6" data-chapter-title="Strings" href="../../../python/strings/string-methods/">String، Indexing، Slicing، String Methods و String Formatting با f-string</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch6" data-chapter-index="5" data-chapter-number="6" data-chapter-title="Strings" href="../../../python/strings/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۷</span><span>Data Structures</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch7-1" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/lists/">List — ساخت، دسترسی، تغییر و متدهای مهم</a></li><li><a data-reader data-lesson="ch7-2" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/tuples-sets/">Tuple، Set و Unpacking + مقایسه کاربردهای Tuple، Set و List</a></li><li><a data-reader data-lesson="ch7-3" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/dictionaries/">Dictionary — ساخت، دسترسی، تغییر و متدهای مهم + Nested Data Structures</a></li><li><a data-reader data-lesson="ch7-4" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/review/">جمع‌بندی Data Structures — انتخاب و کار با List، Tuple، Set و Dictionary</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch7" data-chapter-index="6" data-chapter-number="7" data-chapter-title="Data Structures" href="../../../python/data-structures/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۸</span><span>Control Flow: Conditionals</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch8-1" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/if-elif-else/">if، elif، else، شرط‌های ترکیبی و Nested Conditions</a></li><li><a data-reader data-lesson="ch8-2" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/conditional-problems/">حل مسئله با شرط‌ها و تمرین‌های ترکیبی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch8" data-chapter-index="7" data-chapter-number="8" data-chapter-title="Control Flow: Conditionals" href="../../../python/conditionals/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۹</span><span>Control Flow: Loops</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch9-1" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/while/">while و کاربردهای آن</a></li><li><a data-reader data-lesson="ch9-2" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/for-range/">for، range() و enumerate()</a></li><li><a data-reader data-lesson="ch9-3" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/loop-control/">break، continue، pass، Nested Loops و zip()</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch9" data-chapter-index="8" data-chapter-number="9" data-chapter-title="Control Flow: Loops" href="../../../python/loops/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۰</span><span>Functions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch10-1" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/define-functions/">تعریف Function، Parameters، Arguments و return</a></li><li><a data-reader data-lesson="ch10-2" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/arguments-scope/">انواع Arguments، Variable Scope — Local و Global و طراحی توابع کاربردی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch10" data-chapter-index="9" data-chapter-number="10" data-chapter-title="Functions" href="../../../python/functions/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۱</span><span>Lambda &amp; Comprehensions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch11-1" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/comprehensions/">List، Set و Dictionary Comprehension</a></li><li><a data-reader data-lesson="ch11-2" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/lambda/">Lambda، map()، filter() و sorted()</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch11" data-chapter-index="10" data-chapter-number="11" data-chapter-title="Lambda &amp; Comprehensions" href="../../../python/comprehensions-lambda/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۲</span><span>Modules &amp; Packages</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch12-1" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/imports/">Module، import و استفاده از ماژول‌ها + Package، ساختار پروژه و __name__ == '__main__'</a></li><li><a data-reader data-lesson="ch12-2" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/pip-venv/">pip، Virtual Environment (venv) و requirements.txt</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch12" data-chapter-index="11" data-chapter-number="12" data-chapter-title="Modules &amp; Packages" href="../../../python/modules-packages/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۳</span><span>Work With Files</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch13-1" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/read-write/">باز کردن، بستن، خواندن و نوشتن فایل + with</a></li><li><a data-reader data-lesson="ch13-2" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/paths/">کار با مسیر فایل‌ها، pathlib و آشنایی با os</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch13" data-chapter-index="12" data-chapter-number="13" data-chapter-title="Work With Files" href="../../../python/files/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۴</span><span>Error Handling</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch14-1" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/try-except/">Error و Exception، try، except، finally و raise</a></li><li><a data-reader data-lesson="ch14-2" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/practical-errors/">مدیریت خطا در برنامه‌های واقعی</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch14" data-chapter-index="13" data-chapter-number="14" data-chapter-title="Error Handling" href="../../../python/exceptions/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۵</span><span>OOP</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch15-1" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/classes-objects/">Class، Object، Attribute و Method</a></li><li><a data-reader data-lesson="ch15-2" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/constructors/">Constructor، __init__() و Instance/Class Attributes</a></li><li><a data-reader data-lesson="ch15-3" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/inheritance/">Inheritance، super() و Method Overriding</a></li><li><a data-reader data-lesson="ch15-4" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/encapsulation/">Encapsulation و طراحی کلاس</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch15" data-chapter-index="14" data-chapter-number="15" data-chapter-title="OOP" href="../../../python/oop/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details>
+<details class="toc-chapter" name="course-toc"><summary><span class="chapter-num">۱۶</span><span>Regular Expressions</span></summary><ul class="toc-sections"><li><a data-reader data-lesson="ch16-1" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/patterns/">آشنایی با Regular Expression، الگوهای پایه و Regex با re</a></li><li><a data-reader data-lesson="ch16-2" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/practical-regex/">کاربردهای عملی Regex</a></li><li class="toc-practice"><a data-reader data-lesson="chapter-exercises-ch16" data-chapter-index="15" data-chapter-number="16" data-chapter-title="Regular Expressions" href="../../../python/regex/exercises/"><i class="fas fa-dumbbell"></i> تمرینات فصل</a></li></ul></details></nav>
+    </aside>
+
+    <!-- محتوای اصلی -->
+    <main class="main" id="mainContent" data-page="chapter-exercises-ch9"><div class="section active" id="chapter-exercises-ch9"><div class="section-header"><div class="section-badge">۹</div><div><h1>تمرینات فصل — Control Flow: Loops</h1><div class="meta">Control Flow: Loops · تمرینات فصل</div></div></div>
+    <!-- ===== تمرین ۱ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۱</span>
+            <div>
+                <strong>چاپ اعداد ۱ تا ۱۰ با while</strong>
+                <small>درجه سختی: ساده</small>
+            </div>
+        </div>
+        <p>برنامه‌ای بنویسید که با استفاده از <code>while</code> اعداد ۱ تا ۱۰ را چاپ کند.</p>
+        <div class="python-playground" data-playground="ch9-ex1">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 1 · Print Numbers 1 to 10</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol1"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol1">
+            <strong>پاسخ:</strong>
+            <pre>number = 1
+
+while number <= 10:
+    print(number)
+    number += 1</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۲ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۲</span>
+            <div>
+                <strong>اعداد زوج با while</strong>
+                <small>درجه سختی: ساده</small>
+            </div>
+        </div>
+        <p>برنامه‌ای بنویسید که با استفاده از <code>while</code> اعداد زوج بین ۱ تا ۲۰ را چاپ کند.</p>
+        <div class="python-playground" data-playground="ch9-ex2">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 2 · Even Numbers with while</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol2"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol2">
+            <strong>پاسخ:</strong>
+            <pre>number = 2
+
+while number <= 20:
+    print(number)
+    number += 2</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۳ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۳</span>
+            <div>
+                <strong>چاپ با for و range</strong>
+                <small>درجه سختی: ساده</small>
+            </div>
+        </div>
+        <p>برنامه‌ای بنویسید که با استفاده از <code>for</code> و <code>range()</code> اعداد ۱ تا ۱۰ را چاپ کند.</p>
+        <p>سپس همان برنامه را طوری تغییر دهید که فقط اعداد فرد ۱ تا ۲۰ چاپ شوند.</p>
+        <div class="python-playground" data-playground="ch9-ex3">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 3 · Print with for and range</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol3"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol3">
+            <strong>پاسخ:</strong>
+            <pre>for number in range(1, 11):
+    print(number)
+
+print("Odd numbers:")
+
+for number in range(1, 21, 2):
+    print(number)</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۴ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۴</span>
+            <div>
+                <strong>جدول ضرب</strong>
+                <small>درجه سختی: متوسط</small>
+            </div>
+        </div>
+        <p>برنامه‌ای بنویسید که با استفاده از <code>for</code> و <code>range()</code> جدول ضرب یک عدد را چاپ کند.</p>
+        <p>مثلاً اگر عدد <code>7</code> باشد:</p>
+        <div class="code-container"><span class="code-label">Output</span><div class="code-block no-prompt">7 x 1 = 7
+7 x 2 = 14
+...
+7 x 10 = 70</div></div>
+        <div class="python-playground" data-playground="ch9-ex4">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 4 · Multiplication Table</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol4"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol4">
+            <strong>پاسخ:</strong>
+            <pre>number = 7
+
+for i in range(1, 11):
+    print(f"{number} x {i} = {number * i}")</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۵ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۵</span>
+            <div>
+                <strong>enumerate</strong>
+                <small>درجه سختی: متوسط</small>
+            </div>
+        </div>
+        <p>لیست زیر را در نظر بگیرید:</p>
+        <div class="code-container"><span class="code-label">Python</span><div class="code-block no-prompt">names = ["Ali", "Sara", "Reza", "Mina"]</div></div>
+        <p>با استفاده از <code>enumerate()</code> نام هر شخص را همراه با شماره آن چاپ کنید:</p>
+        <div class="code-container"><span class="code-label">Output</span><div class="code-block no-prompt">1 - Ali
+2 - Sara
+3 - Reza
+4 - Mina</div></div>
+        <div class="python-playground" data-playground="ch9-ex5">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 5 · enumerate</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol5"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol5">
+            <strong>پاسخ:</strong>
+            <pre>names = ["Ali", "Sara", "Reza", "Mina"]
+
+for index, name in enumerate(names, start=1):
+    print(f"{index} - {name}")</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۶ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۶</span>
+            <div>
+                <strong>مجموع اعداد با while</strong>
+                <small>درجه سختی: متوسط</small>
+            </div>
+        </div>
+        <p>برنامه‌ای بنویسید که از کاربر عدد دریافت کند و مجموع اعداد از <code>1</code> تا آن عدد را با استفاده از <code>while</code> محاسبه و چاپ کند.</p>
+        <p>مثلاً برای ورودی <code>5</code> خروجی <code>15</code> است.</p>
+        <div class="python-playground" data-playground="ch9-ex6">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 6 · Sum of Numbers with while</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol6"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol6">
+            <strong>پاسخ:</strong>
+            <pre>number = int(input("Enter a number: "))
+
+total = 0
+counter = 1
+
+while counter <= number:
+    total += counter
+    counter += 1
+
+print("Sum:", total)</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۷ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۷</span>
+            <div>
+                <strong>تحلیل لیست اعداد</strong>
+                <small>درجه سختی: سخت</small>
+            </div>
+        </div>
+        <p>لیست زیر را در نظر بگیرید:</p>
+        <div class="code-container"><span class="code-label">Python</span><div class="code-block no-prompt">numbers = [10, 25, 7, 40, 15, 3, 30]</div></div>
+        <p>با استفاده از حلقه:</p>
+        <ol>
+            <li>بزرگ‌ترین عدد را پیدا کنید.</li>
+            <li>کوچک‌ترین عدد را پیدا کنید.</li>
+            <li>مجموع اعداد را محاسبه کنید.</li>
+            <li>تعداد اعداد بزرگ‌تر از ۱۰ را بشمارید.</li>
+        </ol>
+        <div class="python-playground" data-playground="ch9-ex7">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 7 · List Analysis</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol7"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol7">
+            <strong>پاسخ:</strong>
+            <pre>numbers = [10, 25, 7, 40, 15, 3, 30]
+
+maximum = numbers[0]
+minimum = numbers[0]
+total = 0
+count = 0
+
+for number in numbers:
+    if number > maximum:
+        maximum = number
+
+    if number < minimum:
+        minimum = number
+
+    total += number
+
+    if number > 10:
+        count += 1
+
+print("Maximum:", maximum)
+print("Minimum:", minimum)
+print("Sum:", total)
+print("Numbers greater than 10:", count)</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۸ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۸</span>
+            <div>
+                <strong>continue و اعداد بخش‌پذیر بر ۳ و ۵</strong>
+                <small>درجه سختی: سخت</small>
+            </div>
+        </div>
+        <p>برنامه‌ای بنویسید که اعداد ۱ تا ۵۰ را بررسی کند.</p>
+        <ul>
+            <li>اگر عدد بر ۳ بخش‌پذیر بود، آن را چاپ نکند.</li>
+            <li>اگر عدد بر ۵ بخش‌پذیر بود، آن را چاپ نکند.</li>
+            <li>سایر اعداد را چاپ کند.</li>
+        </ul>
+        <p>برای رد کردن یک عدد از <code>continue</code> استفاده کنید.</p>
+        <div class="python-playground" data-playground="ch9-ex8">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 8 · continue</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol8"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol8">
+            <strong>پاسخ:</strong>
+            <pre>for number in range(1, 51):
+    if number % 3 == 0 or number % 5 == 0:
+        continue
+
+    print(number)</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۹ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۹</span>
+            <div>
+                <strong>zip</strong>
+                <small>درجه سختی: چالشی</small>
+            </div>
+        </div>
+        <p>سه لیست زیر را در نظر بگیرید:</p>
+        <div class="code-container"><span class="code-label">Python</span><div class="code-block no-prompt">names = ["Ali", "Sara", "Reza", "Mina"]
+ages = [22, 25, 19, 28]
+cities = ["Tehran", "Baku", "Shiraz", "Tabriz"]</div></div>
+        <p>با استفاده از <code>zip()</code> اطلاعات هر شخص را در یک خط چاپ کنید:</p>
+        <div class="code-container"><span class="code-label">Output</span><div class="code-block no-prompt">Ali - 22 - Tehran
+Sara - 25 - Baku
+Reza - 19 - Shiraz
+Mina - 28 - Tabriz</div></div>
+        <div class="python-playground" data-playground="ch9-ex9">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 9 · zip</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol9"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol9">
+            <strong>پاسخ:</strong>
+            <pre>names = ["Ali", "Sara", "Reza", "Mina"]
+ages = [22, 25, 19, 28]
+cities = ["Tehran", "Baku", "Shiraz", "Tabriz"]
+
+for name, age, city in zip(names, ages, cities):
+    print(f"{name} - {age} - {city}")</pre>
+        </div>
+    </div>
+
+    <!-- ===== تمرین ۱۰ ===== -->
+    <div class="exercise-card">
+        <div class="exercise-head">
+            <span class="exercise-num">۱۰</span>
+            <div>
+                <strong>سیستم ورود با while و break</strong>
+                <small>درجه سختی: چالشی</small>
+            </div>
+        </div>
+        <p>برنامه‌ای برای یک سیستم ورود ساده بنویسید.</p>
+        <p>برنامه باید:</p>
+        <ul>
+            <li>رمز صحیح را <code>"python123"</code> در نظر بگیرد.</li>
+            <li>کاربر حداکثر ۳ بار فرصت وارد کردن رمز داشته باشد.</li>
+            <li>اگر رمز درست بود، پیام <code>Login successful</code> چاپ شود و با <code>break</code> از حلقه خارج شود.</li>
+            <li>اگر رمز اشتباه بود، تعداد تلاش باقی‌مانده نمایش داده شود.</li>
+            <li>اگر کاربر بعد از ۳ تلاش نتوانست رمز صحیح را وارد کند، پیام <code>Account locked</code> چاپ شود.</li>
+            <li>از <code>while</code> و <code>break</code> استفاده کنید.</li>
+        </ul>
+        <div class="python-playground" data-playground="ch9-ex10">
+            <div class="playground-header">
+                <div class="playground-title"><i class="fas fa-code"></i><span>Exercise 10 · Login System</span></div>
+                <div class="playground-status"></div>
+                <div class="playground-actions">
+                    <button type="button" class="playground-btn clear" data-action="clear"><i class="fas fa-eraser"></i> Clear</button>
+                    <button type="button" class="playground-btn run" data-action="run"><i class="fas fa-play"></i> Run</button>
+                </div>
+            </div>
+            <div class="playground-editor-wrap">
+                <textarea class="python-editor"></textarea>
+            </div>
+            <div class="playground-output">▶ Output will be shown here...</div>
+        </div>
+        <button class="solution-toggle" type="button" data-solution="ch9-sol10"><i class="fas fa-eye"></i> نمایش پاسخ</button>
+        <div class="exercise-solution" id="ch9-sol10">
+            <strong>پاسخ:</strong>
+            <pre>correct_password = "python123"
+
+attempts = 0
+max_attempts = 3
+
+while attempts < max_attempts:
+    password = input("Enter password: ")
+    attempts += 1
+
+    if password == correct_password:
+        print("Login successful")
+        break
+
+    remaining = max_attempts - attempts
+
+    if remaining > 0:
+        print(f"Wrong password. {remaining} attempt(s) remaining.")
+    else:
+        print("Account locked")</pre>
+        </div>
+    </div>
+
+    <hr class="lesson-divider">
+    <p style="color: var(--text-muted); text-align: center; font-size: 0.95rem;">
+        <i class="fas fa-info-circle"></i> تمام تمرین‌های این فصل را می‌توانید مستقیماً در همین صفحه اجرا کنید.
+    </p>
+<div class="nav-buttons"><a data-reader href="../../../python/loops/loop-control/" class="nav-btn"><i class="fas fa-arrow-right"></i> بخش قبلی</a><a data-reader href="../../../python/functions/define-functions/" class="nav-btn">بخش بعدی <i class="fas fa-arrow-left"></i></a></div></div></main>
+
+    <nav class="reader-mobile-nav" aria-label="ناوبری موبایل Python">
+        <div class="reader-chapter-controls reader-mobile-controls">
+            <button type="button" data-chapter-step="-1" aria-label="فصل قبلی" disabled>→</button>
+            <div class="reader-chapter-picker">
+                <span class="reader-chapter-label" aria-hidden="true"></span>
+                <span class="reader-chapter-meter" aria-hidden="true"></span>
+                <select aria-label="انتخاب فصل"></select>
+            </div>
+            <button type="button" data-chapter-step="1" aria-label="فصل بعدی">←</button>
+        </div>
+        <details>
+            <summary aria-label="گزینه های بیشتر">•••</summary>
+            <div class="reader-mobile-menu">
+                <a href="../../../roadmaps/cybersecurity/"><svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;margin-inline-end:.4em;flex:none"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg>فهرست دوره ها</a>
+                <a href="../../../python-exercises/">تمرین</a>
+                <a href="../../../finall-quiz-python/">آزمون نهایی</a>
+                <button type="button" onclick="toggleTheme()">تغییر تم</button>
+            </div>
+        </details>
+    </nav>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+
+<script src="../../../python/playground.js"></script>
+<script src="../../../python/reader.js"></script>
+</body>
+</html>
