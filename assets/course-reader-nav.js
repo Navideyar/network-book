@@ -1,15 +1,18 @@
 function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
-    const firstSectionByChapter = new Map();
+    const sectionsByChapter = new Map();
+    const sectionPositions = new Map();
     sections.forEach((section, index) => {
-        if (!firstSectionByChapter.has(section.chapterIndex)) {
-            firstSectionByChapter.set(section.chapterIndex, index);
+        if (!sectionsByChapter.has(section.chapterIndex)) {
+            sectionsByChapter.set(section.chapterIndex, []);
         }
+        sectionsByChapter.get(section.chapterIndex).push(index);
+        sectionPositions.set(section, index);
     });
 
-    const firstSections = [...firstSectionByChapter.values()];
-    const chapterPositions = new Map([...firstSectionByChapter.keys()].map((key, index) => [key, index]));
+    const chapters = [...sectionsByChapter.values()];
+    const chapterPositions = new Map([...sectionsByChapter.keys()].map((key, index) => [key, index]));
     const chapterNumber = number => number.toLocaleString('fa-IR');
-    const chapterTotal = chapterNumber(firstSections.length);
+    const chapterTotal = chapterNumber(chapters.length);
     const controls = [...document.querySelectorAll('.reader-chapter-controls')];
     const label = document.querySelector('.reader-chapter-label');
     const meter = document.querySelector('.reader-chapter-meter');
@@ -20,14 +23,29 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
         const previous = control.querySelector('[data-chapter-step="-1"]');
         const next = control.querySelector('[data-chapter-step="1"]');
         const desktop = control.classList.contains('reader-desktop-controls');
-        firstSections.forEach((sectionIndex, index) => {
+        chapters.forEach((sectionIndexes, index) => {
             const number = unit + ' ' + chapterNumber(index + 1);
-            const title = sections[sectionIndex].chapterTitle;
-            picker.add(new Option(desktop && title ? number + ' · ' + title : number, index));
+            const first = sectionIndexes[0];
+            const title = sections[first].chapterTitle;
+            const heading = title ? number + ' · ' + title : number;
+            if (sectionIndexes.length === 1) {
+                picker.add(new Option(desktop ? heading : number, first));
+                return;
+            }
+
+            const group = document.createElement('optgroup');
+            group.label = heading;
+            sectionIndexes.forEach((sectionIndex, position) => {
+                const sectionNumber = chapterNumber(index + 1) + '٫' + chapterNumber(position + 1);
+                const sectionTitle = sections[sectionIndex].title;
+                const optionLabel = sectionTitle ? sectionNumber + ' · ' + sectionTitle : 'بخش ' + sectionNumber;
+                group.append(new Option(optionLabel, sectionIndex));
+            });
+            picker.append(group);
         });
-        picker.addEventListener('change', () => showSection(firstSections[Number(picker.value)]));
-        previous.addEventListener('click', () => showSection(firstSections[activeChapter - 1]));
-        next.addEventListener('click', () => showSection(firstSections[activeChapter + 1]));
+        picker.addEventListener('change', () => showSection(Number(picker.value)));
+        previous.addEventListener('click', () => showSection(chapters[activeChapter - 1][0]));
+        next.addEventListener('click', () => showSection(chapters[activeChapter + 1][0]));
     }
 
     const mobileMenu = document.querySelector('.reader-mobile-nav details');
@@ -50,11 +68,11 @@ function setupCourseReaderNavigation(sections, showSection, unit = 'فصل') {
     return section => {
         activeChapter = chapterPositions.get(section.chapterIndex);
         for (const control of controls) {
-            control.querySelector('select').value = activeChapter;
+            control.querySelector('select').value = sectionPositions.get(section);
             control.querySelector('[data-chapter-step="-1"]').disabled = activeChapter === 0;
-            control.querySelector('[data-chapter-step="1"]').disabled = activeChapter === firstSections.length - 1;
+            control.querySelector('[data-chapter-step="1"]').disabled = activeChapter === chapters.length - 1;
         }
         label.textContent = unit + ' ' + chapterNumber(activeChapter + 1) + ' از ' + chapterTotal;
-        meter.style.setProperty('--chapter-position', ((activeChapter + 1) * 100 / firstSections.length) + '%');
+        meter.style.setProperty('--chapter-position', ((activeChapter + 1) * 100 / chapters.length) + '%');
     };
 }
